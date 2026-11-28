@@ -24,7 +24,7 @@
     "category": "Cables y Cargadores",
     "brand": "Apple",
     "level": "E",
-    "stock": 1,
+    "stock": 0,
     "originalPrice": 435,
     "finalPrice": 413,
     "discountPercent": 5
@@ -34,7 +34,7 @@
     "category": "Cables y Cargadores",
     "brand": "Apple",
     "level": "C",
-    "stock": 14,
+    "stock": 13,
     "originalPrice": 465,
     "finalPrice": 442,
     "discountPercent": 5
@@ -44,7 +44,7 @@
     "category": "Cables y Cargadores",
     "brand": "Apple",
     "level": "E",
-    "stock": 15,
+    "stock": 13,
     "originalPrice": 350,
     "finalPrice": 332,
     "discountPercent": 5
@@ -114,7 +114,7 @@
     "category": "Cables y Cargadores",
     "brand": "Samsung",
     "level": "C",
-    "stock": 27,
+    "stock": 25,
     "originalPrice": 175,
     "finalPrice": 166,
     "discountPercent": 5
@@ -164,7 +164,7 @@
     "category": "Cables y Cargadores",
     "brand": "Samsung",
     "level": "C",
-    "stock": 55,
+    "stock": 44,
     "originalPrice": 465,
     "finalPrice": 442,
     "discountPercent": 5
@@ -184,7 +184,7 @@
     "category": "Audio",
     "brand": "Apple",
     "level": "A2",
-    "stock": 34,
+    "stock": 28,
     "originalPrice": 595,
     "finalPrice": 446,
     "discountPercent": 25
@@ -204,7 +204,7 @@
     "category": "Cables y Cargadores",
     "brand": "Apple",
     "level": "A2",
-    "stock": 43,
+    "stock": 42,
     "originalPrice": 215,
     "finalPrice": 161,
     "discountPercent": 25
@@ -234,7 +234,7 @@
     "category": "Cables y Cargadores",
     "brand": "Apple",
     "level": "C",
-    "stock": 27,
+    "stock": 26,
     "originalPrice": 525,
     "finalPrice": 499,
     "discountPercent": 5
@@ -284,7 +284,7 @@
     "category": "Audio",
     "brand": "Apple",
     "level": "E",
-    "stock": 4,
+    "stock": 1,
     "originalPrice": 695,
     "finalPrice": 660,
     "discountPercent": 5
@@ -834,7 +834,7 @@
     "category": "Cobertores",
     "brand": "XBase",
     "level": "E",
-    "stock": 3,
+    "stock": 2,
     "originalPrice": 315,
     "finalPrice": 299,
     "discountPercent": 5
@@ -904,7 +904,7 @@
     "category": "Cobertores",
     "brand": "XBase",
     "level": "E",
-    "stock": 5,
+    "stock": 4,
     "originalPrice": 315,
     "finalPrice": 299,
     "discountPercent": 5
@@ -944,7 +944,7 @@
     "category": "Cobertores",
     "brand": "XBase",
     "level": "C",
-    "stock": 7,
+    "stock": 6,
     "originalPrice": 315,
     "finalPrice": 299,
     "discountPercent": 5
@@ -1044,7 +1044,7 @@
     "category": "Cobertores",
     "brand": "XBase",
     "level": "E",
-    "stock": 12,
+    "stock": 11,
     "originalPrice": 395,
     "finalPrice": 375,
     "discountPercent": 5
@@ -1204,7 +1204,7 @@
     "category": "Cobertores",
     "brand": "XBase",
     "level": "E",
-    "stock": 5,
+    "stock": 4,
     "originalPrice": 350,
     "finalPrice": 332,
     "discountPercent": 5
@@ -1244,7 +1244,7 @@
     "category": "Cobertores",
     "brand": "XBase",
     "level": "E",
-    "stock": 20,
+    "stock": 19,
     "originalPrice": 425,
     "finalPrice": 404,
     "discountPercent": 5
@@ -1644,7 +1644,7 @@
     "category": "Cobertores",
     "brand": "XBase",
     "level": "E",
-    "stock": 1,
+    "stock": 0,
     "originalPrice": 495,
     "finalPrice": 470,
     "discountPercent": 5
@@ -1664,7 +1664,7 @@
     "category": "Iluminación",
     "brand": "Coast",
     "level": "A2",
-    "stock": 1,
+    "stock": 0,
     "originalPrice": 435,
     "finalPrice": 326,
     "discountPercent": 25
@@ -1674,7 +1674,7 @@
     "category": "Herramientas",
     "brand": "Coast",
     "level": "A2",
-    "stock": 1,
+    "stock": 0,
     "originalPrice": 845,
     "finalPrice": 634,
     "discountPercent": 25
@@ -1744,7 +1744,7 @@
     "category": "Iluminación",
     "brand": "Coast",
     "level": "A2",
-    "stock": 9,
+    "stock": 7,
     "originalPrice": 1285,
     "finalPrice": 964,
     "discountPercent": 25
@@ -1814,7 +1814,7 @@
     "category": "Accesorios",
     "brand": "Coast",
     "level": "A2",
-    "stock": 2,
+    "stock": 1,
     "originalPrice": 305,
     "finalPrice": 229,
     "discountPercent": 25
@@ -1914,7 +1914,7 @@
     "category": "Accesorios",
     "brand": "Coast",
     "level": "A2",
-    "stock": 29,
+    "stock": 28,
     "originalPrice": 730,
     "finalPrice": 620,
     "discountPercent": 15
@@ -1924,7 +1924,7 @@
     "category": "Accesorios",
     "brand": "Coast",
     "level": "A2",
-    "stock": 24,
+    "stock": 23,
     "originalPrice": 730,
     "finalPrice": 620,
     "discountPercent": 15
@@ -2074,7 +2074,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "E",
-    "stock": 87,
+    "stock": 84,
     "originalPrice": 35,
     "finalPrice": 33,
     "discountPercent": 5
@@ -2094,7 +2094,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "C",
-    "stock": 108,
+    "stock": 105,
     "originalPrice": 35,
     "finalPrice": 33,
     "discountPercent": 5
@@ -2124,7 +2124,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "E",
-    "stock": 64,
+    "stock": 61,
     "originalPrice": 35,
     "finalPrice": 33,
     "discountPercent": 5
@@ -2154,7 +2154,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "B",
-    "stock": 120,
+    "stock": 108,
     "originalPrice": 35,
     "finalPrice": 30,
     "discountPercent": 15
@@ -2174,7 +2174,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "C",
-    "stock": 66,
+    "stock": 54,
     "originalPrice": 35,
     "finalPrice": 33,
     "discountPercent": 5
@@ -2184,7 +2184,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "C",
-    "stock": 125,
+    "stock": 119,
     "originalPrice": 35,
     "finalPrice": 33,
     "discountPercent": 5
@@ -2194,7 +2194,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "B",
-    "stock": 111,
+    "stock": 108,
     "originalPrice": 35,
     "finalPrice": 30,
     "discountPercent": 15
@@ -2374,7 +2374,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "B",
-    "stock": 63,
+    "stock": 51,
     "originalPrice": 35,
     "finalPrice": 30,
     "discountPercent": 15
@@ -2634,7 +2634,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "E",
-    "stock": 7,
+    "stock": 5,
     "originalPrice": 35,
     "finalPrice": 33,
     "discountPercent": 5
@@ -2644,7 +2644,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "A2",
-    "stock": 8,
+    "stock": 6,
     "originalPrice": 35,
     "finalPrice": 30,
     "discountPercent": 15
@@ -2694,7 +2694,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "A2",
-    "stock": 25,
+    "stock": 23,
     "originalPrice": 35,
     "finalPrice": 30,
     "discountPercent": 15
@@ -2704,7 +2704,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "A2",
-    "stock": 30,
+    "stock": 28,
     "originalPrice": 35,
     "finalPrice": 30,
     "discountPercent": 15
@@ -2894,7 +2894,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "A1",
-    "stock": 133,
+    "stock": 132,
     "originalPrice": 50,
     "finalPrice": 30,
     "discountPercent": 40
@@ -3004,7 +3004,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "A2",
-    "stock": 82,
+    "stock": 81,
     "originalPrice": 50,
     "finalPrice": 38,
     "discountPercent": 25
@@ -3024,7 +3024,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "A2",
-    "stock": 80,
+    "stock": 77,
     "originalPrice": 50,
     "finalPrice": 38,
     "discountPercent": 25
@@ -3214,7 +3214,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "A2",
-    "stock": 91,
+    "stock": 89,
     "originalPrice": 50,
     "finalPrice": 38,
     "discountPercent": 25
@@ -3224,7 +3224,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "A1",
-    "stock": 93,
+    "stock": 92,
     "originalPrice": 50,
     "finalPrice": 35,
     "discountPercent": 30
@@ -3234,7 +3234,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "A1",
-    "stock": 93,
+    "stock": 92,
     "originalPrice": 50,
     "finalPrice": 35,
     "discountPercent": 30
@@ -3244,7 +3244,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "A1",
-    "stock": 89,
+    "stock": 88,
     "originalPrice": 50,
     "finalPrice": 35,
     "discountPercent": 30
@@ -3544,7 +3544,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "E",
-    "stock": 24,
+    "stock": 22,
     "originalPrice": 90,
     "finalPrice": 86,
     "discountPercent": 5
@@ -3554,7 +3554,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "A2",
-    "stock": 80,
+    "stock": 79,
     "originalPrice": 90,
     "finalPrice": 68,
     "discountPercent": 25
@@ -3574,7 +3574,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "C",
-    "stock": 88,
+    "stock": 85,
     "originalPrice": 90,
     "finalPrice": 86,
     "discountPercent": 5
@@ -3584,7 +3584,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "E",
-    "stock": 32,
+    "stock": 31,
     "originalPrice": 90,
     "finalPrice": 86,
     "discountPercent": 5
@@ -3614,7 +3614,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "B",
-    "stock": 39,
+    "stock": 35,
     "originalPrice": 90,
     "finalPrice": 76,
     "discountPercent": 15
@@ -3774,7 +3774,7 @@
     "category": "NanoPolimero",
     "brand": "Dekën",
     "level": "A2",
-    "stock": 41,
+    "stock": 40,
     "originalPrice": 30,
     "finalPrice": 24,
     "discountPercent": 20
@@ -3944,7 +3944,7 @@
     "category": "NanoPolimero",
     "brand": "Dekën",
     "level": "A1",
-    "stock": 19,
+    "stock": 18,
     "originalPrice": 30,
     "finalPrice": 20,
     "discountPercent": 35
@@ -4184,7 +4184,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "C",
-    "stock": 23,
+    "stock": 22,
     "originalPrice": 120,
     "finalPrice": 114,
     "discountPercent": 5
@@ -4254,7 +4254,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "B",
-    "stock": 44,
+    "stock": 43,
     "originalPrice": 120,
     "finalPrice": 102,
     "discountPercent": 15
@@ -4284,7 +4284,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "A2",
-    "stock": 100,
+    "stock": 99,
     "originalPrice": 120,
     "finalPrice": 90,
     "discountPercent": 25
@@ -4314,7 +4314,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "B",
-    "stock": 117,
+    "stock": 114,
     "originalPrice": 120,
     "finalPrice": 102,
     "discountPercent": 15
@@ -4564,7 +4564,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "B",
-    "stock": 99,
+    "stock": 93,
     "originalPrice": 90,
     "finalPrice": 76,
     "discountPercent": 15
@@ -4584,7 +4584,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "A2",
-    "stock": 106,
+    "stock": 96,
     "originalPrice": 95,
     "finalPrice": 71,
     "discountPercent": 25
@@ -4984,7 +4984,7 @@
     "category": "Vidrio Templado",
     "brand": "Dekën",
     "level": "A2",
-    "stock": 138,
+    "stock": 123,
     "originalPrice": 25,
     "finalPrice": 21,
     "discountPercent": 15
@@ -5274,7 +5274,7 @@
     "category": "Adaptadores",
     "brand": "Appacs",
     "level": "E",
-    "stock": 84,
+    "stock": 80,
     "originalPrice": 35,
     "finalPrice": 33,
     "discountPercent": 5
@@ -5574,7 +5574,7 @@
     "category": "Cobertores",
     "brand": "Ghostek",
     "level": "A2",
-    "stock": 24,
+    "stock": 23,
     "originalPrice": 195,
     "finalPrice": 166,
     "discountPercent": 15
@@ -6004,7 +6004,7 @@
     "category": "Cobertores",
     "brand": "Ghostek",
     "level": "C",
-    "stock": 10,
+    "stock": 9,
     "originalPrice": 865,
     "finalPrice": 822,
     "discountPercent": 5
@@ -6244,7 +6244,7 @@
     "category": "Soportes",
     "brand": "HyperGear",
     "level": "E",
-    "stock": 1,
+    "stock": 0,
     "originalPrice": 465,
     "finalPrice": 442,
     "discountPercent": 5
@@ -6394,7 +6394,7 @@
     "category": "Cables y Cargadores",
     "brand": "HyperGear",
     "level": "E",
-    "stock": 1,
+    "stock": 0,
     "originalPrice": 765,
     "finalPrice": 727,
     "discountPercent": 5
@@ -6404,7 +6404,7 @@
     "category": "Cables y Cargadores",
     "brand": "HyperGear",
     "level": "E",
-    "stock": 1,
+    "stock": 0,
     "originalPrice": 1175,
     "finalPrice": 1116,
     "discountPercent": 5
@@ -6424,7 +6424,7 @@
     "category": "Audio",
     "brand": "HyperGear",
     "level": "E",
-    "stock": 6,
+    "stock": 4,
     "originalPrice": 535,
     "finalPrice": 508,
     "discountPercent": 5
@@ -6464,7 +6464,7 @@
     "category": "Audio",
     "brand": "Naztech",
     "level": "E",
-    "stock": 9,
+    "stock": 7,
     "originalPrice": 1150,
     "finalPrice": 1092,
     "discountPercent": 5
@@ -6494,7 +6494,7 @@
     "category": "Audio",
     "brand": "HyperGear",
     "level": "E",
-    "stock": 6,
+    "stock": 4,
     "originalPrice": 515,
     "finalPrice": 489,
     "discountPercent": 5
@@ -6514,7 +6514,7 @@
     "category": "Cables y Cargadores",
     "brand": "HyperGear",
     "level": "A2",
-    "stock": 42,
+    "stock": 41,
     "originalPrice": 275,
     "finalPrice": 206,
     "discountPercent": 25
@@ -6534,7 +6534,7 @@
     "category": "Cables y Cargadores",
     "brand": "HyperGear",
     "level": "E",
-    "stock": 4,
+    "stock": 3,
     "originalPrice": 195,
     "finalPrice": 185,
     "discountPercent": 5
@@ -6574,7 +6574,7 @@
     "category": "Reloj Inteligente",
     "brand": "HyperGear",
     "level": "A2",
-    "stock": 4,
+    "stock": 2,
     "originalPrice": 1165,
     "finalPrice": 990,
     "discountPercent": 15
@@ -6664,7 +6664,7 @@
     "category": "Cables y Cargadores",
     "brand": "HyperGear",
     "level": "E",
-    "stock": 5,
+    "stock": 4,
     "originalPrice": 755,
     "finalPrice": 717,
     "discountPercent": 5
@@ -6694,7 +6694,7 @@
     "category": "Cables y Cargadores",
     "brand": "HyperGear",
     "level": "E",
-    "stock": 4,
+    "stock": 3,
     "originalPrice": 670,
     "finalPrice": 636,
     "discountPercent": 5
@@ -6714,7 +6714,7 @@
     "category": "Cables y Cargadores",
     "brand": "HyperGear",
     "level": "E",
-    "stock": 12,
+    "stock": 11,
     "originalPrice": 270,
     "finalPrice": 256,
     "discountPercent": 5
@@ -6784,7 +6784,7 @@
     "category": "Audio",
     "brand": "Hoco",
     "level": "E",
-    "stock": 6,
+    "stock": 5,
     "originalPrice": 1050,
     "finalPrice": 998,
     "discountPercent": 5
@@ -6834,7 +6834,7 @@
     "category": "Accesorios",
     "brand": "Hoco",
     "level": "E",
-    "stock": 12,
+    "stock": 11,
     "originalPrice": 515,
     "finalPrice": 489,
     "discountPercent": 5
@@ -7054,7 +7054,7 @@
     "category": "Cables y Cargadores",
     "brand": "Hoco",
     "level": "B",
-    "stock": 116,
+    "stock": 113,
     "originalPrice": 145,
     "finalPrice": 123,
     "discountPercent": 15
@@ -7094,7 +7094,7 @@
     "category": "Cables y Cargadores",
     "brand": "Hoco",
     "level": "C",
-    "stock": 26,
+    "stock": 13,
     "originalPrice": 425,
     "finalPrice": 404,
     "discountPercent": 5
@@ -7104,7 +7104,7 @@
     "category": "Reloj Inteligente",
     "brand": "Hoco",
     "level": "A2",
-    "stock": 42,
+    "stock": 40,
     "originalPrice": 695,
     "finalPrice": 521,
     "discountPercent": 25
@@ -7124,7 +7124,7 @@
     "category": "Cables y Cargadores",
     "brand": "Hoco",
     "level": "B",
-    "stock": 31,
+    "stock": 16,
     "originalPrice": 425,
     "finalPrice": 361,
     "discountPercent": 15
@@ -7164,7 +7164,7 @@
     "category": "Reloj Inteligente",
     "brand": "Hoco",
     "level": "B",
-    "stock": 21,
+    "stock": 19,
     "originalPrice": 695,
     "finalPrice": 591,
     "discountPercent": 15
@@ -7324,7 +7324,7 @@
     "category": "Adaptadores",
     "brand": "Krieg",
     "level": "A2",
-    "stock": 11,
+    "stock": 10,
     "originalPrice": 35,
     "finalPrice": 26,
     "discountPercent": 25
@@ -7494,7 +7494,7 @@
     "category": "Adaptadores",
     "brand": "Krieg",
     "level": "A2",
-    "stock": 129,
+    "stock": 128,
     "originalPrice": 100,
     "finalPrice": 75,
     "discountPercent": 25
@@ -7584,7 +7584,7 @@
     "category": "Adaptadores",
     "brand": "Krieg",
     "level": "B",
-    "stock": 128,
+    "stock": 126,
     "originalPrice": 45,
     "finalPrice": 38,
     "discountPercent": 15
@@ -7934,7 +7934,7 @@
     "category": "Adaptadores",
     "brand": "Krieg",
     "level": "A1",
-    "stock": 369,
+    "stock": 368,
     "originalPrice": 130,
     "finalPrice": 78,
     "discountPercent": 40
@@ -8054,7 +8054,7 @@
     "category": "Audio",
     "brand": "Langsdom",
     "level": "C",
-    "stock": 4,
+    "stock": 2,
     "originalPrice": 595,
     "finalPrice": 565,
     "discountPercent": 5
@@ -8254,7 +8254,7 @@
     "category": "Cables y Cargadores",
     "brand": "PowerPeak",
     "level": "E",
-    "stock": 4,
+    "stock": 0,
     "originalPrice": 395,
     "finalPrice": 375,
     "discountPercent": 5
@@ -8274,7 +8274,7 @@
     "category": "Cables y Cargadores",
     "brand": "PowerPeak",
     "level": "E",
-    "stock": 4,
+    "stock": 3,
     "originalPrice": 380,
     "finalPrice": 361,
     "discountPercent": 5
@@ -8284,7 +8284,7 @@
     "category": "Cables y Cargadores",
     "brand": "PowerPeak",
     "level": "E",
-    "stock": 1,
+    "stock": 0,
     "originalPrice": 595,
     "finalPrice": 565,
     "discountPercent": 5
@@ -8464,7 +8464,7 @@
     "category": "Accesorios",
     "brand": "Rock Space",
     "level": "A1",
-    "stock": 40,
+    "stock": 39,
     "originalPrice": 325,
     "finalPrice": 195,
     "discountPercent": 40
@@ -8484,7 +8484,7 @@
     "category": "Accesorios",
     "brand": "Rock Space",
     "level": "A1",
-    "stock": 37,
+    "stock": 35,
     "originalPrice": 210,
     "finalPrice": 126,
     "discountPercent": 40
@@ -8504,7 +8504,7 @@
     "category": "Accesorios",
     "brand": "Rock Space",
     "level": "B",
-    "stock": 17,
+    "stock": 16,
     "originalPrice": 115,
     "finalPrice": 98,
     "discountPercent": 15
@@ -8534,7 +8534,7 @@
     "category": "Accesorios",
     "brand": "Rock Space",
     "level": "A1",
-    "stock": 129,
+    "stock": 128,
     "originalPrice": 200,
     "finalPrice": 120,
     "discountPercent": 40
@@ -8554,7 +8554,7 @@
     "category": "Accesorios",
     "brand": "Rock Space",
     "level": "A1",
-    "stock": 516,
+    "stock": 513,
     "originalPrice": 30,
     "finalPrice": 18,
     "discountPercent": 40
@@ -8634,7 +8634,7 @@
     "category": "Proteccion de Pantalla",
     "brand": "Rock Space",
     "level": "C",
-    "stock": 460,
+    "stock": 420,
     "originalPrice": 95,
     "finalPrice": 90,
     "discountPercent": 5
@@ -8644,7 +8644,7 @@
     "category": "Proteccion de Pantalla",
     "brand": "Rock Space",
     "level": "E",
-    "stock": 200,
+    "stock": 180,
     "originalPrice": 95,
     "finalPrice": 90,
     "discountPercent": 5
@@ -8674,7 +8674,7 @@
     "category": "Proteccion de Pantalla",
     "brand": "Rock Space",
     "level": "A2",
-    "stock": 143,
+    "stock": 134,
     "originalPrice": 245,
     "finalPrice": 184,
     "discountPercent": 25
@@ -8684,7 +8684,7 @@
     "category": "Proteccion de Pantalla",
     "brand": "Rock Space",
     "level": "E",
-    "stock": 100,
+    "stock": 50,
     "originalPrice": 65,
     "finalPrice": 62,
     "discountPercent": 5
@@ -8724,7 +8724,7 @@
     "category": "Proteccion de Pantalla",
     "brand": "Rock Space",
     "level": "E",
-    "stock": 40,
+    "stock": 20,
     "originalPrice": 65,
     "finalPrice": 62,
     "discountPercent": 5
@@ -8744,7 +8744,7 @@
     "category": "Proteccion de Pantalla",
     "brand": "Rock Space",
     "level": "E",
-    "stock": 300,
+    "stock": 260,
     "originalPrice": 125,
     "finalPrice": 119,
     "discountPercent": 5
@@ -8784,7 +8784,7 @@
     "category": "Proteccion de Pantalla",
     "brand": "Rock Space",
     "level": "A2",
-    "stock": 260,
+    "stock": 250,
     "originalPrice": 195,
     "finalPrice": 146,
     "discountPercent": 25
@@ -8794,7 +8794,7 @@
     "category": "Proteccion de Pantalla",
     "brand": "Rock Space",
     "level": "A2",
-    "stock": 230,
+    "stock": 220,
     "originalPrice": 195,
     "finalPrice": 146,
     "discountPercent": 25
@@ -8824,7 +8824,7 @@
     "category": "Proteccion de Pantalla",
     "brand": "Rock Space",
     "level": "E",
-    "stock": 353,
+    "stock": 333,
     "originalPrice": 125,
     "finalPrice": 119,
     "discountPercent": 5
@@ -8834,7 +8834,7 @@
     "category": "Proteccion de Pantalla",
     "brand": "Rock Space",
     "level": "E",
-    "stock": 300,
+    "stock": 240,
     "originalPrice": 195,
     "finalPrice": 185,
     "discountPercent": 5
@@ -9604,7 +9604,7 @@
     "category": "Accesorios",
     "brand": "XO",
     "level": "E",
-    "stock": 1,
+    "stock": 0,
     "originalPrice": 485,
     "finalPrice": 461,
     "discountPercent": 5
@@ -9674,7 +9674,7 @@
     "category": "Accesorios",
     "brand": "XO",
     "level": "C",
-    "stock": 11,
+    "stock": 9,
     "originalPrice": 135,
     "finalPrice": 128,
     "discountPercent": 5
