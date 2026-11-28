@@ -13,7 +13,7 @@ const Tracking = dynamic(() => import("@/components/analytics/Tracking"), {
 const MotionSystem = dynamic(() => import("@/components/MotionSystem/page"), {
   ssr: false,
 });
-const BlackNovemberDecor = dynamic(() => import("@/components/BlackNovemberDecor/page"), {
+const ChristmasDecor = dynamic(() => import("@/components/ChristmasDecor/page"), {
   ssr: false,
 });
 
@@ -33,7 +33,7 @@ export default function App({ Component, pageProps }: AppProps) {
         <DynamicSiteMeta />
         <Tracking />
         {showStorefrontMotion && <MotionSystem />}
-        {showStorefrontDecor && <BlackNovemberDecor />}
+        {showStorefrontDecor && <ChristmasDecor />}
         <Component {...pageProps} />
       </SiteConfigProvider>
     </AuthProvider>

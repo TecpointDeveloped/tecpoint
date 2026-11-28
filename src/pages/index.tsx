@@ -289,7 +289,7 @@ export default function Home({
       </Head>
 
       <div className={styles.announcement}>
-        <span><b>BLACK NOVEMBER</b> · TECNOLOGÍA PARA REGALAR</span>
+        <span><b>MERRY TECPOINT</b> · REGALOS QUE CONECTAN</span>
         <span>ENVÍO GRATIS EN COMPRAS MAYORES A L 1,500</span>
       </div>
 
@@ -300,16 +300,16 @@ export default function Home({
       <main className={styles.page}>
         <section className={styles.hero}>
           <div className={styles.heroCopy}>
-            <div className={styles.seasonalBadge}><span>BLACK NOVEMBER</span><i>EDICIÓN ESPECIAL</i></div>
+            <div className={styles.seasonalBadge}><span>MERRY TECPOINT</span><i>NAVIDAD 2026</i></div>
             <p className={styles.eyebrow}>EL PUNTO DE LA TECNOLOGÍA</p>
             <h1>
-              Tecnología
+              Regalos
               <br />
-              <span>bien elegida.</span>
+              <span>que conectan.</span>
             </h1>
             <p className={styles.lead}>
-              Productos seleccionados, compatibilidad clara y una experiencia
-              cuidada para comprar con confianza.
+              Tecnología para sorprender a quienes más querés, con productos
+              seleccionados y una experiencia de compra cuidada.
             </p>
             <div className={styles.actions}>
               <Link className={styles.primaryButton} href="/shop">
@@ -338,8 +338,8 @@ export default function Home({
               <Image src="/brand/isologo.svg" alt="" width={190} height={190} />
             </div>
             <div className={styles.heroMotion} aria-hidden="true">
-              <span>CARGA</span>
-              <span>PROTEGE</span>
+              <span>REGALA</span>
+              <span>CELEBRA</span>
               <span>CONECTA</span>
             </div>
             <div className={styles.heroSeal}>
@@ -347,10 +347,10 @@ export default function Home({
               <span>SELECCIÓN TECPOINT</span>
             </div>
             <div className={styles.heroTicker} aria-hidden="true">
-              <span>PRECISIÓN</span>
-              <span>UTILIDAD</span>
-              <span>DISEÑO</span>
-              <span>TECNOLOGÍA QUE SE SIENTE</span>
+              <span>REGALOS</span>
+              <span>MOMENTOS</span>
+              <span>TECNOLOGÍA</span>
+              <span>MERRY TECPOINT</span>
             </div>
           </div>
         </section>
