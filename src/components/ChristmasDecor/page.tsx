@@ -25,7 +25,10 @@ function PineCorner({ side }: { side: "left" | "right" }) {
       <circle className={styles.berry} cx="42" cy="42" r="6" />
       <circle className={styles.berry} cx="54" cy="52" r="5" />
       <circle className={styles.berry} cx="66" cy="66" r="6" />
-      <path className={styles.ribbon} d="M91 101c24-18 42-13 49 1-13 0-22 7-25 20-9-13-18-17-24-21Zm1 4c-2 22 4 39 17 51 3-16 11-25 25-28-15-7-28-14-42-23Z" />
+      <path
+        className={styles.ribbon}
+        d="M91 101c24-18 42-13 49 1-13 0-22 7-25 20-9-13-18-17-24-21Zm1 4c-2 22 4 39 17 51 3-16 11-25 25-28-15-7-28-14-42-23Z"
+      />
     </svg>
   );
 }

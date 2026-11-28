@@ -1,1 +1,189 @@
-.season{--christmas-red:#c8102e;--christmas-green:#0d5b43;--christmas-gold:#f5ca67;position:fixed;z-index:185;inset:0;overflow:hidden;pointer-events:none;contain:layout paint}.frame{position:absolute;inset:7px;border:1px solid rgba(200,16,46,.34);border-radius:22px;box-shadow:inset 0 0 0 1px rgba(245,202,103,.18),inset 0 0 26px rgba(13,91,67,.05)}.lights{position:absolute;top:0;left:0;right:0;height:35px;display:grid;grid-template-columns:repeat(18,1fr);align-items:start;padding:0 2.5vw}.cable{position:absolute;top:3px;left:1.5vw;right:1.5vw;height:13px;border-bottom:2px solid rgba(16,39,32,.62);border-radius:0 0 50% 50%}.lights i{--bulb:#c8102e;position:relative;justify-self:center;width:7px;height:12px;margin-top:11px;border-radius:45% 45% 55% 55%;background:var(--bulb);box-shadow:0 0 9px color-mix(in srgb,var(--bulb) 76%,transparent);animation:twinkle 2.7s ease-in-out calc(var(--light-index) * -.21s) infinite}.lights i:nth-child(3n){--bulb:#f5ca67}.lights i:nth-child(3n+1){--bulb:#18855f}.lights i:before{content:"";position:absolute;top:-4px;left:2px;width:3px;height:5px;border-radius:2px;background:#263a34}.snow{position:absolute;inset:0;overflow:hidden}.snow i{position:absolute;top:-20px;left:var(--snow-left);width:var(--snow-size);height:var(--snow-size);border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 7px rgba(190,221,230,.65);opacity:0;animation:snowfall var(--snow-duration) linear var(--snow-delay) infinite;will-change:transform,opacity}.glow{position:absolute;inset:auto 8% -90px;height:150px;border-radius:50%;background:radial-gradient(ellipse,rgba(245,202,103,.11),transparent 70%);filter:blur(12px)}.pine{position:absolute;top:3px;width:clamp(90px,10vw,150px);filter:drop-shadow(0 8px 10px rgba(8,50,37,.12))}.left{left:3px}.right{right:3px;transform:scaleX(-1)}.branch{fill:none;stroke:#174e3b;stroke-width:8;stroke-linecap:round}.needles{fill:none;stroke:#267456;stroke-width:6;stroke-linecap:round}.berry{fill:var(--christmas-red);stroke:#fff1d2;stroke-width:1.5}.ribbon{fill:#c8102e;stroke:#8f0b24;stroke-width:1.5}@keyframes snowfall{0%{opacity:0;transform:translate3d(0,-20px,0) rotate(0)}8%{opacity:.88}82%{opacity:.78}100%{opacity:0;transform:translate3d(var(--snow-drift),calc(100vh + 36px),0) rotate(240deg)}}@keyframes twinkle{0%,100%{opacity:.52;transform:scale(.84)}48%{opacity:1;transform:scale(1.08)}}@media(max-width:680px){.frame{inset:4px;border-radius:16px}.pine{width:82px;opacity:.92}.lights{grid-template-columns:repeat(10,1fr)}.lights i:nth-of-type(n+11){display:none}.snow i:nth-child(n+19){display:none}}@media(prefers-reduced-motion:reduce){.snow{display:none}.lights i{animation:none;opacity:.8}}
+.season {
+  --christmas-red: #c8102e;
+  --christmas-green: #0d5b43;
+  --christmas-gold: #f5ca67;
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+}
+.frame {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(200, 16, 46, 0.34);
+  border-radius: 22px;
+  box-shadow:
+    inset 0 0 0 1px rgba(245, 202, 103, 0.18),
+    inset 0 0 26px rgba(13, 91, 67, 0.05);
+}
+.lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 35px;
+  display: grid;
+  grid-template-columns: repeat(18, 1fr);
+  align-items: start;
+  padding: 0 2.5vw;
+}
+.cable {
+  position: absolute;
+  top: 3px;
+  left: 1.5vw;
+  right: 1.5vw;
+  height: 13px;
+  border-bottom: 2px solid rgba(16, 39, 32, 0.62);
+  border-radius: 0 0 50% 50%;
+}
+.lights i {
+  --bulb: #c8102e;
+  position: relative;
+  justify-self: center;
+  width: 7px;
+  height: 12px;
+  margin-top: 11px;
+  border-radius: 45% 45% 55% 55%;
+  background: var(--bulb);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--bulb) 76%, transparent);
+  animation: twinkle 2.7s ease-in-out calc(var(--light-index) * -0.21s) infinite;
+}
+.lights i:nth-child(3n) {
+  --bulb: #f5ca67;
+}
+.lights i:nth-child(3n + 1) {
+  --bulb: #18855f;
+}
+.lights i:before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 2px;
+  width: 3px;
+  height: 5px;
+  border-radius: 2px;
+  background: #263a34;
+}
+.snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.snow i {
+  position: absolute;
+  top: -20px;
+  left: var(--snow-left);
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 7px rgba(190, 221, 230, 0.65);
+  opacity: 0;
+  animation: snowfall var(--snow-duration) linear var(--snow-delay) infinite;
+  will-change: transform, opacity;
+}
+.glow {
+  position: absolute;
+  inset: auto 8% -90px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(245, 202, 103, 0.11),
+    transparent 70%
+  );
+  filter: blur(12px);
+}
+.pine {
+  position: absolute;
+  top: 3px;
+  width: clamp(90px, 10vw, 150px);
+  filter: drop-shadow(0 8px 10px rgba(8, 50, 37, 0.12));
+}
+.left {
+  left: 3px;
+}
+.right {
+  right: 3px;
+  transform: scaleX(-1);
+}
+.branch {
+  fill: none;
+  stroke: #174e3b;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.needles {
+  fill: none;
+  stroke: #267456;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.berry {
+  fill: var(--christmas-red);
+  stroke: #fff1d2;
+  stroke-width: 1.5;
+}
+.ribbon {
+  fill: #c8102e;
+  stroke: #8f0b24;
+  stroke-width: 1.5;
+}
+@keyframes snowfall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -20px, 0) rotate(0);
+  }
+  8% {
+    opacity: 0.88;
+  }
+  82% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--snow-drift), calc(100vh + 36px), 0)
+      rotate(240deg);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.52;
+    transform: scale(0.84);
+  }
+  48% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+@media (max-width: 680px) {
+  .frame {
+    inset: 4px;
+    border-radius: 16px;
+  }
+  .pine {
+    width: 82px;
+    opacity: 0.92;
+  }
+  .lights {
+    grid-template-columns: repeat(10, 1fr);
+  }
+  .lights i:nth-of-type(n + 11) {
+    display: none;
+  }
+  .snow i:nth-child(n + 19) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+  .lights i {
+    animation: none;
+    opacity: 0.8;
+  }
+}
