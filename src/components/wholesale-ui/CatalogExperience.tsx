@@ -564,23 +564,26 @@ export default function Catalog({
             </button>
           </div>
         </div>
-        <section className={`${styles.hero} ${styles.blackNovemberHero}`}>
-          <div className={styles.blackNovemberGlow} aria-hidden="true" />
-          <div className={styles.blackNovemberContent}>
-            <span className={styles.blackNovemberEyebrow}>
-              OFERTAS DE TEMPORADA
+        <section className={`${styles.hero} ${styles.christmasHero}`}>
+          <div className={styles.christmasGlow} aria-hidden="true" />
+          <div className={styles.christmasContent}>
+            <span className={styles.christmasEyebrow}>
+              TEMPORADA MAYORISTA
             </span>
-            <h1 className={styles.blackNovemberTitle}>
-              <span>BLACK</span>
-              <strong>NOVEMBER</strong>
+            <h1 className={styles.christmasTitle}>
+              <span>MERRY</span>
+              <strong>TECPOINT</strong>
             </h1>
+            <p className={styles.christmasLead}>
+              Regalos que conectan. Precios mayoristas para hacer crecer tu negocio.
+            </p>
             <div className={styles.shippingMessage}>
               <Truck size={19} aria-hidden="true" />
               <span>
                 ENVÍO GRATIS EN COMPRAS DESDE <b>L 10,000</b>
               </span>
             </div>
-            <div className={`${styles.heroActions} ${styles.blackNovemberActions}`}>
+            <div className={`${styles.heroActions} ${styles.christmasActions}`}>
               <button
                 className={styles.primary}
                 onClick={() => {
