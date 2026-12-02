@@ -68,6 +68,71 @@
 .light {
   color: #fff;
 }
+.quickPaths {
+  min-height: 112px;
+  padding: 0 clamp(24px, 5vw, 76px);
+  display: grid;
+  grid-template-columns: minmax(180px, .75fr) minmax(0, 2.8fr) auto;
+  align-items: stretch;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+.quickPathsIntro {
+  padding: 26px 26px 26px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid var(--line);
+}
+.quickPathsIntro span {
+  color: var(--red);
+  font-size: 8px;
+  font-weight: 850;
+  letter-spacing: .14em;
+}
+.quickPathsIntro strong {
+  margin-top: 7px;
+  font-size: 16px;
+}
+.quickPathsGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.quickPathsGrid a {
+  min-width: 0;
+  padding: 18px 17px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  border-right: 1px solid var(--line);
+  transition: background .2s,color .2s;
+}
+.quickPathsGrid a:hover {
+  background: var(--dark);
+  color: #fff;
+}
+.quickPathsGrid span {
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.quickPathsGrid b {
+  color: var(--red);
+  font-size: 15px;
+}
+.quickPathsAll {
+  padding: 0 0 0 24px;
+  display: flex;
+  align-items: center;
+  color: var(--red);
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
 .hero {
   min-height: 680px;
   display: grid;
@@ -441,6 +506,26 @@
   height: 1px;
   background: rgba(255,255,255,.22);
 }
+.trustStrip {
+  padding: 0 clamp(24px, 5vw, 76px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+.trustStrip > div {
+  min-height: 112px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-right: 1px solid var(--line);
+}
+.trustStrip > div:last-child { border-right: 0; }
+.trustStrip svg { flex: 0 0 auto; color: var(--red); }
+.trustStrip span { display: flex; flex-direction: column; }
+.trustStrip strong { font-size: 12px; }
+.trustStrip small { margin-top: 4px; color: #6a7375; font-size: 9px; }
 .brands {
   padding: 0 clamp(24px, 5vw, 76px) clamp(70px, 8vw, 110px);
   display: grid;
@@ -596,6 +681,55 @@
   padding: clamp(70px, 8vw, 120px) clamp(24px, 5vw, 76px);
   background: var(--ice);
 }
+.offers {
+  padding: clamp(70px, 8vw, 110px) clamp(24px, 5vw, 76px);
+  background: #fff;
+  border-top: 1px solid var(--line);
+}
+.offers .sectionHeading { grid-template-columns: 1fr auto; }
+.offerGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.offerCard {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #fff;
+  transition: transform .25s, box-shadow .25s;
+}
+.offerCard:hover { transform: translateY(-4px); box-shadow: 0 18px 45px rgba(17,21,22,.1); }
+.offerImage {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--ice);
+}
+.offerImage > span {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  left: 14px;
+  padding: 8px 11px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+}
+.offerImage img { padding: 9%; object-fit: contain; transition: transform .35s; }
+.offerCard:hover .offerImage img { transform: scale(1.04); }
+.offerInfo { padding: 19px; }
+.offerInfo small { color: #687174; font-size: 8px; font-weight: 700; text-transform: uppercase; }
+.offerInfo h3 { min-height: 58px; margin: 9px 0 16px; font-size: 13px; line-height: 1.45; }
+.offerPrices { display: flex; align-items: baseline; gap: 10px; }
+.offerPrices span { color: #7b8385; font-size: 11px; text-decoration: line-through; }
+.offerPrices strong { color: var(--red); font-size: 20px; }
+.offerInfo > p { margin: 8px 0 0; color: #4e585a; font-size: 10px; font-weight: 700; }
+.offerInfo > a { min-height: 42px; margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; color: var(--dark); font-size: 9px; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
+.offerInfo > a:hover { color: var(--red); }
 .products .sectionHeading {
   grid-template-columns: 1fr auto;
 }
@@ -1527,6 +1661,13 @@
   .advisorAction {
     min-height: 420px;
   }
+  .quickPaths { grid-template-columns: 1fr; padding-inline: 0; }
+  .quickPathsIntro { padding: 20px 24px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .quickPathsGrid { overflow-x: auto; grid-template-columns: repeat(5, minmax(150px, 1fr)); }
+  .quickPathsAll { display: none; }
+  .trustStrip { grid-template-columns: 1fr 1fr; }
+  .trustStrip > div:nth-child(2) { border-right: 0; }
+  .offerGrid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 900px) {
   .opinions {
@@ -1611,9 +1752,15 @@
   .categoryGrid,
   .productGrid,
   .dealGrid,
+  .offerGrid,
   .locationGrid {
     grid-template-columns: 1fr;
   }
+  .trustStrip { grid-template-columns: 1fr; padding-inline: 22px; }
+  .trustStrip > div { min-height: 90px; padding: 19px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .trustStrip > div:last-child { border-bottom: 0; }
+  .quickPathsGrid { grid-template-columns: repeat(5, 142px); }
+  .quickPathsGrid a { padding: 16px 14px; }
   .brandGrid {
     grid-template-columns: 1fr 1fr;
   }

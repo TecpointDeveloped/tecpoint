@@ -43,6 +43,18 @@ export default function NavbarMenu() {
           />
         </Link>
 
+        <form onSubmit={submitSearch} className={styles.desktopSearch} role="search">
+          <input
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Buscar producto, marca o SKU"
+            aria-label="Buscar producto, marca o SKU"
+          />
+          <button type="submit" aria-label="Buscar">
+            <Search size={19} />
+          </button>
+        </form>
+
         <nav className={styles.desktopNav} aria-label="Navegación principal">
           <Link href="/">Inicio</Link>
           <Link href="/shop">Tienda</Link>

@@ -19,7 +19,19 @@ import {
   productPromotion,
 } from "@/lib/catalog";
 import { brandAssets } from "@/lib/brands";
-import { ArrowUpRight, MapPin, MessageCircle, Star } from "lucide-react";
+import {
+  ArrowUpRight,
+  BadgeCheck,
+  BatteryCharging,
+  BriefcaseBusiness,
+  Headphones,
+  MapPin,
+  MessageCircle,
+  ShieldCheck,
+  Star,
+  Truck,
+  Watch,
+} from "lucide-react";
 import { LiveMarketingContent, type MarketingAsset } from "@/components/MarketingContent/page";
 import { useSiteConfig, whatsappLink } from "@/lib/siteConfig";
 import dynamic from "next/dynamic";
@@ -131,9 +143,14 @@ export async function getServerSideProps({ res }: { res: { setHeader: (name: str
       return 0;
     })
     .slice(0, 8);
+  const offerProducts = completeProducts
+    .filter((product) => productPromotion(product) && imageFor(product) !== "/default-product.png")
+    .sort((a, b) => (productPromotion(b)?.percent || 0) - (productPromotion(a)?.percent || 0))
+    .slice(0, 4);
   return {
     props: {
       products,
+      offerProducts,
       rockSpaceCount: currentCatalog.records.filter(
         (item) => item.brand === "Rock Space" && item.stock > 0,
       ).length,
@@ -157,21 +174,36 @@ function imageFor(product: Product) {
 
 function priceFor(product: Product) {
   const value = Number(product.precio?.detalle || 0);
+  return priceForNumber(value);
+}
+
+function priceForNumber(value: number) {
   return new Intl.NumberFormat("es-HN", {
     style: "currency",
     currency: "HNL",
-    maximumFractionDigits: 0,
+    minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
+    maximumFractionDigits: 2,
   }).format(value);
 }
 
+const QUICK_CATEGORIES = [
+  { ...OFFICIAL_CATEGORIES[0], label: "Carga", icon: BatteryCharging },
+  { ...OFFICIAL_CATEGORIES[1], label: "Protección", icon: ShieldCheck },
+  { ...OFFICIAL_CATEGORIES[2], label: "Audio", icon: Headphones },
+  { ...OFFICIAL_CATEGORIES[3], label: "Smart Tech", icon: Watch },
+  { ...OFFICIAL_CATEGORIES[4], label: "Movilidad", icon: BriefcaseBusiness },
+];
+
 export default function Home({
   products,
+  offerProducts,
   rockSpaceCount,
   homepageBanners,
   flashPromotion,
   googleSiteVerification,
 }: {
   products: Product[];
+  offerProducts: Product[];
   rockSpaceCount: number;
   homepageBanners: MarketingAsset[];
   flashPromotion: MarketingAsset | null;
@@ -298,6 +330,25 @@ export default function Home({
       <LiveMarketingContent initialBanners={homepageBanners} initialPromotion={flashPromotion} />
 
       <main className={styles.page}>
+        <section className={styles.quickPaths} aria-label="Comprar por necesidad">
+          <div className={styles.quickPathsIntro}>
+            <span>COMPRAR POR NECESIDAD</span>
+            <strong>Encuentre más rápido.</strong>
+          </div>
+          <div className={styles.quickPathsGrid}>
+            {QUICK_CATEGORIES.map(({ slug, label, icon: Icon }) => (
+              <Link href={`/categories/${slug}`} key={slug}>
+                <Icon size={22} strokeWidth={1.7} />
+                <span>{label}</span>
+                <b>↗</b>
+              </Link>
+            ))}
+          </div>
+          <Link className={styles.quickPathsAll} href="/categories">
+            Ver todas
+          </Link>
+        </section>
+
         <section className={styles.hero}>
           <div className={styles.heroCopy}>
             <div className={styles.seasonalBadge}><span>MERRY TECPOINT</span><i>NAVIDAD 2026</i></div>
@@ -378,6 +429,13 @@ export default function Home({
           </div>
         </section>
 
+        <section className={styles.trustStrip} aria-label="Beneficios de comprar en TECPOINT">
+          <div><Truck size={24} /><span><strong>Envíos nacionales</strong><small>Reciba donde esté</small></span></div>
+          <div><BadgeCheck size={24} /><span><strong>Compatibilidad clara</strong><small>Elija con confianza</small></span></div>
+          <div><ShieldCheck size={24} /><span><strong>Compra con respaldo</strong><small>Garantía y atención</small></span></div>
+          <div><MessageCircle size={24} /><span><strong>Ayuda por WhatsApp</strong><small>Asesoría antes de comprar</small></span></div>
+        </section>
+
         <section className={styles.categories}>
           <div className={styles.sectionHeading}>
             <div>
@@ -434,6 +492,50 @@ export default function Home({
             ))}
           </div>
         </section>
+
+        {offerProducts.length > 0 && (
+          <section className={styles.offers} aria-labelledby="offers-title">
+            <div className={styles.sectionHeading}>
+              <div>
+                <p className={styles.eyebrow}>AHORRE AL ELEGIR MEJOR</p>
+                <h2 id="offers-title">Ofertas TECPOINT.</h2>
+              </div>
+              <Link className={styles.darkButton} href="/shop">
+                Ver todas las ofertas
+              </Link>
+            </div>
+            <div className={styles.offerGrid}>
+              {offerProducts.map((product) => {
+                const promotion = productPromotion(product);
+                if (!promotion) return null;
+                return (
+                  <article className={styles.offerCard} key={product.id}>
+                    <Link className={styles.offerImage} href={`/shop/${preferredProductSlug(product)}`}>
+                      <span>-{promotion.percent}%</span>
+                      <Image
+                        src={imageFor(product)}
+                        alt={product.producto}
+                        fill
+                        sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 25vw"
+                        onError={productImageFallback}
+                      />
+                    </Link>
+                    <div className={styles.offerInfo}>
+                      <small>{product.marca_producto?.marca || "TECPOINT"} · {product.sku}</small>
+                      <h3>{product.producto}</h3>
+                      <div className={styles.offerPrices}>
+                        <span>{priceForNumber(promotion.regularPrice)}</span>
+                        <strong>{priceForNumber(promotion.promotionalPrice)}</strong>
+                      </div>
+                      <p>Ahorras {priceForNumber(promotion.regularPrice - promotion.promotionalPrice)}</p>
+                      <Link href={`/shop/${preferredProductSlug(product)}`}>Ver oferta <ArrowUpRight size={15} /></Link>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         <section className={styles.products}>
           <div className={styles.sectionHeading}>
