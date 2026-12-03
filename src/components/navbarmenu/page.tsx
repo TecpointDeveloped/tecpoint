@@ -111,6 +111,9 @@ export default function NavbarMenu() {
           <Link href="/cart" aria-label={`Carrito con ${totalQuantity} productos`} className={styles.cart}>
             <ShoppingBag size={21} />
             {totalQuantity > 0 && <span>{totalQuantity}</span>}
+            <span className={styles.cartGifts} aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((gift) => <i key={gift} />)}
+            </span>
           </Link>
 
           <Sheet>
