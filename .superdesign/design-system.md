@@ -12,10 +12,10 @@ TECPOINT is a Honduran technology-accessories retailer. The homepage should make
 - Geometry is crisp, editorial and technological. Prefer thin borders, confident rectangles and restrained rounded corners.
 - Photography and product imagery stay undistorted and clearly visible.
 
-## Seasonal direction: Black November with early Christmas accents
+## Current seasonal direction: Merry TECPOINT
 
-- Black November is the dominant idea: black glass, subtle red metallic glow, precise offer labels and premium contrast.
-- Christmas is secondary and anticipatory: warm white micro-lights, very sparse snow, small gold glints and one restrained pine-green accent at most.
+- Christmas is the active seasonal direction: premium black and TECPOINT red, warm white micro-lights, very sparse snow, restrained gold glints and one pine-green accent at most.
+- Do not show Black November or Halloween messaging in current catalog concepts.
 - Do not use cartoon Santa figures, oversized candy canes, loud green/red stripes or low-cost clip art.
 - Remove all Halloween spiders, webs, bats, ghosts and horror effects.
 - Seasonal decoration must never cover navigation, product cards, text, banners or calls to action and must use `pointer-events: none`.
@@ -24,7 +24,7 @@ TECPOINT is a Honduran technology-accessories retailer. The homepage should make
 ## Layout and components
 
 - Preserve the existing homepage structure and content order: navigation, announcement, hero, promotions, categories, brands, selected products, experience, locations, reviews, closing CTA and footer.
-- Add one slim Black November promotional ribbon near the top with a catalog CTA.
+- Keep the current Merry TECPOINT wholesale hero compact so products remain visible early.
 - Seasonal ambient decoration may sit at viewport edges and within the hero background, never above interactive content.
 - Product and category cards remain white and legible; use seasonal accents only on borders, badges and hover shadows.
 - Maintain mobile readability and avoid excessive vertical space.

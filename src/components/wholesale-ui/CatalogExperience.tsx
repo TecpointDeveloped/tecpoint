@@ -147,10 +147,25 @@ export default function Catalog({
     () => new Map(allProducts.map((p) => [p.sku, p])),
     [allProducts],
   );
-  const popularProducts = useMemo(
-    () => popularSkus.flatMap((sku) => bySku.get(sku) || []),
-    [popularSkus, bySku],
-  );
+  const hyperGearProducts = useMemo(() => {
+    const popularRank = new Map(popularSkus.map((sku, index) => [sku, index]));
+    return allProducts
+      .filter(
+        (product) =>
+          product.brand.trim().toLowerCase() === "hypergear" &&
+          product.stock > 0 &&
+          (product.price ?? 0) > 0 &&
+          !product.image.includes("isologo"),
+      )
+      .sort((a, b) => {
+        const aRank = popularRank.get(a.sku) ?? Number.MAX_SAFE_INTEGER;
+        const bRank = popularRank.get(b.sku) ?? Number.MAX_SAFE_INTEGER;
+        if (aRank !== bRank) return aRank - bRank;
+        if (isNewArrival(a) !== isNewArrival(b)) return isNewArrival(a) ? -1 : 1;
+        return b.stock - a.stock || a.name.localeCompare(b.name, "es");
+      })
+      .slice(0, 12);
+  }, [allProducts, popularSkus]);
   const inCart = useMemo(
     () => new Map(cart.map((p) => [p.sku, p.quantity])),
     [cart],
@@ -622,35 +637,38 @@ export default function Catalog({
             Repite tus listas habituales
           </span>
         </div>
-        {popularProducts.length > 0 && (
-          <section className={styles.popular} aria-labelledby="popular-title">
+        {hyperGearProducts.length > 0 && (
+          <section
+            className={`${styles.popular} ${styles.hyperGearRail}`}
+            aria-labelledby="hypergear-title"
+          >
             <header className={styles.popularHeader}>
               <div>
                 <span>
-                  <TrendingUp size={15} /> BASADO EN VENTAS REALES
+                  <TrendingUp size={15} /> SELECCIÓN PARA MAYOREO
                 </span>
-                <h2 id="popular-title">Productos populares</h2>
-                <p>Los favoritos de nuestros clientes mayoristas.</p>
+                <h2 id="hypergear-title">HyperGear destacado</h2>
+                <p>Tecnología HyperGear lista para impulsar tu inventario.</p>
               </div>
               <div className={styles.popularControls}>
                 <button
                   type="button"
                   onClick={() => scrollPopular(-1)}
-                  aria-label="Ver productos populares anteriores"
+                  aria-label="Ver productos HyperGear anteriores"
                 >
                   <ChevronLeft size={20} />
                 </button>
                 <button
                   type="button"
                   onClick={() => scrollPopular(1)}
-                  aria-label="Ver más productos populares"
+                  aria-label="Ver más productos HyperGear"
                 >
                   <ChevronRight size={20} />
                 </button>
               </div>
             </header>
             <div className={styles.popularTrack} ref={popularTrack}>
-              {popularProducts.map((product, index) => (
+              {hyperGearProducts.map((product, index) => (
                 <article className={styles.popularCard} key={product.sku}>
                   <button
                     type="button"
