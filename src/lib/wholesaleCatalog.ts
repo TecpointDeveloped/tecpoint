@@ -1,5 +1,6 @@
 import compatibilityData from "@/data/wholesale-compatibility-w43.json";
 import blackNovemberData from "@/data/black-november-2026.json";
+import wholesaleInventoryW49 from "@/data/current-wholesale-catalog-w49.json";
 import recoveredMedia from "@/data/recovered-product-media.json";
 import { approvedCatalogProducts, publicCatalog } from "@/lib/catalog";
 import { cleanCategory, titleFacts } from "@/lib/wholesale-ui/productPresentation";
@@ -41,6 +42,18 @@ type BlackNovemberOffer = {
   discountPercent: number;
 };
 const BLACK_NOVEMBER_OFFERS = blackNovemberData as Record<string, BlackNovemberOffer>;
+type W49InventoryRecord = {
+  sku: string;
+  stock: number;
+  bronzePrice: number;
+  detailPrice: number;
+};
+const W49_INVENTORY = new Map(
+  (wholesaleInventoryW49.records as W49InventoryRecord[]).map((record) => [
+    record.sku.trim().toUpperCase(),
+    record,
+  ]),
+);
 const BLACK_NOVEMBER_START = Date.UTC(2026, 10, 1, 6);
 const BLACK_NOVEMBER_END = Date.UTC(2026, 11, 1, 6);
 function activeBlackNovemberOffer(sku: string) {
@@ -56,10 +69,6 @@ const HIDDEN_WHOLESALE_BRANDS = new Set([
   "qmadix",
   "tekya",
   "xiaomi",
-]);
-const AVAILABLE_WITHOUT_EXACT_STOCK = new Set([
-  "FN-40101", "FN-40102", "FN-40103", "FN-40104",
-  "FN-40105", "FN-40106", "FN-40107", "FN-40108",
 ]);
 let cachedProducts: WholesaleProduct[] | undefined;
 let cachedFacets: { brands: string[]; categories: string[] } | undefined;
@@ -95,20 +104,24 @@ export function wholesaleCatalog(sourceProducts?: Product[]): WholesaleProduct[]
   if (!sourceProducts && cachedProducts) return cachedProducts;
   const result = publicCatalog(sourceProducts || approvedCatalogProducts())
     .filter(
-      (product) =>
-        !HIDDEN_WHOLESALE_BRANDS.has(
-          normalize(String(product.marca_producto?.marca || "")),
-        ) &&
-        (activeBlackNovemberOffer(String(product.sku || ""))?.stock ||
-          (product.extradata?.stock === true &&
-            (Number(product.extradata?.inventoryQuantity || 0) > 0 ||
-              AVAILABLE_WITHOUT_EXACT_STOCK.has(String(product.sku || "").trim().toUpperCase())))) &&
-        (Number(product.precio?.mayoreo || 0) > 0 ||
-          Boolean(activeBlackNovemberOffer(String(product.sku || "")))) &&
-        product.extradata?.wholesaleEnabled !== false,
+      (product) => {
+        const inventory = W49_INVENTORY.get(String(product.sku || "").trim().toUpperCase());
+        return (
+          Boolean(inventory) &&
+          !HIDDEN_WHOLESALE_BRANDS.has(
+            normalize(String(product.marca_producto?.marca || "")),
+          ) &&
+          (activeBlackNovemberOffer(String(product.sku || ""))?.stock ||
+            Number(inventory?.stock || 0) > 0) &&
+          (Number(inventory?.bronzePrice || 0) > 0 ||
+            Boolean(activeBlackNovemberOffer(String(product.sku || "")))) &&
+          product.extradata?.wholesaleEnabled !== false
+        );
+      },
     )
     .map((product) => {
-      const rawPrice = Number(product.precio?.mayoreo || 0);
+      const inventory = W49_INVENTORY.get(String(product.sku || "").trim().toUpperCase())!;
+      const rawPrice = Number(inventory.bronzePrice || 0);
       const reference = (compatibilityData as Record<string, { devices?: DeviceCompatibility[]; classification?: string }>)[String(product.sku || "").trim().toLowerCase()];
       const devices = reviewedDevices(
         String(product.producto || ""),
@@ -125,8 +138,8 @@ export function wholesaleCatalog(sourceProducts?: Product[]): WholesaleProduct[]
       const promotionLabel: WholesaleProduct["promotionLabel"] =
         blackNovember?.level === "A1" ? "last-units" : blackNovember ? "offer" : "";
       const image = imageFor(product);
-      const recordedStock = Math.max(0, Number(blackNovember?.stock ?? product.extradata?.inventoryQuantity ?? 0));
-      const stockKnown = recordedStock > 0 || !AVAILABLE_WITHOUT_EXACT_STOCK.has(String(product.sku || "").trim().toUpperCase());
+      const recordedStock = Math.max(0, Number(blackNovember?.stock ?? inventory.stock ?? 0));
+      const stockKnown = true;
       return {
         sku: String(product.sku || "").trim(),
         name: String(product.producto || "Producto TECPOINT").trim(),
@@ -142,7 +155,7 @@ export function wholesaleCatalog(sourceProducts?: Product[]): WholesaleProduct[]
         devices,
         classification: product.extradata?.wholesaleClassification ?? reference?.classification ?? "",
         ...campaignPricing,
-        retailPrice: roundNormalPriceUp(Number(product.precio?.detalle || 0)),
+        retailPrice: roundNormalPriceUp(Number(inventory.detailPrice || 0)),
         dozenPrice: roundNormalPriceUp(Number(product.extradata?.wholesaleDozenPrice || 0)),
         description: String(product.descripcion || "").trim(),
         specifications: {
