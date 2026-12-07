@@ -255,7 +255,7 @@ const Shop = ({ products = [], totalProducts = 0, brands = [], colors = [] }: Sh
       <NavbarMenu />
 
       <div className={blackNovemberStyles.campaignBar}>
-        <strong>Black November</strong> · precios especiales en productos seleccionados · sujeto a existencias
+        <strong>Merry TECPOINT</strong> · precios especiales en productos seleccionados · sujeto a existencias
       </div>
 
       <section className={shopStyles.hero}>
@@ -418,7 +418,7 @@ const Shop = ({ products = [], totalProducts = 0, brands = [], colors = [] }: Sh
               >
                 {promotion && (
                   <div className={blackNovemberStyles.promoHeader}>
-                    <span>BLACK NOVEMBER</span>
+                    <span>MERRY TECPOINT</span>
                     <span>-{promotion.percent}%</span>
                   </div>
                 )}
@@ -485,7 +485,7 @@ const Shop = ({ products = [], totalProducts = 0, brands = [], colors = [] }: Sh
                           <del className={blackNovemberStyles.regularPrice}>L {promotion.regularPrice.toFixed(2)}</del>
                         </div>
                         <div className={blackNovemberStyles.priceRow}>
-                          <span className={`${blackNovemberStyles.priceLabel} ${blackNovemberStyles.promoLabel}`}>Precio Black November</span>
+                          <span className={`${blackNovemberStyles.priceLabel} ${blackNovemberStyles.promoLabel}`}>Precio Merry TECPOINT</span>
                           <strong className={blackNovemberStyles.promoPrice}>L {promotion.promotionalPrice.toFixed(2)}</strong>
                         </div>
                         <p className={blackNovemberStyles.savings}>Ahorras L {savings.toFixed(2)}</p>

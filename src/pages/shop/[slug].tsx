@@ -577,7 +577,7 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
                   <p className="text-[#696969]">Precio Detalle</p>
                   {promotion && (
                     <b className="w-fit rounded-lg bg-black px-3 py-1 text-[11px] font-black uppercase tracking-[.1em] text-white ring-2 ring-[#c8102e]">
-                      <span className="text-[#ff334f]">Black November</span> · {promotion.percent}% OFF
+                      <span className="text-[#ff334f]">Merry TECPOINT</span> · {promotion.percent}% OFF
                     </b>
                   )}
                   {promotion && <del className="text-sm text-[#7b8587]">HNL. {promotion.regularPrice.toFixed(2)}</del>}
@@ -642,7 +642,7 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
 
               <button
                 onClick={() => {
-                  const offer = promotion ? `\nPromoción: BLACK NOVEMBER ${promotion.percent}% OFF\nPrecio normal: HNL. ${promotion.regularPrice.toFixed(2)}\nPrecio promocional mostrado: HNL. ${retailPrice.toFixed(2)}` : "";
+                  const offer = promotion ? `\nPromoción: MERRY TECPOINT ${promotion.percent}% OFF\nPrecio normal: HNL. ${promotion.regularPrice.toFixed(2)}\nPrecio promocional mostrado: HNL. ${retailPrice.toFixed(2)}` : "";
                   const message = `https://tecpoint.ws/shop/${product.slug}\n\nHola Tecpoint, quiero ordenar un: \n \n${product.producto}\nSKU : ${product.sku}\ncantidad : ${quantity}${offer}`;
                   trackContact("WhatsApp producto");
                   const whatsappUrl = whatsappLink(mainWhatsApp, message);

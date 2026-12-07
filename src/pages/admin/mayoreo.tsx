@@ -5,6 +5,7 @@ import { useRouter } from "next/router";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/context/useAuth";
 import { isAdminEmail } from "@/lib/adminAccess";
+import { prepareAdminImage } from "@/lib/adminImageUpload";
 import styles from "@/styles/adminWholesale.module.css";
 
 type Product = { id:string; sku:string; producto:string; brand:string; image:string; wholesaleImage:string; retailPrice:number; wholesalePrice:number; wholesaleEnabled:boolean; wholesaleCategory:string };
@@ -89,9 +90,9 @@ export default function AdminWholesale({ standalone = false }: { standalone?: bo
   }
 
   async function uploadImage(product:Product,file?:File){
-    if(!file)return;if(!file.type.startsWith("image/")){setError("Seleccione un archivo de imagen válido.");return;}if(file.size>6*1024*1024){setError("La imagen debe pesar menos de 6 MB.");return;}
+    if(!file)return;
     setUploadingId(product.id);setError("");setSuccess("");
-    try{const dataUrl=await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||""));reader.onerror=()=>reject(new Error("No fue posible leer la imagen."));reader.readAsDataURL(file);});const data=await request("POST",{id:product.id,dataUrl},"/api/wholesale-admin/image");setProducts(current=>current.map(item=>item.id===product.id?{...item,image:data.url,wholesaleImage:data.url}:item));setSuccess(`Imagen de ${product.sku} actualizada correctamente.`);}
+    try{const dataUrl=await prepareAdminImage(file);const data=await request("POST",{id:product.id,dataUrl},"/api/wholesale-admin/image");setProducts(current=>current.map(item=>item.id===product.id?{...item,image:data.url,wholesaleImage:data.url}:item));setSuccess(`Imagen de ${product.sku} actualizada correctamente.`);}
     catch(reason){setError(reason instanceof Error?reason.message:"No fue posible subir la imagen.");}
     finally{setUploadingId("");}
   }
@@ -127,7 +128,7 @@ export default function AdminWholesale({ standalone = false }: { standalone?: bo
         <div className={styles.productOverview}>
           <div className={styles.productImage}>{product.image?<Image src={encodeURI(product.image)} alt={product.producto||product.sku} width={144} height={144} unoptimized/>:<span className={styles.noImage}>SIN<br/>IMAGEN</span>}</div>
           <div className={styles.productInfo}><button type="button" className={styles.skuButton} onClick={()=>navigator.clipboard?.writeText(product.sku)} title="Copiar SKU">SKU {product.sku||"SIN SKU"}</button><h2>{product.producto||"Producto sin nombre"}</h2><p>{product.brand||"Sin marca"} · {product.wholesaleCategory||"Sin categoría"}</p><div className={styles.badges}>{product.wholesaleEnabled&&product.wholesalePrice>0?<b>VISIBLE EN MAYOREO</b>:<em>OCULTO</em>}<span>L {product.wholesalePrice.toLocaleString("es-HN",{minimumFractionDigits:2})}</span></div></div>
-          <div className={styles.imageActions}><span>IMAGEN DEL PRODUCTO</span><label className={styles.quickUpload}>{uploadingId===product.id?"Subiendo y optimizando…":product.image?"Cambiar imagen":"Subir imagen"}<input type="file" accept="image/png,image/jpeg,image/webp,image/avif" disabled={Boolean(uploadingId)} onChange={event=>{void uploadImage(product,event.target.files?.[0]);event.currentTarget.value="";}}/></label><small>JPG, PNG, WebP o AVIF · máximo 6 MB</small></div>
+          <div className={styles.imageActions}><span>IMAGEN DEL PRODUCTO</span><label className={styles.quickUpload}>{uploadingId===product.id?"Subiendo y optimizando…":product.image?"Cambiar imagen":"Subir imagen"}<input type="file" accept="image/png,image/jpeg,image/webp,image/avif" disabled={Boolean(uploadingId)} onChange={event=>{void uploadImage(product,event.target.files?.[0]);event.currentTarget.value="";}}/></label><small>JPG, PNG, WebP o AVIF · hasta 15 MB antes de optimizar</small></div>
         </div>
         <details className={styles.productEditor}><summary>Editar precio, categoría y publicación <span>＋</span></summary><form onSubmit={event=>saveProduct(event,product)}><label>Precio de mayoreo<input name="wholesalePrice" type="number" min="0" step="0.01" defaultValue={product.wholesalePrice}/></label><label>Categoría de mayoreo<input name="wholesaleCategory" list="wholesale-categories" defaultValue={product.wholesaleCategory}/></label><label className={styles.imageField}>URL de imagen exclusiva<input name="wholesaleImage" type="url" defaultValue={product.wholesaleImage} placeholder="Opcional: pegue una URL de imagen"/><small>También puede usar el botón “Cambiar imagen” de arriba.</small></label><label className={styles.check}><input name="wholesaleEnabled" type="checkbox" defaultChecked={product.wholesaleEnabled}/>Mostrar en catálogo de Mayoreo</label><p>Precio de detalle actual: L {product.retailPrice.toLocaleString("es-HN",{minimumFractionDigits:2})}</p><button disabled={busy}>Guardar cambios</button></form></details>
       </article>):<div className={styles.empty}>{query?<>No encontramos productos con “{query}”. Revise el SKU e intente nuevamente.</>:onlyMissingImages?"Todos los productos de esta búsqueda tienen imagen.":"No hay productos para mostrar."}</div>}</section>

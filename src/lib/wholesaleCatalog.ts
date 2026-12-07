@@ -1,6 +1,6 @@
 import compatibilityData from "@/data/wholesale-compatibility-w43.json";
 import blackNovemberData from "@/data/black-november-2026.json";
-import wholesaleInventoryW49 from "@/data/current-wholesale-catalog-w49.json";
+import wholesaleInventory from "@/data/current-catalog-w50.json";
 import recoveredMedia from "@/data/recovered-product-media.json";
 import { approvedCatalogProducts, publicCatalog } from "@/lib/catalog";
 import { cleanCategory, titleFacts } from "@/lib/wholesale-ui/productPresentation";
@@ -42,14 +42,8 @@ type BlackNovemberOffer = {
   discountPercent: number;
 };
 const BLACK_NOVEMBER_OFFERS = blackNovemberData as Record<string, BlackNovemberOffer>;
-type W49InventoryRecord = {
-  sku: string;
-  stock: number;
-  bronzePrice: number;
-  detailPrice: number;
-};
-const W49_INVENTORY = new Map(
-  (wholesaleInventoryW49.records as W49InventoryRecord[]).map((record) => [
+const WHOLESALE_INVENTORY = new Map(
+  wholesaleInventory.records.map((record) => [
     record.sku.trim().toUpperCase(),
     record,
   ]),
@@ -78,6 +72,7 @@ function imageFor(product: Product) {
   const recovered = (recoveredMedia as Record<string, { image: string }>)[product.sku];
   return (
     product.extradata?.wholesaleImage ||
+    (product.extradata?.manualDetailImage ? product.imagenes?.imagen_01?.img : undefined) ||
     recovered?.image ||
     product.imagenes?.imagen_01?.img ||
     Object.values(product.imagenes || {})[0]?.img ||
@@ -105,7 +100,7 @@ export function wholesaleCatalog(sourceProducts?: Product[]): WholesaleProduct[]
   const result = publicCatalog(sourceProducts || approvedCatalogProducts())
     .filter(
       (product) => {
-        const inventory = W49_INVENTORY.get(String(product.sku || "").trim().toUpperCase());
+        const inventory = WHOLESALE_INVENTORY.get(String(product.sku || "").trim().toUpperCase());
         return (
           Boolean(inventory) &&
           !HIDDEN_WHOLESALE_BRANDS.has(
@@ -120,7 +115,7 @@ export function wholesaleCatalog(sourceProducts?: Product[]): WholesaleProduct[]
       },
     )
     .map((product) => {
-      const inventory = W49_INVENTORY.get(String(product.sku || "").trim().toUpperCase())!;
+      const inventory = WHOLESALE_INVENTORY.get(String(product.sku || "").trim().toUpperCase())!;
       const rawPrice = Number(inventory.bronzePrice || 0);
       const reference = (compatibilityData as Record<string, { devices?: DeviceCompatibility[]; classification?: string }>)[String(product.sku || "").trim().toLowerCase()];
       const devices = reviewedDevices(

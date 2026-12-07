@@ -108,11 +108,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
             ...(existingData?.extradata?.manualDetailPrice ? { detalle: existingData.precio?.detalle } : {}),
             ...(existingData?.extradata?.manualWholesalePrice ? { mayoreo: existingData.precio?.mayoreo } : {}),
           },
-          imagenes: product.imagenes,
+          imagenes: existingData?.extradata?.manualDetailImage ? existingData.imagenes : product.imagenes,
           extradata: {
             ...product.extradata,
             ...(existingData?.extradata?.manualDetailPrice ? { manualDetailPrice: true } : {}),
             ...(existingData?.extradata?.manualWholesalePrice ? { manualWholesalePrice: true } : {}),
+            ...(existingData?.extradata?.manualDetailImage ? { manualDetailImage: true, imagePending: false } : {}),
             ...(typeof existingData?.extradata?.wholesaleEnabled === "boolean" ? { wholesaleEnabled: existingData.extradata.wholesaleEnabled } : {}),
             ...(existingData?.extradata?.wholesaleCategory ? { wholesaleCategory: existingData.extradata.wholesaleCategory } : {}),
             ...(existingData?.extradata?.wholesaleImage ? { wholesaleImage: existingData.extradata.wholesaleImage } : {}),
@@ -163,7 +164,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       }
       if ("wholesaleEnabled" in req.body) updates["extradata.wholesaleEnabled"] = Boolean(req.body.wholesaleEnabled);
       if ("wholesaleCategory" in req.body) updates["extradata.wholesaleCategory"] = text(req.body.wholesaleCategory, 120);
-      if ("imagen" in req.body) updates["imagenes.imagen_01"] = { id: "imagen_01", img: text(req.body.imagen, 2000) };
+      if ("imagen" in req.body) {
+        const image = text(req.body.imagen, 2000);
+        if (image !== (previous.imagenes?.imagen_01?.img || "")) {
+          updates["imagenes.imagen_01"] = { id: "imagen_01", img: image };
+          updates["extradata.manualDetailImage"] = Boolean(image);
+          updates["extradata.imagePending"] = !image;
+        }
+      }
       await reference.update(updates);
       return res.status(200).json({ ok: true });
     }

@@ -1117,7 +1117,7 @@ export default function Catalog({
                             )}
                             {hasOffer(p) && (
                               <span className={styles.blackOfferBadge}>
-                                <b>BLACK NOVEMBER</b>
+                                <b>MERRY TECPOINT</b>
                                 <strong>OFERTA −{offerPercent(p)}%</strong>
                               </span>
                             )}
@@ -1154,7 +1154,7 @@ export default function Catalog({
                           <div className={styles.price}>
                             <span>
                               {hasOffer(p)
-                                ? "PRECIO BLACK NOVEMBER"
+                                ? "PRECIO MERRY TECPOINT"
                                 : "MAYOREO"}
                             </span>
                             {hasOffer(p) && (

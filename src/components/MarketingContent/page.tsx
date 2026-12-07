@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import styles from "@/styles/marketingContent.module.css";
-import { useSiteConfig, whatsappLink } from "@/lib/siteConfig";
 
 export type MarketingAsset = {
   id: string;
@@ -186,22 +185,8 @@ export function HomepageBannerCarousel({ assets }: { assets: MarketingAsset[] })
 }
 
 export function LiveMarketingContent({ initialBanners, initialPromotion }: { initialBanners: MarketingAsset[]; initialPromotion?: MarketingAsset | null }) {
-  const { mainWhatsApp } = useSiteConfig();
   const [banners, setBanners] = useState(initialBanners);
   const [promotion, setPromotion] = useState(initialPromotion || null);
-  const blackNovemberBanner: MarketingAsset = {
-    id: "black-november-2026",
-    title: "Black November: super precios",
-    imageUrl: "/images/banners-current/black-november-2026.webp",
-    mobileImageUrl: "/images/banners-current/black-november-2026.webp",
-    linkUrl: whatsappLink(
-      mainWhatsApp,
-      "Hola TECPOINT, vi el banner Black November y quiero conocer las promociones disponibles.",
-    ),
-    cta: "Ver promociones",
-    alt: "Black November TECPOINT: super precios en cobertores, audio, envío gratis y Optimus Card",
-    artworkOnly: true,
-  };
   const fonengBanner: MarketingAsset = {
     id: "foneng-nuevo-ingreso",
     title: "FONENG: nueva marca en TECPOINT",
@@ -213,9 +198,8 @@ export function LiveMarketingContent({ initialBanners, initialPromotion }: { ini
     artworkOnly: true,
   };
   const visibleBanners = [
-    blackNovemberBanner,
     fonengBanner,
-    ...banners.filter((banner) => banner.id !== blackNovemberBanner.id && banner.id !== fonengBanner.id && banner.id !== "octubre-de-miedo-2026"),
+    ...banners.filter((banner) => banner.id !== "black-november-2026" && banner.id !== fonengBanner.id && banner.id !== "octubre-de-miedo-2026"),
   ];
   useEffect(() => {
     const controller = new AbortController();

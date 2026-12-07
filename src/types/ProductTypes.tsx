@@ -53,6 +53,7 @@ export interface Product {
     wholesaleCategory?: string;
     wholesaleImage?: string;
     wholesaleThumbnail?: string;
+    manualDetailImage?: boolean;
     wholesaleClassification?: string;
     wholesaleDozenPrice?: number;
     compatibleDevices?: Array<{ manufacturer: string; model: string }>;

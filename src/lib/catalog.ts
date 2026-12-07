@@ -1,8 +1,7 @@
 import { Product } from "@/types/ProductTypes";
 import validatedCatalog from "@/data/validated-web-catalog.json";
-import currentCatalog from "@/data/current-catalog-w40.json";
+import currentCatalog from "@/data/current-catalog-w50.json";
 import approvedImages from "@/data/approved-product-images.json";
-import retailBlackFriday from "@/data/black-friday-retail-2026.json";
 import { brandLogo, canonicalBrandName } from "@/lib/brands";
 
 const verifiedGhostekSkus = new Set([
@@ -143,7 +142,7 @@ type ValidatedEntry = {
 
 const records = validatedCatalog.records as Record<string, ValidatedEntry>;
 const currentInventory = new Map(
-  currentCatalog.records.map((item) => [String(item.sku).trim(), item]),
+  currentCatalog.records.map((item) => [String(item.sku).trim().toUpperCase(), item]),
 );
 
 export function normalizeText(value: string) {
@@ -290,7 +289,7 @@ export function getValidatedEntry(sku?: string) {
 }
 
 export function getCurrentInventory(sku?: string) {
-  return sku ? currentInventory.get(String(sku).trim()) : undefined;
+  return sku ? currentInventory.get(String(sku).trim().toUpperCase()) : undefined;
 }
 
 export type ProductPromotion = {
@@ -300,58 +299,11 @@ export type ProductPromotion = {
   label: string;
 };
 
-type RetailBlackFridayOffer = {
-  sku: string;
-  description: string;
-  category: string;
-  brand: string;
-  campaignLabel: string;
-  plazaStock: number;
-  vieraStock: number;
-  originalPrice: number;
-  promotionalPrice: number;
-  discountPercent: number;
-  promotionalValue: number;
-};
-
-const retailBlackFridayOffers = retailBlackFriday as Record<string, RetailBlackFridayOffer>;
-
-export function retailBlackFridayOffer(product: Pick<CatalogProduct, "sku">) {
-  return retailBlackFridayOffers[String(product.sku || "").trim().toUpperCase()] || null;
-}
-
-export function isBlackFridayCase(product: CatalogProduct) {
-  const brand = normalizeText(product.marca_producto?.marca || "");
-  if (brand !== "ghostek" && brand !== "xbase") return false;
-  return /\b(case|cover|cobertor|forro|funda|protector)\b/.test(
-    normalizeText(`${product.producto || ""} ${product.descripcion || ""} ${product.Subcategorias || ""}`),
-  );
-}
-
-export function blackFridayCasePrice(product: CatalogProduct) {
-  const exactOffer = retailBlackFridayOffer(product);
-  if (exactOffer) return exactOffer.promotionalPrice;
-  const regularPrice = Number(product.precio?.detalle || 0);
-  return isBlackFridayCase(product) && regularPrice > 0
-    ? Math.round(regularPrice * 0.85 * 100) / 100
-    : regularPrice;
-}
-
 /**
  * Reads the active commercial promotion from the inventory source of truth.
  * We intentionally do not infer discounts from visual labels or product copy.
  */
 export function productPromotion(product: CatalogProduct): ProductPromotion | null {
-  const exactOffer = retailBlackFridayOffer(product);
-  if (exactOffer) {
-    return {
-      percent: exactOffer.discountPercent,
-      regularPrice: exactOffer.originalPrice,
-      promotionalPrice: exactOffer.promotionalPrice,
-      label: `BLACK NOVEMBER · ${exactOffer.discountPercent}% DE DESCUENTO`,
-    };
-  }
-
   const inventory = getCurrentInventory(product.sku);
   const category = String(inventory?.category || product.categorias?.[0] || "");
   const categoryMatch = category.match(/PROMOCI(?:O|Ó)N\s*(\d{1,2})\s*%/i);
@@ -367,7 +319,7 @@ export function productPromotion(product: CatalogProduct): ProductPromotion | nu
     percent,
     regularPrice,
     promotionalPrice: Math.round(regularPrice * (1 - percent / 100) * 100) / 100,
-    label: `${percent}% DE DESCUENTO`,
+    label: `MERRY TECPOINT · ${percent}% DE DESCUENTO`,
   };
 }
 
@@ -410,7 +362,7 @@ export function approvedCatalogProducts(includeMissingPrice = false): Product[] 
       imagenes: approvedProductImages(sku, image),
       extradata: {
         upc: inventory.upc,
-        stock: inventory.stock > 0 || fonengGallerySkus.has(sku),
+        stock: inventory.stock > 0,
         inventoryQuantity: inventory.stock,
         imagePending: !exactImage,
         wholesaleEnabled: inventory.bronzePrice > 0,
@@ -592,7 +544,9 @@ export function enrichProduct<T extends CatalogProduct>(product: T) {
     inventory?.brand || product.marca_producto?.marca,
   );
   const displayBrand = isGenericProduct(product) ? "Genérico" : brand;
-  const approvedPrimaryImage = (approvedImages as Record<string, string>)[product.sku];
+  const approvedPrimaryImage = product.extradata?.manualDetailImage
+    ? undefined
+    : (approvedImages as Record<string, string>)[product.sku];
   const officialGhostekImage = brand === "Ghostek" && verifiedGhostekSkus.has(product.sku)
     ? approvedPrimaryImage
     : undefined;
@@ -639,7 +593,7 @@ export function enrichProduct<T extends CatalogProduct>(product: T) {
       ...(product.extradata || {}),
       upc: inventory?.upc || product.extradata?.upc || "",
       stock: inventory
-        ? inventory.stock > 0 || fonengGallerySkus.has(product.sku)
+        ? inventory.stock > 0
         : product.extradata?.stock,
       inventoryQuantity: inventory?.stock ?? product.extradata?.inventoryQuantity,
       ...(genericMissingImage ? { imagePending: true } : {}),
@@ -741,9 +695,11 @@ export function deduplicateProducts<T extends Product>(products: T[]) {
   for (const product of products) {
     const key = normalizeText(product.sku || "") || product.id;
     const existing = bySku.get(key);
+    const hasManualImage = Boolean(product.extradata?.manualDetailImage);
+    const existingManualImage = Boolean(existing?.extradata?.manualDetailImage);
     const hasManualPrice = Boolean(product.extradata?.manualDetailPrice || product.extradata?.manualWholesalePrice);
     const existingManualPrice = Boolean(existing?.extradata?.manualDetailPrice || existing?.extradata?.manualWholesalePrice);
-    if (!existing || (hasManualPrice && !existingManualPrice) || (hasManualPrice === existingManualPrice && completenessScore(product) > completenessScore(existing))) {
+    if (!existing || (hasManualImage && !existingManualImage) || (hasManualImage === existingManualImage && ((hasManualPrice && !existingManualPrice) || (hasManualPrice === existingManualPrice && completenessScore(product) > completenessScore(existing))))) {
       bySku.set(key, product);
     }
   }

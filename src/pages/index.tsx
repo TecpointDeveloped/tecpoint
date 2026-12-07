@@ -7,7 +7,7 @@ import { Product } from "@/types/ProductTypes";
 import NavbarMenu from "@/components/navbarmenu/page";
 import Footer from "@/components/Footer/page";
 import styles from "@/styles/home2026.module.css";
-import currentCatalog from "@/data/current-catalog-w40.json";
+import currentCatalog from "@/data/current-catalog-w50.json";
 import {
   enrichProduct,
   approvedCatalogProducts,
@@ -565,7 +565,7 @@ export default function Home({
                   {FONENG_NEW_SKUS.has(product.sku) ? (
                     <span>Nuevo · FONENG</span>
                   ) : promotion ? (
-                    <span className={styles.offerBadge}>Black November · -{promotion.percent}%</span>
+                    <span className={styles.offerBadge}>Merry TECPOINT · -{promotion.percent}%</span>
                   ) : isNewProduct(product) ? <span>Nuevo</span> : index < 2 && <span>Selección</span>}
                   <Image
                     src={imageFor(product)}

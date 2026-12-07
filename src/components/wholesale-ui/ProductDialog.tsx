@@ -79,7 +79,7 @@ export function ProductDialog({
           <div className={styles.blackPromoFlags}>
             {isNewArrival(detail) && <em className={styles.newProductFlag}>NUEVO</em>}
             {hasOffer(detail) && (
-              <span>BLACK NOVEMBER · OFERTA −{offerPercent(detail)}%</span>
+              <span>MERRY TECPOINT · OFERTA −{offerPercent(detail)}%</span>
             )}
             {isLiquidation(detail) && <strong>ÚLTIMAS UNIDADES</strong>}
           </div>
@@ -92,7 +92,7 @@ export function ProductDialog({
           <div className={styles.detailPrice}>
             <span>
               {hasOffer(detail)
-                ? "PRECIO BLACK NOVEMBER"
+                ? "PRECIO MERRY TECPOINT"
                 : "PRECIO MAYORISTA"}
             </span>
             {hasOffer(detail) && (
