@@ -310,6 +310,12 @@ const approvedRetailPrices: Readonly<Partial<Record<string, number>>> = merryTec
 // Explicit no-increase exceptions from the prior audited production rollout.
 const priceHolds: Readonly<Partial<Record<string, number>>> = merryTecpointPriceHolds;
 const LAST_UNITS_DISCOUNT_PERCENT = 15;
+export const RETAIL_LIQUIDATION_SLUG = "liquidacion";
+
+export function isRetailLiquidation(product: CatalogProduct) {
+  const stock = product.extradata?.inventoryQuantity ?? getCurrentInventory(product.sku)?.stock;
+  return product.extradata?.stock !== false && (stock === 1 || stock === 2);
+}
 
 export function productPromotion(product: CatalogProduct): ProductPromotion | null {
   if (!MERRY_TECPOINT_ACTIVE) return null;
@@ -317,9 +323,8 @@ export function productPromotion(product: CatalogProduct): ProductPromotion | nu
   const approved = approvedRetailPrices[sku];
   const regular = Math.round(Number(product.precio?.detalle || 0) * 100);
   if (!Number.isSafeInteger(regular) || regular <= 0) return null;
-  const stock = product.extradata?.inventoryQuantity ?? getCurrentInventory(sku)?.stock;
   const htmlOffer = approved !== undefined;
-  if (!htmlOffer && (product.extradata?.stock === false || (stock !== 1 && stock !== 2))) return null;
+  if (!htmlOffer && !isRetailLiquidation(product)) return null;
   // Offers in the HTML always take precedence; the 15% is never stacked.
   const promotional = htmlOffer
     ? Math.min(approved, priceHolds[sku] ?? approved)

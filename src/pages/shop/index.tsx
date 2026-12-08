@@ -23,6 +23,8 @@ import {
   productColor,
   productAddedTime,
   isNewProduct,
+  isRetailLiquidation,
+  RETAIL_LIQUIDATION_SLUG,
   productPromotion,
   publicCatalog,
 } from "@/lib/catalog";
@@ -101,9 +103,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       const matchesBrand = brand
         ? normalizeText(product.marca_producto?.marca || "") === normalizeText(brand)
         : true;
-      const matchesCategory = category && category !== "all"
-        ? (product.categorias || []).some((item) => categorySlug(item) === category)
-        : true;
+      const matchesCategory = category === RETAIL_LIQUIDATION_SLUG
+        ? isRetailLiquidation(product)
+        : !category || category === "all" ||
+          (product.categorias || []).some((item) => categorySlug(item) === category);
       const matchesColor = color
         ? normalizeText(productColor(product)) === normalizeText(color)
         : true;
@@ -340,6 +343,7 @@ const Shop = ({ products = [], totalProducts = 0, brands = [], colors = [] }: Sh
                 <SelectGroup>
                   <SelectLabel>Categorías</SelectLabel>
                   <SelectItem value="all">Todas</SelectItem>
+                  <SelectItem value={RETAIL_LIQUIDATION_SLUG}>Liquidación</SelectItem>
                   {OFFICIAL_CATEGORIES.map((category) => (
                     <SelectItem key={category.slug} value={category.slug}>{category.name}</SelectItem>
                   ))}

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { effectiveRetailPrice, productPromotion } from "../src/lib/catalog";
+import { effectiveRetailPrice, isRetailLiquidation, productPromotion } from "../src/lib/catalog";
 
 const product = (sku: string, price: number, units: number) => ({
   sku, producto: sku, descripcion: sku, slug: sku, categorias: ["PROMOCIÓN 30%"],
@@ -24,4 +24,11 @@ test("una oferta del HTML no acumula el 15%, incluso si es menos del 15%", () =>
 test("se respeta el precio congelado y no se publica una oferta por encima de la base", () => {
   assert.equal(effectiveRetailPrice(product("USG-AUDBOOM", 2100, 1)), 1680);
   assert.equal(effectiveRetailPrice(product("GHOCAS3040", 295, 1)), 295);
+});
+
+test("Liquidación filtra por una o dos unidades, con o sin oferta del HTML", () => {
+  assert.equal(isRetailLiquidation(product("NEW-TEST", 100, 1)), true);
+  assert.equal(isRetailLiquidation(product("AS-36388", 1150, 2)), true);
+  for (const units of [0, 3, 5]) assert.equal(isRetailLiquidation(product("NEW-TEST", 100, units)), false);
+  assert.equal(effectiveRetailPrice(product("AS-36388", 1150, 2)), 1035);
 });
