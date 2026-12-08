@@ -1679,13 +1679,9 @@
 }
 @media (max-width: 680px) {
   .announcement {
-    justify-content: flex-start;
-    white-space: nowrap;
-    overflow: hidden;
-    font-size: 8px;
-  }
-  .announcement span:last-child {
-    display: none;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    text-align: center;
   }
   .heroCopy {
     padding: 70px 22px 42px;
