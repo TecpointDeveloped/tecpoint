@@ -10,6 +10,8 @@ import { getFirebaseAdmin } from "@/lib/firebaseAdmin";
 import {
   approvedCatalogProducts,
   enrichProduct,
+  effectiveRetailPrice,
+  productPromotion,
   getCurrentInventory,
   preferredProductSlug,
   publicCatalog,
@@ -58,7 +60,7 @@ const CASES_GHOSTEK_XBASE: CommercialCollection = {
   name: "Cobertores Ghostek + XBase",
   slug: "cobertores-ghostek-xbase-15",
   description:
-    "Protección seleccionada para su teléfono con 15% de descuento por tiempo limitado.",
+    "Protección seleccionada para su teléfono. Consulte el precio vigente de cada modelo.",
   heroImageUrl: "",
   productSkus: [],
   keywords: [],
@@ -77,18 +79,11 @@ const image = (product: Product) =>
   product.imagenes?.imagen_01?.img ||
   Object.values(product.imagenes || {})[0]?.img ||
   "/default-product.png";
-const price = (product: Product) =>
+const price = (value: number) =>
   new Intl.NumberFormat("es-HN", {
     style: "currency",
     currency: "HNL",
-    maximumFractionDigits: 0,
-  }).format(Number(product.precio?.detalle || 0));
-const discountedPrice = (product: Product, percent: number) =>
-  new Intl.NumberFormat("es-HN", {
-    style: "currency",
-    currency: "HNL",
-    maximumFractionDigits: 0,
-  }).format(Number(product.precio?.detalle || 0) * (1 - percent / 100));
+  }).format(value);
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({
   params,
@@ -242,14 +237,13 @@ export default function CollectionLanding({ campaign, products }: Props) {
                 campaign.name
               )}
             </h1>
-            <h2>{isCasesSale ? "15% menos. Protección que sí se nota." : "Accesorios para celebrar a lo grande."}</h2>
+            <h2>{isCasesSale ? "Protección que sí se nota." : "Accesorios para celebrar a lo grande."}</h2>
             <span>{campaign.description}</span>
             <a href="#productos">Explorar selección</a>
           </div>
           <div className={styles.visual}>
             {isCasesSale ? (
               <div className={styles.caseBrandStage} aria-label="Ghostek y XBase">
-                <span>15%</span>
                 <Image src="/logos/ghostek.png" alt="Ghostek" width={220} height={90} priority />
                 <i />
                 <Image src="/logos/xbase.png" alt="XBase" width={220} height={90} priority />
@@ -292,13 +286,15 @@ export default function CollectionLanding({ campaign, products }: Props) {
           <header>
             <div>
               <p>SELECCIÓN TECPOINT</p>
-              <h2>{isCasesSale ? "Cobertores con 15% de descuento." : "Regalos que conectan con su mundo."}</h2>
+              <h2>{isCasesSale ? "Explorá los cobertores de la selección." : "Regalos que conectan con su mundo."}</h2>
             </div>
             <Link href="/shop">Ver toda la tienda →</Link>
           </header>
           {products.length ? (
             <div className={styles.grid}>
-              {products.map((product) => (
+              {products.map((product) => {
+                const promotion = productPromotion(product);
+                return (
                 <Link
                   href={`/shop/${preferredProductSlug(product)}`}
                   className={styles.card}
@@ -316,16 +312,16 @@ export default function CollectionLanding({ campaign, products }: Props) {
                   </div>
                   <small>{product.marca_producto?.marca || "TECPOINT"}</small>
                   <h3>{product.producto}</h3>
-                  {isCasesSale && <b className={styles.discountBadge}><span>BLACK FRIDAY</span>15% DE DESCUENTO</b>}
-                  {isCasesSale ? (
+                  {promotion && <b className={styles.discountBadge}>OFERTA MERRY TECPOINT</b>}
+                  {promotion ? (
                     <div className={styles.promoPrice}>
-                      <del>{price(product)}</del>
-                      <strong>{discountedPrice(product, campaign.discountPercent || 15)}</strong>
+                      <del>{price(promotion.regularPrice)}</del>
+                      <strong>{price(promotion.promotionalPrice)}</strong>
                     </div>
-                  ) : <strong>{price(product)}</strong>}
+                  ) : <strong>{price(effectiveRetailPrice(product))}</strong>}
                   <span>Ver producto →</span>
                 </Link>
-              ))}
+              ); })}
             </div>
           ) : (
             <div className={styles.empty}>

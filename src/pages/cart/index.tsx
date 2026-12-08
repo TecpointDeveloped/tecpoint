@@ -11,7 +11,9 @@ import { trackContact, trackInitiateCheckout } from "@/lib/tracking";
 import { useSiteConfig, whatsappLink } from "@/lib/siteConfig";
 
 const CartPage = () => {
-  const [cart, setCart] = useState<CartItem[]>([]);
+  const [localCart, setCart] = useState<CartItem[]>([]);
+  const [quote, setQuote] = useState<{ key: string; items: { unitPrice: number; available: boolean }[] } | null>(null);
+  const [quoteError, setQuoteError] = useState("");
   const [referralInput, setReferralInput] = useState("");
   const [referralError, setReferralError] = useState("");
   const [referralLoading, setReferralLoading] = useState(false);
@@ -19,7 +21,11 @@ const CartPage = () => {
   const [optimusRequested, setOptimusRequested] = useState(false);
   const [appliedReferral, setAppliedReferral] = useState<null | { code: string; ownerName: string; discountPercent: number; subtotal: number; discount: number; total: number }>(null);
 
-  const { cart: storedCart } = useCartStore();
+  const { cart: storedCart, removeFromCart, updateQuantity } = useCartStore();
+  const quoteKey = JSON.stringify(localCart.map(({ sku, quantity }) => ({ sku, quantity })));
+  const currentQuote = quote?.key === quoteKey ? quote.items : null;
+  const cart = localCart.map((item, index) => ({ ...item, precio: currentQuote?.[index]?.unitPrice }));
+  const canOrder = Boolean(cart.length && currentQuote?.every(item => item.available));
   const { currentUser } = useAuth();
   const { locations, mainWhatsApp, wholesaleWhatsApp } = useSiteConfig();
   const [selectedUserIndex, setSelectedUserIndex] = useState<number | null>(null);
@@ -44,7 +50,7 @@ const CartPage = () => {
       status: "Active",
     }
   ];
-  const cartSubtotal = cart.reduce((acc, item) => acc + (item.precio || 0) * item.quantity, 0);
+  const cartSubtotal = cart.reduce((acc, item) => acc + Math.round((item.precio || 0) * 100) * item.quantity, 0) / 100;
   const optimusDiscount = Math.round(cartSubtotal * 0.1 * 100) / 100;
   const optimusEstimatedTotal = Math.round((cartSubtotal - optimusDiscount) * 100) / 100;
 
@@ -60,25 +66,37 @@ const CartPage = () => {
     setCart(updatedCart);
   }, [storedCart]);
 
+  useEffect(() => {
+    if (quoteKey === "[]") return;
+    const controller = new AbortController();
+    fetch("/api/retail-quote", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: `{"items":${quoteKey}}`, signal: controller.signal,
+    }).then(async response => {
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error);
+      setQuote({ key: quoteKey, items: data.items });
+      setQuoteError("");
+    }).catch(error => {
+      if (!controller.signal.aborted) setQuoteError(error.message || "No se pudo verificar el pedido.");
+    });
+    return () => controller.abort();
+  }, [quoteKey]);
+
   const handleRemoveFromCart = (id: string) => {
-    const updatedCart = cart.filter((item) => item.id !== id);
-    setCart(updatedCart);
-    localStorage.setItem("cart_tecpoint", JSON.stringify(updatedCart));
+    removeFromCart(id);
     setAppliedReferral(null);
   };
 
   const handleQuantityChange = (id: string, quantity: number) => {
-    const updatedCart = cart.map((item) =>
-      item.id === id ? { ...item, quantity } : item
-    );
-    setCart(updatedCart);
-    localStorage.setItem("cart_tecpoint", JSON.stringify(updatedCart));
+    updateQuantity(id, quantity);
     setAppliedReferral(null);
   };
 
   const referralItems = () => cart.map((item) => ({ sku: item.sku, quantity: item.quantity }));
 
   const applyReferral = async () => {
+    if (!canOrder) return;
     if (optimusRequested) {
       setReferralError("El beneficio Optimus Card no se acumula con códigos. Desactívelo para aplicar un código.");
       return;
@@ -98,7 +116,7 @@ const CartPage = () => {
   };
 
   const handleWhatsAppOrder = async () => {
-    if (orderSubmitting) return;
+    if (orderSubmitting || !canOrder) return;
     const phoneNumberTegucigalpa = locations.find((item) => /portal/i.test(item.name))?.phone || mainWhatsApp;
     const phoneNumberCarolina = locations.find((item) => /carolina/i.test(item.name))?.phone || mainWhatsApp;
     const phoneNumberPrincipal = mainWhatsApp;
@@ -138,7 +156,7 @@ const CartPage = () => {
     const optimusSummary = optimusRequested
       ? `\nBENEFICIO OPTIMUS CARD SOLICITADO: 10%\nDescuento estimado: L ${optimusDiscount.toFixed(2)}\nTotal estimado: L ${optimusEstimatedTotal.toFixed(2)}\nIMPORTANTE: Presentaré mi Optimus Card al asesor. Comprendo que el descuento y el total final deben comprobarse antes de confirmar el pedido. No compartiré el número completo de la tarjeta ni el CVV.\n`
       : "";
-    const message = `Hola Tecpoint, quiero realizar un pedido:\n\n${cart.map(item => `Producto: ${item.producto}\nSKU: ${item.sku}\nCantidad: ${item.quantity}\n`).join('\n')}${referralSummary}${optimusSummary}`;
+    const message = `Hola Tecpoint, quiero realizar un pedido:\n\n${cart.map(item => `Producto: ${item.producto}\nSKU: ${item.sku}\nCantidad: ${item.quantity}\nPrecio unitario: L ${item.precio?.toFixed(2)}\n`).join('\n')}\nSubtotal: L ${cartSubtotal.toFixed(2)}\n${referralSummary}${optimusSummary}`;
     const total = cartSubtotal;
     trackInitiateCheckout(
       cart.map((item) => ({
@@ -192,7 +210,7 @@ const CartPage = () => {
         ">
           {cart.length > 0 ? (
             <ul className="space-y-4 flex flex-col gap-y-3">
-              {cart.map((item) => (
+              {cart.map((item, index) => (
                 <li key={item.id} className="flex items-center gap-4 w-full relative">
                   <Image
                     priority
@@ -220,7 +238,8 @@ const CartPage = () => {
                           min="1"
                         />
                       </p>
-                      <p className="text-gray-500">HNL. <span className="font-bold">{item.precio?.toFixed(2)}</span></p>
+                      <p className="text-gray-500">{item.precio ? `HNL. ${item.precio.toFixed(2)}` : "Precio por verificar"}</p>
+                      {currentQuote?.[index]?.available === false && <p role="status">Cantidad no disponible. Reducila o quitá el producto.</p>}
                     </span>
                   </div>
                   <button
@@ -271,13 +290,13 @@ const CartPage = () => {
             </div>
             <div className="flex justify-between mb-2">
               <span className="text-gray-700">Subtotal:</span>
-              <span className="font-bold">HNL. {(appliedReferral?.subtotal ?? cart.reduce((acc, item) => acc + (item.precio || 0) * item.quantity, 0)).toFixed(2)}</span>
+              <span className="font-bold">HNL. {(appliedReferral?.subtotal ?? cartSubtotal).toFixed(2)}</span>
             </div>
             <div className="my-5 rounded-2xl border border-[#dfe3e4] p-4">
               <label htmlFor="referral-code" className="mb-2 block text-xs font-bold uppercase tracking-[.12em] text-[#c8102e]">Código de empleado, influencer o promoción</label>
               <div className="flex gap-2">
                 <input id="referral-code" value={referralInput} onChange={(event) => { setReferralInput(event.target.value.toUpperCase()); setReferralError(""); }} placeholder="EJ. JORGE15" className="min-w-0 flex-1 rounded-xl border px-4 py-3 uppercase outline-none focus:border-[#c8102e]" />
-                <button type="button" onClick={applyReferral} disabled={referralLoading || !cart.length || !referralInput.trim()} className="rounded-xl bg-[#c8102e] px-5 text-sm font-bold text-white disabled:opacity-50">{referralLoading ? "Validando…" : "Aplicar"}</button>
+                <button type="button" onClick={applyReferral} disabled={referralLoading || !canOrder || !referralInput.trim()} className="rounded-xl bg-[#c8102e] px-5 text-sm font-bold text-white disabled:opacity-50">{referralLoading ? "Validando…" : "Aplicar"}</button>
               </div>
               {referralError && <p className="mt-2 text-sm text-[#a90d28]">{referralError}</p>}
               {appliedReferral && <p className="mt-3 rounded-xl bg-[#fff1f3] p-3 text-sm text-[#8f0b24]"><strong>{appliedReferral.code}</strong> aplicado · 15% de descuento · Referido por {appliedReferral.ownerName}</p>}
@@ -317,9 +336,10 @@ const CartPage = () => {
               <span className="font-bold">HNL. {(appliedReferral?.total ?? (optimusRequested ? optimusEstimatedTotal : cartSubtotal)).toFixed(2)}{optimusRequested ? "*" : ""}</span>
             </div>
             {optimusRequested && <p className="mb-4 text-xs text-[#8f0b24]">* Total estimado. El asesor confirmará el beneficio después de validar la Optimus Card.</p>}
+            {cart.length > 0 && !currentQuote && <p role="status">{quoteError || "Verificando precios y existencias…"}</p>}
             <button
               onClick={handleWhatsAppOrder}
-              disabled={orderSubmitting}
+              disabled={orderSubmitting || !canOrder}
               className="w-full bg-black text-white py-3 hover:bg-black/80 transition duration-300 disabled:cursor-wait disabled:opacity-60"
             >
               {orderSubmitting ? "Registrando código…" : "Realizar Pedido"}

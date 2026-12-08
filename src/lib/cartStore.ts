@@ -31,7 +31,7 @@ export const useCartStore = create<CartStore>()(
             return {
               cart: state.cart.map((cartItem) =>
                 cartItem.id === item.id
-                  ? { ...cartItem, quantity: cartItem.quantity + item.quantity }
+                  ? { ...cartItem, ...item, quantity: cartItem.quantity + item.quantity }
                   : cartItem
               ),
             };

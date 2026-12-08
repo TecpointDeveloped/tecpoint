@@ -2,6 +2,7 @@ import { Product } from "@/types/ProductTypes";
 import validatedCatalog from "@/data/validated-web-catalog.json";
 import currentCatalog from "@/data/current-catalog-w50.json";
 import approvedImages from "@/data/approved-product-images.json";
+import merryTecpointOffers from "@/data/black-friday-retail-2026.json";
 import { brandLogo, canonicalBrandName } from "@/lib/brands";
 
 const verifiedGhostekSkus = new Set([
@@ -303,7 +304,10 @@ export type ProductPromotion = {
  * Reads the active commercial promotion from the inventory source of truth.
  * We intentionally do not infer discounts from visual labels or product copy.
  */
-export function productPromotion(product: CatalogProduct): ProductPromotion | null {
+const MERRY_TECPOINT_ACTIVE = true; // Disable only on request; no scheduled end.
+const approvedRetailOffers: Readonly<Record<string, { promotionalPrice: number }>> = merryTecpointOffers;
+
+function previousRetailPromotion(product: CatalogProduct): ProductPromotion | null {
   const inventory = getCurrentInventory(product.sku);
   const category = String(inventory?.category || product.categorias?.[0] || "");
   const categoryMatch = category.match(/PROMOCI(?:O|Ó)N\s*(\d{1,2})\s*%/i);
@@ -321,6 +325,28 @@ export function productPromotion(product: CatalogProduct): ProductPromotion | nu
     promotionalPrice: Math.round(regularPrice * (1 - percent / 100) * 100) / 100,
     label: `MERRY TECPOINT · ${percent}% DE DESCUENTO`,
   };
+}
+
+export function productPromotion(product: CatalogProduct): ProductPromotion | null {
+  const previous = previousRetailPromotion(product);
+  if (!MERRY_TECPOINT_ACTIVE) return previous;
+  const offer = approvedRetailOffers[String(product.sku || "").trim().toUpperCase()];
+  if (!offer) return previous;
+  const regular = Math.round(Number(product.precio?.detalle || 0) * 100);
+  const prior = previous ? Math.round(previous.promotionalPrice * 100) : regular;
+  const approved = Math.round(offer.promotionalPrice * 100);
+  if (approved <= 0 || approved > prior || approved >= regular) return previous;
+  const percent = 100 * (regular - approved) / regular;
+  return {
+    percent: Math.round(percent * 100) / 100,
+    regularPrice: regular / 100,
+    promotionalPrice: approved / 100,
+    label: "OFERTA MERRY TECPOINT",
+  };
+}
+
+export function effectiveRetailPrice(product: CatalogProduct) {
+  return productPromotion(product)?.promotionalPrice ?? Number(product.precio?.detalle || 0);
 }
 
 export function productAddedTime(product: Pick<Product, "fecha_agregado">) {
