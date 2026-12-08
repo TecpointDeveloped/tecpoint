@@ -8,6 +8,7 @@ import NavbarMenu from "@/components/navbarmenu/page";
 import { db } from "@/database/Config";
 import {
   enrichProduct,
+  effectiveRetailPrice,
   approvedCatalogProducts,
   getCurrentInventory,
   OFFICIAL_CATEGORIES,
@@ -137,7 +138,7 @@ function productImage(product: Product) {
 }
 
 function productPrice(product: Product) {
-  return new Intl.NumberFormat("es-HN", { style: "currency", currency: "HNL", maximumFractionDigits: 0 }).format(Number(product.precio?.detalle || 0));
+  return new Intl.NumberFormat("es-HN", { style: "currency", currency: "HNL" }).format(effectiveRetailPrice(product));
 }
 
 export default function CategoryLanding({ category, products, copy }: Props) {

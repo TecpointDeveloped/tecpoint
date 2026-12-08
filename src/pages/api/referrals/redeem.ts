@@ -1,13 +1,14 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { FieldValue } from "firebase-admin/firestore";
 import { getFirebaseAdmin } from "@/lib/firebaseAdmin";
-import { INITIAL_REFERRAL_CODES, normalizeReferralCode, verifiedReferralItems, type ReferralCode } from "@/lib/referrals";
+import { INITIAL_REFERRAL_CODES, normalizeReferralCode, type ReferralCode } from "@/lib/referrals";
+import { retailQuote } from "@/lib/retailQuote.server";
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== "POST") return res.status(405).json({ error: "Método no permitido" });
   const codeValue = normalizeReferralCode(req.body?.code);
-  const items = verifiedReferralItems(req.body?.items);
-  if (!codeValue || !items.length) return res.status(400).json({ error: "Código o productos inválidos." });
+  const items = await retailQuote(req.body?.items).catch(() => []);
+  if (!codeValue || !items.length || items.some(item => !item.available)) return res.status(400).json({ error: "Código o productos inválidos, o sin disponibilidad." });
 
   const admin = getFirebaseAdmin();
   if (!admin) return res.status(503).json({ error: "El registro de referidos todavía no está configurado en el servidor." });
