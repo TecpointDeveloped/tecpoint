@@ -3,6 +3,7 @@ import validatedCatalog from "@/data/validated-web-catalog.json";
 import currentCatalog from "@/data/current-catalog-w50.json";
 import approvedImages from "@/data/approved-product-images.json";
 import merryTecpointPrices from "@/data/merry-retail-prices.json";
+import merryTecpointPriceHolds from "@/data/merry-retail-price-holds.json";
 import { brandLogo, canonicalBrandName } from "@/lib/brands";
 
 const verifiedGhostekSkus = new Set([
@@ -306,41 +307,32 @@ export type ProductPromotion = {
  */
 const MERRY_TECPOINT_ACTIVE = true; // Disable only on request; no scheduled end.
 const approvedRetailPrices: Readonly<Partial<Record<string, number>>> = merryTecpointPrices;
-
-function previousRetailPromotion(product: CatalogProduct): ProductPromotion | null {
-  const inventory = getCurrentInventory(product.sku);
-  const category = String(inventory?.category || product.categorias?.[0] || "");
-  const categoryMatch = category.match(/PROMOCI(?:O|Ó)N\s*(\d{1,2})\s*%/i);
-  const explicitDiscount = Number(product.extradata?.discount || 0);
-  const percent = categoryMatch ? Number(categoryMatch[1]) : explicitDiscount;
-  const regularPrice = Number(product.precio?.detalle ?? inventory?.detailPrice ?? 0);
-
-  if (!Number.isFinite(percent) || percent <= 0 || percent >= 100 || regularPrice <= 0) {
-    return null;
-  }
-
-  return {
-    percent,
-    regularPrice,
-    promotionalPrice: Math.round(regularPrice * (1 - percent / 100) * 100) / 100,
-    label: `MERRY TECPOINT · ${percent}% DE DESCUENTO`,
-  };
-}
+// Explicit no-increase exceptions from the prior audited production rollout.
+const priceHolds: Readonly<Partial<Record<string, number>>> = merryTecpointPriceHolds;
+const LAST_UNITS_DISCOUNT_PERCENT = 15;
 
 export function productPromotion(product: CatalogProduct): ProductPromotion | null {
-  const previous = previousRetailPromotion(product);
-  if (!MERRY_TECPOINT_ACTIVE) return previous;
-  const approved = approvedRetailPrices[String(product.sku || "").trim().toUpperCase()];
-  if (!approved) return previous;
+  if (!MERRY_TECPOINT_ACTIVE) return null;
+  const sku = String(product.sku || "").trim().toUpperCase();
+  const approved = approvedRetailPrices[sku];
   const regular = Math.round(Number(product.precio?.detalle || 0) * 100);
-  const prior = previous ? Math.round(previous.promotionalPrice * 100) : regular;
-  if (approved <= 0 || approved > prior || approved >= regular) return previous;
-  const percent = 100 * (regular - approved) / regular;
+  if (!Number.isSafeInteger(regular) || regular <= 0) return null;
+  const stock = product.extradata?.inventoryQuantity ?? getCurrentInventory(sku)?.stock;
+  const htmlOffer = approved !== undefined;
+  if (!htmlOffer && (product.extradata?.stock === false || (stock !== 1 && stock !== 2))) return null;
+  // Offers in the HTML always take precedence; the 15% is never stacked.
+  const promotional = htmlOffer
+    ? Math.min(approved, priceHolds[sku] ?? approved)
+    : Math.round(regular * (100 - LAST_UNITS_DISCOUNT_PERCENT) / 100);
+  if (promotional <= 0 || promotional >= regular) return null;
+  const percent = htmlOffer
+    ? Math.round(10_000 * (regular - promotional) / regular) / 100
+    : LAST_UNITS_DISCOUNT_PERCENT;
   return {
-    percent: Math.round(percent * 100) / 100,
+    percent,
     regularPrice: regular / 100,
-    promotionalPrice: approved / 100,
-    label: "OFERTA MERRY TECPOINT",
+    promotionalPrice: promotional / 100,
+    label: htmlOffer ? "OFERTA MERRY TECPOINT" : "MERRY TECPOINT · ÚLTIMAS UNIDADES",
   };
 }
 

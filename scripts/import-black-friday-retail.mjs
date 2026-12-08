@@ -49,6 +49,15 @@ for (const [, attrs, body] of rows) {
 }
 
 const ordered = Object.fromEntries(Object.entries(offers).sort(([a], [b]) => a.localeCompare(b)));
+if (!Object.keys(ordered).length) throw new Error("No se encontraron ofertas en el HTML.");
+if (process.argv.includes("--compare")) {
+  const current = JSON.parse(fs.readFileSync("src/data/merry-retail-prices.json", "utf8"));
+  const added = Object.keys(ordered).filter(sku => !Object.hasOwn(current, sku));
+  const removed = Object.keys(current).filter(sku => !Object.hasOwn(ordered, sku));
+  const changed = Object.keys(ordered).filter(sku => Object.hasOwn(current, sku) && current[sku] !== Math.round(ordered[sku].promotionalPrice * 100));
+  console.log(JSON.stringify({ offers: Object.keys(ordered).length, added, removed, changed }));
+  process.exit(0);
+}
 const target = path.resolve("src/data/black-friday-retail-2026.json");
 fs.writeFileSync(target, `${JSON.stringify(ordered, null, 2)}\n`);
 console.log(`Ofertas importadas: ${Object.keys(ordered).length}`);
