@@ -9,6 +9,7 @@ import { Checkbox } from "@heroui/checkbox";
 import { CartItem } from "@/types/ProductTypes";
 import { trackContact, trackInitiateCheckout } from "@/lib/tracking";
 import { useSiteConfig, whatsappLink } from "@/lib/siteConfig";
+import { retailProductsSubtotalCents, retailShippingEligibility, retailShippingWhatsApp } from "@/lib/retailShipping";
 
 const CartPage = () => {
   const [localCart, setCart] = useState<CartItem[]>([]);
@@ -50,9 +51,15 @@ const CartPage = () => {
       status: "Active",
     }
   ];
-  const cartSubtotal = cart.reduce((acc, item) => acc + Math.round((item.precio || 0) * 100) * item.quantity, 0) / 100;
+  const cartSubtotalCents = retailProductsSubtotalCents(cart.map(item => ({
+    price: item.precio || 0,
+    quantity: item.quantity,
+  })));
+  const cartSubtotal = cartSubtotalCents / 100;
+  const shipping = retailShippingEligibility(cartSubtotalCents, Math.round((appliedReferral?.discount ?? 0) * 100));
   const optimusDiscount = Math.round(cartSubtotal * 0.1 * 100) / 100;
   const optimusEstimatedTotal = Math.round((cartSubtotal - optimusDiscount) * 100) / 100;
+  const estimatedOptimusShipping = retailShippingEligibility(cartSubtotalCents, Math.round(optimusDiscount * 100));
 
   useEffect(() => {
     const updatedCart = storedCart.map((item: CartItem) => {
@@ -154,9 +161,9 @@ const CartPage = () => {
     }
     const referralSummary = appliedReferral ? `\nCódigo: ${appliedReferral.code}\nDescuento: L ${appliedReferral.discount.toFixed(2)}\nTotal con descuento: L ${appliedReferral.total.toFixed(2)}\n` : "";
     const optimusSummary = optimusRequested
-      ? `\nBENEFICIO OPTIMUS CARD SOLICITADO: 10%\nDescuento estimado: L ${optimusDiscount.toFixed(2)}\nTotal estimado: L ${optimusEstimatedTotal.toFixed(2)}\nIMPORTANTE: Presentaré mi Optimus Card al asesor. Comprendo que el descuento y el total final deben comprobarse antes de confirmar el pedido. No compartiré el número completo de la tarjeta ni el CVV.\n`
+      ? `\nBENEFICIO OPTIMUS CARD SOLICITADO: 10%\nDescuento estimado: L ${optimusDiscount.toFixed(2)}\nTotal estimado: L ${optimusEstimatedTotal.toFixed(2)}\nSi se aprueba Optimus Card: ${retailShippingWhatsApp(estimatedOptimusShipping)}\nIMPORTANTE: Presentaré mi Optimus Card al asesor. Comprendo que el descuento y el total final deben comprobarse antes de confirmar el pedido. No compartiré el número completo de la tarjeta ni el CVV.\n`
       : "";
-    const message = `Hola Tecpoint, quiero realizar un pedido:\n\n${cart.map(item => `Producto: ${item.producto}\nSKU: ${item.sku}\nCantidad: ${item.quantity}\nPrecio unitario: L ${item.precio?.toFixed(2)}\n`).join('\n')}\nSubtotal: L ${cartSubtotal.toFixed(2)}\n${referralSummary}${optimusSummary}`;
+    const message = `Hola Tecpoint, quiero realizar un pedido:\n\n${cart.map(item => `Producto: ${item.producto}\nSKU: ${item.sku}\nCantidad: ${item.quantity}\nPrecio unitario: L ${item.precio?.toFixed(2)}\n`).join('\n')}\nSubtotal: L ${cartSubtotal.toFixed(2)}\n${retailShippingWhatsApp(shipping)}\n${referralSummary}${optimusSummary}`;
     const total = cartSubtotal;
     trackInitiateCheckout(
       cart.map((item) => ({
@@ -322,6 +329,7 @@ const CartPage = () => {
                 <div className="border-t border-white/15 bg-[#17191a] px-4 py-3 text-sm">
                   <div className="flex justify-between"><span>Descuento estimado:</span><b>− HNL. {optimusDiscount.toFixed(2)}</b></div>
                   <div className="mt-2 flex justify-between text-base"><span>Total estimado:</span><b>HNL. {optimusEstimatedTotal.toFixed(2)}</b></div>
+                  {canOrder && <p className="mt-2">Si se aprueba el beneficio: {estimatedOptimusShipping.message}</p>}
                   <p className="mt-3 text-xs leading-5 text-[#ffc3cb]">Sujeto a validación. No envíe el número completo de la tarjeta, fecha de vencimiento ni CVV.</p>
                 </div>
               )}
@@ -336,6 +344,10 @@ const CartPage = () => {
               <span className="font-bold">HNL. {(appliedReferral?.total ?? (optimusRequested ? optimusEstimatedTotal : cartSubtotal)).toFixed(2)}{optimusRequested ? "*" : ""}</span>
             </div>
             {optimusRequested && <p className="mb-4 text-xs text-[#8f0b24]">* Total estimado. El asesor confirmará el beneficio después de validar la Optimus Card.</p>}
+            {canOrder && <div role="status" className="mb-4 rounded-lg border border-gray-200 p-3 text-sm">
+              <p className="font-semibold">{shipping.message}</p>
+              {shipping.qualifies && <p className="mt-1 text-gray-600">Según cobertura y condiciones vigentes.</p>}
+            </div>}
             {cart.length > 0 && !currentQuote && <p role="status">{quoteError || "Verificando precios y existencias…"}</p>}
             <button
               onClick={handleWhatsAppOrder}
