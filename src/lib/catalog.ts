@@ -2,7 +2,7 @@ import { Product } from "@/types/ProductTypes";
 import validatedCatalog from "@/data/validated-web-catalog.json";
 import currentCatalog from "@/data/current-catalog-w50.json";
 import approvedImages from "@/data/approved-product-images.json";
-import merryTecpointOffers from "@/data/black-friday-retail-2026.json";
+import merryTecpointPrices from "@/data/merry-retail-prices.json";
 import { brandLogo, canonicalBrandName } from "@/lib/brands";
 
 const verifiedGhostekSkus = new Set([
@@ -305,7 +305,7 @@ export type ProductPromotion = {
  * We intentionally do not infer discounts from visual labels or product copy.
  */
 const MERRY_TECPOINT_ACTIVE = true; // Disable only on request; no scheduled end.
-const approvedRetailOffers: Readonly<Record<string, { promotionalPrice: number }>> = merryTecpointOffers;
+const approvedRetailPrices: Readonly<Partial<Record<string, number>>> = merryTecpointPrices;
 
 function previousRetailPromotion(product: CatalogProduct): ProductPromotion | null {
   const inventory = getCurrentInventory(product.sku);
@@ -330,11 +330,10 @@ function previousRetailPromotion(product: CatalogProduct): ProductPromotion | nu
 export function productPromotion(product: CatalogProduct): ProductPromotion | null {
   const previous = previousRetailPromotion(product);
   if (!MERRY_TECPOINT_ACTIVE) return previous;
-  const offer = approvedRetailOffers[String(product.sku || "").trim().toUpperCase()];
-  if (!offer) return previous;
+  const approved = approvedRetailPrices[String(product.sku || "").trim().toUpperCase()];
+  if (!approved) return previous;
   const regular = Math.round(Number(product.precio?.detalle || 0) * 100);
   const prior = previous ? Math.round(previous.promotionalPrice * 100) : regular;
-  const approved = Math.round(offer.promotionalPrice * 100);
   if (approved <= 0 || approved > prior || approved >= regular) return previous;
   const percent = 100 * (regular - approved) / regular;
   return {
