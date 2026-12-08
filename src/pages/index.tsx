@@ -37,6 +37,7 @@ import { useSiteConfig, whatsappLink } from "@/lib/siteConfig";
 import dynamic from "next/dynamic";
 import { productImageFallback } from "@/lib/imageFallback";
 import ChristmasMotion from "@/components/ChristmasMotion/page";
+import { FREE_RETAIL_SHIPPING_BANNER } from "@/lib/retailShipping";
 
 const AppIntro = dynamic(() => import("@/components/AppIntro/page"), {
   ssr: false,
@@ -324,7 +325,7 @@ export default function Home({
 
       <div className={styles.announcement}>
         <span><b>MERRY TECPOINT</b> · REGALOS QUE CONECTAN</span>
-        <span>ENVÍO GRATIS EN COMPRAS MAYORES A L 1,500</span>
+        <span>{FREE_RETAIL_SHIPPING_BANNER}</span>
       </div>
 
       <NavbarMenu />

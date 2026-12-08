@@ -1,6 +1,7 @@
 import Footer from "@/components/Footer/page";
 import NavbarMenu from "@/components/navbarmenu/page";
 import Head from "next/head";
+import { FREE_RETAIL_SHIPPING_BANNER } from "@/lib/retailShipping";
 
 const PreguntasFrecuentes = () => {
   return (
@@ -17,7 +18,7 @@ const PreguntasFrecuentes = () => {
           <h1>Preguntas frecuentes</h1>
           <div className="box">
             <h2>¿OFRECEN ENVIO GRATIS?</h2>
-            <p>Sí, las compras mayores a L 1,500 califican para envío gratuito según la cobertura y condiciones vigentes.</p>
+            <p>{FREE_RETAIL_SHIPPING_BANNER}. Se calcula sobre el subtotal de productos después de descuentos y antes del envío, según la cobertura y condiciones vigentes.</p>
           </div>
           <div className="box">
             <h2>¿RECIBÍ UN PRODUCTO DEFECTUOSO, ¿CÓMO HAGO PARA OBTENER UN REEMPLAZO?</h2>

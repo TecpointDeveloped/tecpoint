@@ -42,6 +42,7 @@ import {
   isNewProduct,
   productPromotion,
 } from "@/lib/catalog";
+import { retailProductsSubtotalCents, retailShippingEligibility, retailShippingWhatsApp } from "@/lib/retailShipping";
 import { brandLogo, canonicalBrandName } from "@/lib/brands";
 import { useSiteConfig, whatsappLink } from "@/lib/siteConfig";
 import { productImageFallback } from "@/lib/imageFallback";
@@ -297,6 +298,7 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
   const primaryImage = imagenesArray[0]?.img || "/brand/isologo.svg";
   const canAddToCart =
     product.extradata?.stock === true && Number(product.precio?.detalle) > 0;
+  const shipping = retailShippingEligibility(retailProductsSubtotalCents([{ price: retailPrice, quantity }]));
   const specificationEntries = Object.entries(
     product.extradata?.especificaciones || {},
   )
@@ -643,7 +645,7 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
               <button
                 onClick={() => {
                   const offer = promotion ? `\nPromoción: MERRY TECPOINT ${promotion.percent}% OFF\nPrecio normal: HNL. ${promotion.regularPrice.toFixed(2)}\nPrecio promocional mostrado: HNL. ${retailPrice.toFixed(2)}` : "";
-                  const message = `https://tecpoint.ws/shop/${product.slug}\n\nHola Tecpoint, quiero ordenar un: \n \n${product.producto}\nSKU : ${product.sku}\ncantidad : ${quantity}${offer}`;
+                  const message = `https://tecpoint.ws/shop/${product.slug}\n\nHola Tecpoint, quiero ordenar un: \n \n${product.producto}\nSKU : ${product.sku}\ncantidad : ${quantity}${offer}${retailPrice > 0 ? `\n${retailShippingWhatsApp(shipping)}` : ""}`;
                   trackContact("WhatsApp producto");
                   const whatsappUrl = whatsappLink(mainWhatsApp, message);
                   window.open(whatsappUrl, "_blank");
@@ -662,25 +664,12 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
               </button>
             </div>
 
-            <div className="mt-3">
-              {Number(product.precio.detalle) > 1200 ?
-                (
-                  <span className={detailStyles.shippingStatus}>
-                    <span className={detailStyles.truckDrive}><Image unoptimized={true} height={30} width={30} src="/icons/truck.svg" alt="" /></span>
-                    <span>
-                      <p className="font-bold">Envío gratis</p>
-                      <p className="leading-3">Este producto califica para envío gratis.</p>
-                    </span>
-                  </span>
-                )
-                : (
-                  <span className={detailStyles.shippingStatus}>
-                    <span className={detailStyles.truckProgress}><Image unoptimized={true} height={28} width={28} src="/icons/truck.svg" alt="" /></span>
-                    <p>Le faltan L {1200 - Number(product.precio.detalle)} para obtener envío gratis.</p>
-                  </span>
-                )
-              }
-            </div>
+            {retailPrice > 0 && <div className="mt-3" role="status">
+              <div className={detailStyles.shippingStatus}>
+                <span className={shipping.qualifies ? detailStyles.truckDrive : detailStyles.truckProgress}><Image unoptimized height={28} width={28} src="/icons/truck.svg" alt="" /></span>
+                <p>{shipping.message}</p>
+              </div>
+            </div>}
           </div>
         </section>
 
