@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import NavbarMenu from "@/components/navbarmenu/page";
 import Footer from "@/components/Footer/page";
-import { OFFICIAL_CATEGORIES } from "@/lib/catalog";
+import { OFFICIAL_CATEGORIES, RETAIL_LIQUIDATION_SLUG } from "@/lib/catalog";
 import styles from "@/styles/categories2026.module.css";
 import { useSiteConfig, whatsappLink } from "@/lib/siteConfig";
 
@@ -45,6 +45,14 @@ export default function Categories() {
               <strong>Explorar categoría →</strong>
             </Link>
           ))}
+          <Link href={`/shop?category=${RETAIL_LIQUIDATION_SLUG}`} className={styles.card}>
+            <span>Oferta</span>
+            <div>
+              <h2>Liquidación</h2>
+              <p>Productos con una o dos unidades disponibles.</p>
+            </div>
+            <strong>Ver últimas unidades →</strong>
+          </Link>
         </section>
 
         <section className={styles.help}>
