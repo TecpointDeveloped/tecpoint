@@ -1,5 +1,6 @@
 import type { WholesaleProduct } from './types';
 import { titleFacts } from './productPresentation';
+import { verifiedWholesalePhotos } from './verifiedProductPhotos';
 export type PackedCatalog = { columns: string[]; rows: unknown[][]; details: string[] };
 type UnknownRecord = Record<string, unknown>;
 const asText = (value: unknown) => typeof value === 'string' ? value : '';
@@ -12,18 +13,20 @@ export function decodeCatalog(data: PackedCatalog): WholesaleProduct[] {
   if (!Array.isArray(data.rows) || !Array.isArray(data.columns)) throw Error('Catálogo inválido');
   return data.rows.map(row => {
     const p = Object.fromEntries(data.columns.map((key,i) => [key,row[i]])) as UnknownRecord;
-    const thumbnail = asText(p.thumbnail) || asText(p.image);
+    const sku = asText(p.sku);
+    const verifiedPhotos = verifiedWholesalePhotos(sku);
+    const image = verifiedPhotos?.image ?? asText(p.image);
+    const thumbnail = verifiedPhotos?.thumbnail ?? (asText(p.thumbnail) || image);
     const devices = Array.isArray(p.devices) ? p.devices.flatMap(device => {
       if (!Array.isArray(device) || typeof device[0] !== 'string' || typeof device[1] !== 'string') return [];
       return [{ manufacturer: device[0], model: device[1] }];
     }) : [];
-    const sku = asText(p.sku);
     return {
       sku,
       name: asText(p.name),
       brand: asText(p.brand),
       category: asText(p.category),
-      image: asText(p.image),
+      image,
       thumbnail,
       thumbnailLarge: thumbnail.endsWith('-320.webp') ? thumbnail.replace('-320.webp','-640.webp') : thumbnail,
       detailFile: '/api/wholesale-catalog?search=' + encodeURIComponent(sku) + '&limit=60',
@@ -38,7 +41,7 @@ export function decodeCatalog(data: PackedCatalog): WholesaleProduct[] {
       specifications: {},
       subcategory: '',
       upc: '',
-      gallery: [],
+      gallery: verifiedPhotos?.gallery ?? [],
       stock: Math.max(0, asNumber(p.stock) ?? 0),
       stockKnown: p.stockKnown !== false,
       promotionLabel: p.promotionLabel === 'last-units' ? 'last-units' : p.promotionLabel === 'offer' ? 'offer' : '',
@@ -60,7 +63,9 @@ export async function getProductDetail(product: WholesaleProduct): Promise<Whole
     return detail;
   }).catch(error => {details.delete(url); throw error;}));
   const detail = await details.get(url)!;
-  const rawGallery: unknown[] = [product.image, ...(Array.isArray(detail.gallery) ? detail.gallery : [])];
+  // Cached responses may still contain the withdrawn photo during deployment.
+  const rawGallery: unknown[] = verifiedWholesalePhotos(product.sku)?.gallery ??
+    [product.image, ...(Array.isArray(detail.gallery) ? detail.gallery : [])];
   const gallery = [...new Set(rawGallery.filter((path): path is string => typeof path === 'string' && !path.includes('isologo') && ((path.startsWith('/') && !path.startsWith('//')) || path.startsWith('https://'))))];
   return {...product,description:asText(detail.description),specifications:{...titleFacts(asText(detail.name) || product.name),...asStringRecord(detail.specifications)},subcategory:asText(detail.subcategory),upc:asText(detail.upc),gallery};
 }

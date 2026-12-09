@@ -4,6 +4,7 @@ import wholesaleInventory from "@/data/current-catalog-w50.json";
 import recoveredMedia from "@/data/recovered-product-media.json";
 import { approvedCatalogProducts, publicCatalog } from "@/lib/catalog";
 import { cleanCategory, titleFacts } from "@/lib/wholesale-ui/productPresentation";
+import { verifiedWholesalePhotos } from "@/lib/wholesale-ui/verifiedProductPhotos";
 import { normalizeDevices, reviewedDevices, roundNormalPriceUp, wholesalePricing, type DeviceCompatibility } from "@/lib/wholesale-ui/wholesaleProductRules";
 import { Product } from "@/types/ProductTypes";
 
@@ -132,7 +133,8 @@ export function wholesaleCatalog(sourceProducts?: Product[]): WholesaleProduct[]
       } : pricing;
       const promotionLabel: WholesaleProduct["promotionLabel"] =
         blackNovember?.level === "A1" ? "last-units" : blackNovember ? "offer" : "";
-      const image = imageFor(product);
+      const verifiedPhotos = verifiedWholesalePhotos(product.sku);
+      const image = verifiedPhotos?.image ?? imageFor(product);
       const recordedStock = Math.max(0, Number(blackNovember?.stock ?? inventory.stock ?? 0));
       const stockKnown = true;
       return {
@@ -145,8 +147,8 @@ export function wholesaleCatalog(sourceProducts?: Product[]): WholesaleProduct[]
             "Otros",
         ).trim(), String(product.producto || ""), String(product.Subcategorias || "")),
         image,
-        thumbnail: product.extradata?.wholesaleThumbnail || image,
-        gallery: Object.values(product.imagenes || {}).map(entry => entry?.img).filter((url): url is string => typeof url === "string" && url.startsWith("/")),
+        thumbnail: verifiedPhotos?.thumbnail ?? (product.extradata?.wholesaleThumbnail || image),
+        gallery: verifiedPhotos?.gallery ?? Object.values(product.imagenes || {}).map(entry => entry?.img).filter((url): url is string => typeof url === "string" && url.startsWith("/")),
         devices,
         classification: product.extradata?.wholesaleClassification ?? reference?.classification ?? "",
         ...campaignPricing,
