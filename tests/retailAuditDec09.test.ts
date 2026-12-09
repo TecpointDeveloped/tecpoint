@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { approvedCatalogProducts, effectiveRetailPrice, preferredProductSlug } from "../src/lib/catalog";
+import { auditedRetailImage, auditedRetailRedirects, auditedRetailSku, verifiedRecoveredRetailSkus } from "../src/lib/retailAuditDec09";
+import { retailShippingEligibility } from "../src/lib/retailShipping";
+
+const retail = new Map(approvedCatalogProducts().map(p => [p.sku, p]));
+const wholesale = new Map(approvedCatalogProducts(false, false).map(p => [p.sku, p]));
+
+test("las rutas de Dekën resuelven SKU exacto y conservan el precio del listado", () => {
+  for (const [sku, price] of [["DK-C15PRBK", 102], ["DK-C15PRSV", 74]] as const) {
+    const product = retail.get(sku)!;
+    assert.equal(auditedRetailSku(preferredProductSlug(product)), sku);
+    assert.equal(effectiveRetailPrice(product), price);
+    assert.doesNotMatch(product.producto + product.descripcion, /iPhone/i);
+  }
+  assert.equal(auditedRetailRedirects["vidrio-deken-para-camara-de-iphone-16-pro-15-max-black"], retail.get("DK-C15PRBK")?.slug);
+  assert.equal(auditedRetailRedirects["vidrio-deken-para-camara-de-iphone-16-pro-15-max-silver"], retail.get("DK-C15PRSV")?.slug);
+});
+
+test("se publican solo imágenes verificadas al detalle, preservando precio y stock", () => {
+  for (const sku of [...verifiedRecoveredRetailSkus, "HG-16350", "KR20121"]) {
+    assert.equal(retail.get(sku)?.imagenes.imagen_01.img, auditedRetailImage(sku));
+    assert.notEqual(wholesale.get(sku)?.imagenes.imagen_01.img, auditedRetailImage(sku));
+    assert.deepEqual(retail.get(sku)?.precio, wholesale.get(sku)?.precio);
+    assert.equal(retail.get(sku)?.extradata?.inventoryQuantity, wholesale.get(sku)?.extradata?.inventoryQuantity);
+  }
+});
+
+test("envío Foneng y Volcano sigue usando el precio efectivo", () => {
+  assert.equal(retailShippingEligibility(Math.round(effectiveRetailPrice(retail.get("FN-40107")!) * 100)).missingCents, 17000);
+  assert.equal(retailShippingEligibility(Math.round(effectiveRetailPrice(retail.get("XO-30154")!) * 100)).missingCents, 97200);
+});

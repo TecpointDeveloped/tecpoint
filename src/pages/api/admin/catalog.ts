@@ -79,7 +79,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     if (req.method === "POST" && ["syncW34", "syncW34Drafts", "syncW35", "syncW40"].includes(req.body?.action)) {
       const approved = req.body.action === "syncW34Drafts"
         ? pendingW34DraftProducts()
-        : approvedCatalogProducts(req.body.action === "syncW35" || req.body.action === "syncW40");
+        : approvedCatalogProducts(req.body.action === "syncW35" || req.body.action === "syncW40", false);
       const snapshot = await admin.db.collection(collectionName).get();
       const existingBySku = new Map(
         snapshot.docs

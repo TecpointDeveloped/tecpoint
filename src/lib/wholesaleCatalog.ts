@@ -97,7 +97,7 @@ function canonicalBrand(value: string) {
 
 export function wholesaleCatalog(sourceProducts?: Product[]): WholesaleProduct[] {
   if (!sourceProducts && cachedProducts) return cachedProducts;
-  const result = publicCatalog(sourceProducts || approvedCatalogProducts())
+  const result = publicCatalog(sourceProducts || approvedCatalogProducts(false, false))
     .filter(
       (product) => {
         const inventory = WHOLESALE_INVENTORY.get(String(product.sku || "").trim().toUpperCase());

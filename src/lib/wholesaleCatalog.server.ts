@@ -5,7 +5,7 @@ import type { Product } from "@/types/ProductTypes";
 
 /** Merge the current stock baseline with manual edits saved in the CRUD. */
 export async function liveWholesaleCatalog() {
-  const baseline = approvedCatalogProducts();
+  const baseline = approvedCatalogProducts(false, false);
   const admin = getFirebaseAdmin();
   const collectionName = process.env.NEXT_PUBLIC_DATABASE_NAME;
   if (!admin || !collectionName) return wholesaleCatalog(baseline);
@@ -30,7 +30,7 @@ export async function liveWholesaleCatalog() {
       precio: { ...product.precio, ...saved.precio },
       extradata: { ...product.extradata, ...saved.extradata },
       imagenes: { ...product.imagenes, ...saved.imagenes },
-    });
+    }, false);
   }));
 }
 
