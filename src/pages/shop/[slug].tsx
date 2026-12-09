@@ -236,12 +236,14 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
     : 0;
 
   const handleAddToCart = () => {
-    if (product && product.imagenes && Object.keys(product.imagenes).length > 0) {
+    if (product?.extradata?.stock === true && retailPrice > 0) {
       addToCart({
         id: product.id,
         quantity: quantity,
         sku: product.sku,
-        imagenes: Object(product.imagenes),
+        imagenes: product.imagenes?.imagen_01?.img ||
+          Object.values(product.imagenes || {}).find(image => image?.img)?.img ||
+          "/brand/isologo.svg",
         precio: retailPrice,
         producto: product.producto,
       });
@@ -251,6 +253,7 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
         price: retailPrice,
         quantity,
       });
+      setIsAddedToCart(true);
     }
   };
 

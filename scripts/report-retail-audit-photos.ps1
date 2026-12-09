@@ -22,8 +22,9 @@ foreach ($file in Get-ChildItem public/images/products/retail-audit-09dic -Filte
   $query = [uri]::EscapeDataString($sku)
   $response = Invoke-WebRequest "$origin/shop?search=$query" -TimeoutSec 20
   $data = [regex]::Match($response.Content, '<script id="__NEXT_DATA__" type="application/json">([sS]*?)</script>')
-  $actual = ($data.Groups[1].Value | ConvertFrom-Json -AsHashtable).props.pageProps.products | Where-Object sku -eq $sku | Select-Object -First 1
-  if ($actual.imagenes.imagen_01.img -eq $expected) {
+  $products = ($data.Groups[1].Value | ConvertFrom-Json -AsHashtable)['props']['pageProps']['products']
+  $actual = $products | Where-Object { $_['sku'] -eq $sku } | Select-Object -First 1
+  if ($actual -and $actual['imagenes'] -and $actual['imagenes']['imagen_01'] -and $actual['imagenes']['imagen_01']['img'] -eq $expected) {
     $imageResponse = Invoke-WebRequest "$origin$expected" -TimeoutSec 20
     if ($imageResponse.StatusCode -eq 200) { $published[$sku] = $origin + $expected }
   }
