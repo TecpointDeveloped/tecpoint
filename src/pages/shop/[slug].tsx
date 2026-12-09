@@ -43,6 +43,7 @@ import {
   productPromotion,
 } from "@/lib/catalog";
 import { retailProductsSubtotalCents, retailShippingEligibility, retailShippingWhatsApp } from "@/lib/retailShipping";
+import { auditedRetailSku } from "@/lib/retailAuditDec09";
 import { brandLogo, canonicalBrandName } from "@/lib/brands";
 import { useSiteConfig, whatsappLink } from "@/lib/siteConfig";
 import { productImageFallback } from "@/lib/imageFallback";
@@ -140,17 +141,26 @@ function explainSpecification(label: string) {
 
 export const getStaticProps: GetStaticProps = async ({ params }) => {
   const slug = params?.slug as string;
+  const repairedSku = auditedRetailSku(slug);
   const approvedProduct = approvedCatalogProducts().find(
-    (item) => preferredProductSlug(item) === slug,
+    (item) => repairedSku ? item.sku === repairedSku : preferredProductSlug(item) === slug,
   );
+  const approvedFallback = () => {
+    if (!approvedProduct || !isPublicProduct(approvedProduct)) return { notFound: true as const };
+    const productBanner = BannersData.find(banner => banner.marca === approvedProduct.marca_producto?.marca);
+    return {
+      props: { product: approvedProduct, Banners: productBanner ? [productBanner] : [], ghostekVariants: ghostekVariantsFor(approvedProduct) },
+      revalidate: 30,
+    };
+  };
 
   try {
     const productsRef = collection(db, process.env.NEXT_PUBLIC_DATABASE_NAME as string);
-    const q = query(productsRef, where("slug", "==", slug));
+    const q = query(productsRef, repairedSku ? where("sku", "==", repairedSku) : where("slug", "==", slug));
     const querySnapshot = await getDocs(q);
     let productDoc = querySnapshot.docs.length ? querySnapshot.docs[0] : null;
 
-    if (!productDoc) {
+    if (!productDoc && !repairedSku) {
       const allProducts = await getDocs(productsRef);
       productDoc = allProducts.docs.find((item) =>
         preferredProductSlug(item.data() as Product) === slug
@@ -166,7 +176,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
         id: doc.id,
         fecha_agregado: data.fecha_agregado?.toDate?.().toISOString() || null,
       } as Product);
-      if (!isPublicProduct(serializedData)) return { notFound: true };
+      if (!isPublicProduct(serializedData)) return repairedSku ? approvedFallback() : { notFound: true };
       const canonicalSlug = preferredProductSlug(serializedData);
 
       if (slug !== canonicalSlug) {
@@ -188,6 +198,8 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
         },
         revalidate: 30,
       };
+    } else if (repairedSku) {
+      return approvedFallback();
     } else if (approvedProduct && isPublicProduct(approvedProduct)) {
       const productBanner = BannersData.find(
         (banner) => banner.marca === approvedProduct.marca_producto?.marca,
@@ -205,7 +217,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
     }
   } catch (error) {
     console.error("Error fetching product by slug:", error);
-    return { notFound: true };
+    return repairedSku ? approvedFallback() : { notFound: true };
   }
 };
 

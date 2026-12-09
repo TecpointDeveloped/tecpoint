@@ -286,7 +286,7 @@ export default function CollectionLanding({ campaign, products }: Props) {
           <header>
             <div>
               <p>SELECCIÓN TECPOINT</p>
-              <h2>{isCasesSale ? "Explorá los cobertores de la selección." : "Regalos que conectan con su mundo."}</h2>
+              <h2>{isCasesSale ? "Explore los cobertores de la selección." : "Regalos que conectan con su mundo."}</h2>
             </div>
             <Link href="/shop">Ver toda la tienda →</Link>
           </header>

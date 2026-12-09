@@ -5,6 +5,7 @@ import approvedImages from "@/data/approved-product-images.json";
 import merryTecpointPrices from "@/data/merry-retail-prices.json";
 import merryTecpointPriceHolds from "@/data/merry-retail-price-holds.json";
 import { brandLogo, canonicalBrandName } from "@/lib/brands";
+import { auditedRetailImage, auditedRetailSlug, retailCorrections } from "@/lib/retailAuditDec09";
 
 const verifiedGhostekSkus = new Set([
   "GHOCAS3153", "GHOCAS3162", "GHOCAS3179", "GHOCAS3181", "GHOCAS3183",
@@ -360,7 +361,7 @@ export function isNewProduct(product: Pick<Product, "fecha_agregado">, reference
   return age >= 0 && age <= fortyFiveDays;
 }
 
-export function approvedCatalogProducts(includeMissingPrice = false): Product[] {
+export function approvedCatalogProducts(includeMissingPrice = false, retail = true): Product[] {
   const imageMap = approvedImages as Record<string, string>;
   return currentCatalog.records.flatMap((inventory) => {
     const sku = String(inventory.sku || "").trim();
@@ -395,7 +396,7 @@ export function approvedCatalogProducts(includeMissingPrice = false): Product[] 
       },
       fecha_agregado: "2026-08-31T00:00:00.000Z",
     } satisfies Product;
-    return [enrichProduct(product)];
+    return [enrichProduct(product, retail)];
   });
 }
 
@@ -413,7 +414,10 @@ function cleanProductName(value: string) {
     .trim();
 }
 
-export function preferredProductName(product: CatalogProduct) {
+export function preferredProductName(product: CatalogProduct, retail = true) {
+  const sku = String(product.sku || "").trim().toUpperCase();
+  const correction = retail ? retailCorrections[sku]?.name : undefined;
+  if (correction) return correction;
   if (product.sku === "HO-10110") {
     return "Soporte universal HOCO Flying para bicicleta y motocicleta";
   }
@@ -423,10 +427,13 @@ export function preferredProductName(product: CatalogProduct) {
     /(?:\/\s*){2,}/.test(validatedName) && inventoryName
       ? inventoryName
       : validatedName || inventoryName || product.producto;
-  return cleanProductName(source);
+  const name = cleanProductName(source);
+  return retail ? name.replace(/\b(con|ultra)\s+\1\b/gi, "$1").replace(/\bsolicona\b/gi, "silicona") : name;
 }
 
-export function preferredProductSlug(product: CatalogProduct) {
+export function preferredProductSlug(product: CatalogProduct, retail = true) {
+  const audited = retail ? auditedRetailSlug(String(product.sku || "")) : undefined;
+  if (audited) return audited;
   const storedSlug = slugify(product.slug || "");
   const storedSkuSlug = slugify(product.sku || "");
   if (storedSlug && storedSkuSlug && storedSlug.endsWith(`-${storedSkuSlug}`)) {
@@ -434,7 +441,7 @@ export function preferredProductSlug(product: CatalogProduct) {
   }
   const validated = getValidatedEntry(product.sku)?.slug;
   if (validated) {
-    const base = cleanProductSlug(preferredProductName(product));
+    const base = cleanProductSlug(preferredProductName(product, false));
     const skuSlug = slugify(product.sku || "");
     const validatedSlug = slugify(validated);
     const preservesCollisionSuffix =
@@ -548,7 +555,7 @@ function hasCurrentManualPrice(product: CatalogProduct, flag: "manualDetailPrice
   return !Number.isFinite(catalogUpdatedAt) || productUpdatedAt > catalogUpdatedAt;
 }
 
-export function enrichProduct<T extends CatalogProduct>(product: T) {
+export function enrichProduct<T extends CatalogProduct>(product: T, retail = true) {
   // Firestore agrega marcas de tiempo de auditoría que Next.js no puede
   // serializar directamente desde getStaticProps/getServerSideProps.
   const serializableProduct = Object.fromEntries(
@@ -566,9 +573,15 @@ export function enrichProduct<T extends CatalogProduct>(product: T) {
     inventory?.brand || product.marca_producto?.marca,
   );
   const displayBrand = isGenericProduct(product) ? "Genérico" : brand;
+  const auditSku = String(product.sku || "").trim().toUpperCase();
+  const correction = retail ? retailCorrections[auditSku] : undefined;
+  const verifiedRetailImage = retail ? auditedRetailImage(auditSku) : undefined;
+  const hideLegacyImage = correction?.hideLegacyImage && !product.extradata?.manualDetailImage;
   const approvedPrimaryImage = product.extradata?.manualDetailImage
     ? undefined
-    : (approvedImages as Record<string, string>)[product.sku];
+    : hideLegacyImage
+      ? "/brand/isologo.svg"
+      : verifiedRetailImage || (approvedImages as Record<string, string>)[product.sku];
   const officialGhostekImage = brand === "Ghostek" && verifiedGhostekSkus.has(product.sku)
     ? approvedPrimaryImage
     : undefined;
@@ -589,8 +602,9 @@ export function enrichProduct<T extends CatalogProduct>(product: T) {
     ...serializableProduct,
     ...(synchronizedImages ? { imagenes: synchronizedImages } : {}),
     ...(officialGhostekImage ? { imagenes: approvedProductImages(product.sku, officialGhostekImage) } : {}),
-    producto: preferredProductName(product),
-    slug: preferredProductSlug(product),
+    producto: preferredProductName(product, retail),
+    slug: preferredProductSlug(product, retail),
+    ...(correction?.description ? { descripcion: correction.description } : {}),
     categorias: [category],
     Subcategorias:
       getValidatedEntry(product.sku)?.subcategory ||
@@ -613,12 +627,14 @@ export function enrichProduct<T extends CatalogProduct>(product: T) {
     },
     extradata: {
       ...(product.extradata || {}),
+      ...(correction?.ports ? { especificaciones: { Puertos: correction.ports } } : {}),
+      ...(verifiedRetailImage && !product.extradata?.manualDetailImage ? { imagePending: false } : {}),
       upc: inventory?.upc || product.extradata?.upc || "",
       stock: inventory
         ? inventory.stock > 0
         : product.extradata?.stock,
       inventoryQuantity: inventory?.stock ?? product.extradata?.inventoryQuantity,
-      ...(genericMissingImage ? { imagePending: true } : {}),
+      ...(genericMissingImage || hideLegacyImage ? { imagePending: true } : {}),
       wholesaleEnabled: product.extradata?.wholesaleEnabled ?? (inventory
         ? inventory.stock > 0 && inventory.bronzePrice > 0
         : undefined),

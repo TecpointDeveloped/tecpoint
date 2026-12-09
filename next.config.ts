@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { auditedRetailRedirects } from "./src/lib/retailAuditDec09";
 
 const nextConfig: NextConfig = {
   reactStrictMode: false,
@@ -42,6 +43,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...Object.entries(auditedRetailRedirects).map(([oldSlug, canonicalSlug]) => ({
+        source: `/shop/${oldSlug}`,
+        destination: `/shop/${canonicalSlug}`,
+        permanent: true,
+      })),
       {
         source: "/scan",
         destination: "/",

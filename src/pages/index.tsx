@@ -362,7 +362,7 @@ export default function Home({
               <span>que conectan.</span>
             </h1>
             <p className={styles.lead}>
-              Tecnología para sorprender a quienes más querés, con productos
+              Tecnología para sorprender a quienes más quiere, con productos
               seleccionados y una experiencia de compra cuidada.
             </p>
             <div className={styles.actions}>
@@ -411,18 +411,15 @@ export default function Home({
 
         <section className={styles.casePromotion} aria-labelledby="case-promotion-title">
           <div className={styles.casePromotionBadge} aria-hidden="true">
-            <strong>15%</strong>
-            <span>DE DESCUENTO</span>
+            <strong>★</strong>
+            <span>COBERTORES</span>
           </div>
           <div className={styles.casePromotionCopy}>
             <p className={`${styles.eyebrow} ${styles.light}`}>PROTECCIÓN EN PROMOCIÓN</p>
             <h2 id="case-promotion-title">Cobertores Ghostek + XBase.</h2>
-            <p>
-              Diseños resistentes y compatibles para proteger su teléfono con
-              15% de descuento por tiempo limitado.
-            </p>
+            <p>Precios especiales en cobertores seleccionados</p>
             <Link href="/colecciones/cobertores-ghostek-xbase-15">
-              Ver cobertores con 15% →
+              Ver ofertas de cobertores
             </Link>
           </div>
           <div className={styles.casePromotionBrands} aria-label="Marcas participantes">

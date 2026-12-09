@@ -4,10 +4,12 @@ import { db } from "@/database/Config";
 import {
   getCurrentInventory,
   approvedCatalogProducts,
+  enrichProduct,
   OFFICIAL_CATEGORIES,
   publicCatalog,
   preferredProductSlug,
 } from "@/lib/catalog";
+import { RETIRED_XBASE_GOLD_SLUG } from "@/lib/retailAuditDec09";
 import { Product } from "@/types/ProductTypes";
 
 const BASE_URL = "https://tecpoint.ws";
@@ -50,15 +52,15 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     if (databaseName) {
       const snapshot = await getDocs(collection(db, databaseName));
       productUrls = publicCatalog([
-        ...snapshot.docs.map((item) => ({
+        ...snapshot.docs.map((item) => enrichProduct({
           id: item.id,
           ...item.data(),
-        })) as Product[],
+        } as Product)),
         ...approvedCatalogProducts(),
       ])
         .filter((product) => Boolean(getCurrentInventory(product.sku)))
         .map((item) => preferredProductSlug(item))
-        .filter((slug): slug is string => Boolean(slug))
+        .filter((slug): slug is string => Boolean(slug) && slug !== RETIRED_XBASE_GOLD_SLUG)
         .map((slug) => ({
           loc: `${BASE_URL}/shop/${encodeURIComponent(slug)}`,
           priority: "0.8",
