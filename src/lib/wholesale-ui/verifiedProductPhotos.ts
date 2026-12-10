@@ -2,6 +2,7 @@ import { auditedRetailImage } from '@/lib/retailAuditDec09';
 
 const verifiedWhiteBackground = new Set([
   'HG-14492', 'HO-10101', 'HG-16181', 'HG-15378', 'HG-15644', 'XO-30113',
+  'DK-USTA7L8', 'GHOCAS3100', 'HG-15164', 'XO-30173',
 ]);
 // Block campaign or unverified photos in every public wholesale surface,
 // including the gallery returned by previously cached API responses.
