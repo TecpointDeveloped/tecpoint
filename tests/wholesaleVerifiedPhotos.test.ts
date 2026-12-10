@@ -7,7 +7,10 @@ import { decodeCatalog, getProductDetail } from '../src/lib/wholesale-ui/catalog
 import { prepareCatalog } from '../src/lib/wholesale-ui/prepareCatalog';
 import { verifiedWholesalePhotos } from '../src/lib/wholesale-ui/verifiedProductPhotos';
 
-const skus = ['HG-16350', 'KR20121'];
+const skus = ['HG-16350', 'KR20121', 'HG-14492'];
+const expectedPhoto = (sku: string) => sku === 'HG-14492'
+  ? '/tecpoint-catalog-ui/images/products/HG-14492-white-background.jpg'
+  : `/images/products/retail-audit-09dic/${sku}.png`;
 
 test('the exact wholesale SKUs replace the old primary, thumbnail and gallery, including admin legacy fields', () => {
   const source = approvedCatalogProducts(false, false).map(product => skus.includes(product.sku) ? {
@@ -17,7 +20,7 @@ test('the exact wholesale SKUs replace the old primary, thumbnail and gallery, i
   const wholesale = wholesaleCatalog(source);
   const packed = decodeCatalog(prepareCatalog(wholesale));
   for (const sku of skus) {
-    const image = `/images/products/retail-audit-09dic/${sku}.png`;
+    const image = expectedPhoto(sku);
     const [product] = filterWholesaleCatalog(wholesale, { search: sku });
     assert.equal(product.sku, sku);
     assert.ok(product.stock > 0 && Number(product.price) > 0);
@@ -33,7 +36,7 @@ test('the exact wholesale SKUs replace the old primary, thumbnail and gallery, i
   assert.equal(verifiedWholesalePhotos('HG-15378'), undefined);
 });
 
-test('opening either detail cannot restore photos from a stale response', async (context) => {
+test('opening a corrected detail cannot restore photos from a stale response', async (context) => {
   context.mock.method(globalThis, 'fetch', async (url: string) => {
     const sku = new URL(url, 'https://tecpoint.ws').searchParams.get('search');
     return new Response(JSON.stringify({ products: [{ sku, gallery: ['/old-photo.webp'] }] }));
@@ -41,6 +44,6 @@ test('opening either detail cannot restore photos from a stale response', async 
   const products = decodeCatalog({ columns: ['sku', 'image', 'thumbnail'], rows: skus.map(sku => [sku, '/old-photo.webp', '/old-thumbnail.webp']), details: [] });
   for (const product of products) {
     const detail = await getProductDetail(product);
-    assert.deepEqual(detail.gallery, [`/images/products/retail-audit-09dic/${product.sku}.png`]);
+    assert.deepEqual(detail.gallery, [expectedPhoto(product.sku)]);
   }
 });
