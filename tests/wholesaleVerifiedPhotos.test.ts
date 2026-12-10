@@ -7,10 +7,14 @@ import { decodeCatalog, getProductDetail } from '../src/lib/wholesale-ui/catalog
 import { prepareCatalog } from '../src/lib/wholesale-ui/prepareCatalog';
 import { verifiedWholesalePhotos } from '../src/lib/wholesale-ui/verifiedProductPhotos';
 
-const skus = ['HG-16350', 'KR20121', 'HG-14492'];
-const expectedPhoto = (sku: string) => sku === 'HG-14492'
-  ? '/tecpoint-catalog-ui/images/products/HG-14492-white-background.jpg'
-  : `/images/products/retail-audit-09dic/${sku}.png`;
+const pending = ['HG-16285', 'KR20119', 'AS-36416', 'EL-10205'];
+const skus = ['HG-16350', 'KR20121', 'HG-14492', 'HO-10101', 'HG-16181', 'HG-15378', 'HG-15644', 'XO-30113', ...pending];
+const expectedPhoto = (sku: string) => pending.includes(sku)
+  ? '/brand/isologo.svg'
+  : ['HG-16350', 'KR20121'].includes(sku)
+    ? `/images/products/retail-audit-09dic/${sku}.png`
+    : `/tecpoint-catalog-ui/images/products/${sku}-white-background.jpg`;
+const expectedGallery = (sku: string) => pending.includes(sku) ? [] : [expectedPhoto(sku)];
 
 test('the exact wholesale SKUs replace the old primary, thumbnail and gallery, including admin legacy fields', () => {
   const source = approvedCatalogProducts(false, false).map(product => skus.includes(product.sku) ? {
@@ -27,13 +31,13 @@ test('the exact wholesale SKUs replace the old primary, thumbnail and gallery, i
     assert.ok(existsSync(`public${image}`));
     assert.equal(product.image, image);
     assert.equal(product.thumbnail, image);
-    assert.deepEqual(product.gallery, [image]);
+    assert.deepEqual(product.gallery, expectedGallery(sku));
     const card = packed.find(product => product.sku === sku)!;
     assert.equal(card.image, image);
     assert.equal(card.thumbnailLarge, image);
-    assert.deepEqual(card.gallery, [image]);
+    assert.deepEqual(card.gallery, expectedGallery(sku));
   }
-  assert.equal(verifiedWholesalePhotos('HG-15378'), undefined);
+  assert.equal(verifiedWholesalePhotos('HG-13954'), undefined);
 });
 
 test('opening a corrected detail cannot restore photos from a stale response', async (context) => {
@@ -44,6 +48,6 @@ test('opening a corrected detail cannot restore photos from a stale response', a
   const products = decodeCatalog({ columns: ['sku', 'image', 'thumbnail'], rows: skus.map(sku => [sku, '/old-photo.webp', '/old-thumbnail.webp']), details: [] });
   for (const product of products) {
     const detail = await getProductDetail(product);
-    assert.deepEqual(detail.gallery, [expectedPhoto(product.sku)]);
+    assert.deepEqual(detail.gallery, expectedGallery(product.sku));
   }
 });
