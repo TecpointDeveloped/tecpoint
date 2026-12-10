@@ -8,7 +8,10 @@ import { prepareCatalog } from '../src/lib/wholesale-ui/prepareCatalog';
 import { verifiedWholesalePhotos } from '../src/lib/wholesale-ui/verifiedProductPhotos';
 
 const pending = ['HG-16285', 'KR20119', 'AS-36416', 'EL-10205'];
-const skus = ['HG-16350', 'KR20121', 'HG-14492', 'HO-10101', 'HG-16181', 'HG-15378', 'HG-15644', 'XO-30113', ...pending];
+const skus = [
+  'HG-16350', 'KR20121', 'HG-14492', 'HO-10101', 'HG-16181', 'HG-15378', 'HG-15644', 'XO-30113',
+  'DK-USTA7L8', 'GHOCAS3100', 'HG-15164', 'XO-30173', ...pending,
+];
 const expectedPhoto = (sku: string) => pending.includes(sku)
   ? '/brand/isologo.svg'
   : ['HG-16350', 'KR20121'].includes(sku)
