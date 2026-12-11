@@ -158,7 +158,10 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
     const productsRef = collection(db, process.env.NEXT_PUBLIC_DATABASE_NAME as string);
     const q = query(productsRef, repairedSku ? where("sku", "==", repairedSku) : where("slug", "==", slug));
     const querySnapshot = await getDocs(q);
-    let productDoc = querySnapshot.docs.length ? querySnapshot.docs[0] : null;
+    // Retain the existing canonical record when more than one stored document
+    // represents the already verified exact SKU.
+    let productDoc: (typeof querySnapshot.docs)[number] | null = (repairedSku && querySnapshot.docs.find((item) => item.data().slug === slug))
+      || querySnapshot.docs[0] || null;
 
     if (!productDoc && !repairedSku) {
       const allProducts = await getDocs(productsRef);
