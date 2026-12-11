@@ -32,8 +32,8 @@ type CategoryCopy = {
 
 const CATEGORY_COPY: Record<string, CategoryCopy> = {
   "power-and-charge": {
-    title: "Cargadores, cables y energía portátil en Honduras",
-    summary: "Encuentre cargadores de pared, cubos de carga, cables, adaptadores y power banks. Compare potencia, conector y compatibilidad antes de elegir.",
+    title: "Cargadores rápidos, cables y baterías portátiles",
+    summary: "Compre cargadores de pared, cables USB-C y Lightning, adaptadores y power banks en Honduras. Compare potencia y compatibilidad.",
     guide: ["Confirme si su dispositivo utiliza USB-C, Lightning u otro conector.", "Compare la potencia admitida por el equipo y el cargador.", "Use cables y adaptadores adecuados para evitar una carga lenta o inestable."],
     questions: [
       { question: "¿Cómo sé qué cargador necesita mi teléfono?", answer: "Revise el modelo exacto, el tipo de conector y la potencia máxima admitida. Un asesor TECPOINT puede ayudarle a confirmarlo." },
@@ -41,8 +41,8 @@ const CATEGORY_COPY: Record<string, CategoryCopy> = {
     ],
   },
   "screen-protection": {
-    title: "Protectores de pantalla y privacidad",
-    summary: "Proteja la pantalla con vidrio, lámina o filtro de privacidad diseñado para el modelo y tamaño correctos de su dispositivo.",
+    title: "Protectores de pantalla y vidrios templados para celular",
+    summary: "Encuentre micas, láminas, vidrios templados y protectores de privacidad. Confirme el tamaño y el modelo exacto de su celular antes de elegir.",
     guide: ["Confirme modelo, generación y tamaño de pantalla.", "Elija entre protección transparente, privacidad o control de reflejos.", "Verifique recortes, sensores y compatibilidad con el case."],
     questions: [
       { question: "¿Todos los protectores sirven para modelos parecidos?", answer: "No. Cambios pequeños en tamaño, cámara o sensores pueden impedir un ajuste correcto." },
@@ -50,8 +50,8 @@ const CATEGORY_COPY: Record<string, CategoryCopy> = {
     ],
   },
   "sound-essentials": {
-    title: "Audífonos, auriculares y audio para su día",
-    summary: "Compare audífonos Bluetooth, earbuds, headsets, parlantes y accesorios de audio según conexión, autonomía y forma de uso.",
+    title: "Audífonos Bluetooth, auriculares y parlantes",
+    summary: "Compare audífonos inalámbricos o con cable y bocinas portátiles. Revise la conexión y la duración de la batería según su uso.",
     guide: ["Defina si necesita llamadas, música, trabajo o actividad física.", "Revise conexión, autonomía y controles disponibles.", "Confirme compatibilidad con su teléfono, computadora o consola."],
     questions: [
       { question: "¿Bluetooth funciona con cualquier teléfono?", answer: "La mayoría de accesorios modernos son compatibles, pero algunas funciones dependen de la versión Bluetooth, el sistema y la aplicación." },
@@ -59,12 +59,12 @@ const CATEGORY_COPY: Record<string, CategoryCopy> = {
     ],
   },
   "smart-tech": {
-    title: "Accesorios inteligentes para cada dispositivo",
-    summary: "Cases, soportes, relojes y accesorios tecnológicos seleccionados para resolver necesidades reales sin complicar su rutina.",
+    title: "Fundas para celular y relojes inteligentes",
+    summary: "Encuentre forros, cobertores y carcasas para celular, además de soportes y relojes inteligentes. Compare modelos y confirme compatibilidad.",
     guide: ["Empiece por la necesidad que desea resolver.", "Confirme modelo, dimensiones y requisitos de conexión.", "Compare funciones útiles, no solamente apariencia."],
     questions: [
       { question: "¿Cómo confirmo compatibilidad?", answer: "Comparta con un asesor el modelo exacto, generación, año y sistema operativo de su dispositivo." },
-      { question: "¿TECPOINT vende accesorios para Apple y Samsung?", answer: "Sí, además de alternativas para otras marcas. La disponibilidad depende del inventario actual." },
+      { question: "¿Cómo elijo una funda para mi celular?", answer: "Busque el modelo exacto y revise el tamaño, el recorte de la cámara y si necesita compatibilidad con carga inalámbrica." },
     ],
   },
   "travel-and-carry": {
@@ -77,8 +77,8 @@ const CATEGORY_COPY: Record<string, CategoryCopy> = {
     ],
   },
   "smart-drive": {
-    title: "Accesorios tecnológicos para su vehículo",
-    summary: "Encuentre cargadores, soportes, audio y soluciones para usar sus dispositivos con mayor orden y seguridad dentro del vehículo.",
+    title: "Cargadores y soportes para celular en el carro",
+    summary: "Explore cargadores USB para carro, soportes para teléfono y accesorios de audio. Compare el tipo de montaje, el conector y la potencia.",
     guide: ["Confirme el tipo de puerto o instalación disponible.", "Priorice acceso seguro sin bloquear su visibilidad.", "Revise potencia, sujeción y compatibilidad con el dispositivo."],
     questions: [
       { question: "¿Qué soporte funciona con mi teléfono?", answer: "Depende del tamaño, peso, case y zona de instalación. Los sistemas magnéticos pueden requerir una placa o compatibilidad específica." },

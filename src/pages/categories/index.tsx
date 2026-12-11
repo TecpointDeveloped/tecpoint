@@ -1,4 +1,5 @@
 import Head from "next/head";
+import { RETAIL_CATEGORY_LABELS } from "@/lib/retailDiscovery";
 import Link from "next/link";
 import Image from "next/image";
 import NavbarMenu from "@/components/navbarmenu/page";
@@ -12,10 +13,10 @@ export default function Categories() {
   return (
     <>
       <Head>
-        <title>Categorías | TECPOINT</title>
+        <title>Categorías de accesorios para celular y carro | TECPOINT</title>
         <meta
           name="description"
-          content="Explore las siete categorías oficiales de TECPOINT y encuentre tecnología según su necesidad."
+          content="Explorá las categorías de la tienda: protección para celulares, carga y energía, audio, accesorios para carro y organizadores para viajes."
         />
         <link rel="canonical" href="https://tecpoint.ws/categories" />
       </Head>
@@ -25,7 +26,7 @@ export default function Categories() {
         <section className={styles.hero}>
           <div>
             <p>SIETE FORMAS DE ENCONTRAR SU PUNTO</p>
-            <h1>Tecnología organizada para elegir mejor.</h1>
+            <h1>Accesorios para celular, carro y más.</h1>
           </div>
           <Image src="/brand/isologo.svg" alt="" width={170} height={170} />
         </section>
@@ -39,7 +40,7 @@ export default function Categories() {
             >
               <span>{String(index + 1).padStart(2, "0")}</span>
               <div>
-                <h2>{category.name}</h2>
+                <h2>{RETAIL_CATEGORY_LABELS[category.slug] ?? category.name}</h2>
                 <p>{category.description}</p>
               </div>
               <strong>Explorar categoría →</strong>

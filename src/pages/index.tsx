@@ -1,4 +1,5 @@
 import Head from "next/head";
+import { RETAIL_CATEGORY_LABELS, RETAIL_DISCOVERY_DESCRIPTION, RETAIL_DISCOVERY_TITLE } from "@/lib/retailDiscovery";
 import Image from "next/image";
 import Link from "next/link";
 import { collection, doc, getDoc, getDocs } from "firebase/firestore";
@@ -232,10 +233,10 @@ export default function Home({
       <AppIntro />
       <ChristmasMotion />
       <Head>
-        <title>TECPOINT | Tecnología bien elegida</title>
+        <title>{RETAIL_DISCOVERY_TITLE}</title>
         <meta
           name="description"
-          content="Accesorios tecnológicos seleccionados, compatibilidad clara y atención cercana en Honduras."
+          content={RETAIL_DISCOVERY_DESCRIPTION}
         />
         {googleSiteVerification && (
           <meta
@@ -243,15 +244,11 @@ export default function Home({
             content={googleSiteVerification}
           />
         )}
-        <meta
-          name="keywords"
-          content="accesorios tecnológicos Honduras, cargadores, audífonos, power banks, protección de pantalla, TECPOINT"
-        />
         <meta property="og:url" content="https://tecpoint.ws" />
-        <meta property="og:title" content="TECPOINT | Tecnología bien elegida" />
+        <meta property="og:title" content={RETAIL_DISCOVERY_TITLE} />
         <meta
           property="og:description"
-          content="Productos seleccionados y una experiencia cuidada para comprar tecnología con confianza."
+          content={RETAIL_DISCOVERY_DESCRIPTION}
         />
         <meta property="og:image" content="https://tecpoint.ws/images/og_image.png" />
         <meta property="og:locale" content="es_HN" />
@@ -440,11 +437,10 @@ export default function Home({
           <div className={styles.sectionHeading}>
             <div>
               <p className={styles.eyebrow}>ENCUENTRE SU PUNTO</p>
-              <h2>Comprar por necesidad.</h2>
+              <h2>Accesorios para celular y más.</h2>
             </div>
             <p>
-              Una navegación sencilla que comienza por lo que usted necesita
-              resolver.
+              Compare opciones según el uso, el conector y la compatibilidad con su dispositivo.
             </p>
           </div>
           <div className={styles.categoryGrid}>
@@ -456,7 +452,7 @@ export default function Home({
               >
                 <span>{String(index + 1).padStart(2, "0")}</span>
                 <b>↘</b>
-                <h3>{category.name}</h3>
+                <h3>{RETAIL_CATEGORY_LABELS[category.slug] ?? category.name}</h3>
                 <p>{category.description}</p>
                 <strong>Explorar →</strong>
               </Link>

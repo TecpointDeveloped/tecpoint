@@ -2,8 +2,25 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { approvedCatalogProducts, matchesProductSearch } from "../src/lib/catalog";
 import { retailProductSeo } from "../src/lib/retailProductSeo";
+import { OFFICIAL_CATEGORIES } from "../src/lib/catalog";
+import { RETAIL_CATEGORY_LABELS } from "../src/lib/retailDiscovery";
 
 const catalog = approvedCatalogProducts();
+
+test("covers each existing category with a unique generic label without replacing its route", () => {
+  assert.deepEqual(Object.keys(RETAIL_CATEGORY_LABELS).sort(), OFFICIAL_CATEGORIES.map(c => c.slug).sort());
+  assert.equal(new Set(Object.values(RETAIL_CATEGORY_LABELS)).size, OFFICIAL_CATEGORIES.length);
+});
+
+test("supports common searches without a brand, maintaining specific product intent", () => {
+  const powerBank = catalog.find(p => p.sku === "FN-40103")!;
+  const holder = catalog.find(p => p.sku === "HO-10110")!;
+  const carCharger = { ...powerBank, sku: "TEST-CHARGER", producto: "Car Charger Fast Charging 27W", descripcion: "", categorias: [], Subcategorias: "", extradata: { ...powerBank.extradata, searchAliases: [], tags: [] } };
+  assert.ok(matchesProductSearch(powerBank, "batería portátil"));
+  assert.ok(matchesProductSearch(holder, "soporte para bicicleta"));
+  assert.ok(matchesProductSearch(carCharger, "cargador rápido para carro"));
+  assert.ok(!matchesProductSearch(carCharger, "cargador rápido para carro 77W"));
+});
 
 test("matches local product vocabulary without losing SKU, color or device", () => {
   const foneng = catalog.find(p => p.sku === "FN-40103")!;
