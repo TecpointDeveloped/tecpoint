@@ -37,7 +37,6 @@ import {
   approvedCatalogProducts,
   isPublicProduct,
   officialCategory,
-  productSearchTerms,
   preferredProductSlug,
   isNewProduct,
   productPromotion,
@@ -45,6 +44,7 @@ import {
 import { retailProductsSubtotalCents, retailShippingEligibility, retailShippingWhatsApp } from "@/lib/retailShipping";
 import { auditedRetailSku } from "@/lib/retailAuditDec09";
 import { brandLogo, canonicalBrandName } from "@/lib/brands";
+import { retailProductSeo } from "@/lib/retailProductSeo";
 import { useSiteConfig, whatsappLink } from "@/lib/siteConfig";
 import { productImageFallback } from "@/lib/imageFallback";
 
@@ -370,6 +370,13 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
     },
   ];
 
+  const seo = retailProductSeo({
+    name: product.producto,
+    brand: product.marca_producto?.marca,
+    sku: product.sku,
+    description: product.descripcion,
+  });
+
   const productSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -380,8 +387,7 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
       ? { gtin: String(product.extradata.upc) }
       : {}),
     image: primaryImage || "",
-    description: product.descripcion || "",
-    keywords: productSearchTerms(product).join(", "),
+    description: seo.description,
     category: product.categorias?.[0] || "",
     color: product.extradata?.color || undefined,
     brand: {
@@ -421,12 +427,8 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
   return (
     <>
       <Head>
-        <title>{`${product.producto || "Producto"} | TECPOINT Honduras`}</title>
-        <meta
-          name="description"
-          content={`${product.producto}. ${product.descripcion || "Accesorio tecnológico disponible en TECPOINT Honduras."} SKU ${product.sku}.`.slice(0, 158)}
-        />
-        <meta name="keywords" content={productSearchTerms(product).join(", ")} />
+        <title>{seo.title}</title>
+        <meta name="description" content={seo.description} />
 
         <script
           type="application/ld+json"
@@ -434,8 +436,8 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
         />
 
         <meta property="og:type" content="product" />
-        <meta property="og:title" content={product.producto} />
-        <meta property="og:description" content={product.descripcion || ""} />
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
         <meta property="og:url" content={`https://tecpoint.ws/shop/${product.slug}`} />
         <meta property="og:image" content={primaryImage} />
         <meta property="og:image:type" content="image/png" />
@@ -445,8 +447,8 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
         <meta property="og:locale" content="es_HN" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={product.producto} />
-        <meta name="twitter:description" content={product.descripcion || ""} />
+        <meta name="twitter:title" content={seo.title} />
+        <meta name="twitter:description" content={seo.description} />
         <meta name="twitter:image" content={primaryImage} />
         <meta name="twitter:image:alt" content={product.producto || "Imagen del producto"} />
 
@@ -549,6 +551,7 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
               <h1 className="text-[26px] font-semibold max-w-full md:w-[450px] lg:w-[560px] leading-8 2xl:text-4xl break-words [overflow-wrap:anywhere]">
                 {product.producto}
               </h1>
+              {seo.alternate && <p className="text-sm text-gray-600">{seo.alternate}</p>}
 
               {ghostekVariants.length > 0 && (() => {
                 const selected = ghostekVariants.find((variant) => variant.sku === product.sku) || ghostekVariants[0];
