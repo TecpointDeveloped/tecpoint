@@ -3,6 +3,7 @@ const canonicalBySku: Readonly<Partial<Record<string, string>>> = {
   "DK-C15PRSV": "vidrio-deken-para-camara-plateado-dk-c15prsv",
   "HG-15378": "cable-hypergear-flexi-mfi-lightning-blanco-hg-15378",
   "XO-30217": "xo-speaker-colorful-helmet-headsets-with-lighting-led-black",
+  "HO-10110": "soporte-universal-hoco-flying-para-bicicleta-y-motocicleta-ho-10110",
 };
 
 export function auditedRetailSlug(sku: string) {
@@ -21,6 +22,7 @@ export const auditedRetailRedirects = {
   "vidrio-deken-para-camara-de-iphone-15-pro-pro-max-6-7-black-dk-c15prbk": canonicalBySku["DK-C15PRBK"]!,
   "vidrio-deken-para-camara-de-iphone-15-pro-pro-max-6-7-silver-dk-c15prsv": canonicalBySku["DK-C15PRSV"]!,
   "hypergear-cable-de-carga-y-sincronizacion-flexi-mfi-lightning-6ft-white-hg-13954": canonicalBySku["HG-15378"]!,
+  "soporte-para-bici-o-moto-color-rojo-ho-10110": canonicalBySku["HO-10110"]!,
 };
 
 export const RETIRED_XBASE_GOLD_SLUG = "forro-xbase-sparkleline-samsung-galaxy-ultra-dorado";

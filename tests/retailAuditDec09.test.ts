@@ -7,6 +7,16 @@ import { retailShippingEligibility } from "../src/lib/retailShipping";
 const retail = new Map(approvedCatalogProducts().map(p => [p.sku, p]));
 const wholesale = new Map(approvedCatalogProducts(false, false).map(p => [p.sku, p]));
 
+test("HO-10110 preserves the indexed canonical and redirects the duplicate for the same SKU", () => {
+  const canonical = "soporte-universal-hoco-flying-para-bicicleta-y-motocicleta-ho-10110";
+  const duplicate = "soporte-para-bici-o-moto-color-rojo-ho-10110";
+  const product = retail.get("HO-10110")!;
+  assert.equal(auditedRetailSku(canonical), "HO-10110");
+  assert.equal(auditedRetailRedirects[duplicate], canonical);
+  assert.equal(preferredProductSlug({ ...product, slug: duplicate }), canonical);
+  assert.equal(effectiveRetailPrice(product), 650);
+});
+
 test("las rutas de Dekën resuelven SKU exacto y conservan el precio del listado", () => {
   for (const [sku, price] of [["DK-C15PRBK", 102], ["DK-C15PRSV", 74]] as const) {
     const product = retail.get(sku)!;
