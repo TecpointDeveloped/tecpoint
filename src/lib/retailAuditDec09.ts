@@ -1,4 +1,7 @@
+import { searchConsoleCanonicalPairs } from "./retailSearchConsoleCanonicals";
+
 const canonicalBySku: Readonly<Partial<Record<string, string>>> = {
+  ...Object.fromEntries(searchConsoleCanonicalPairs.map(([sku, , canonical]) => [sku, canonical])),
   "DK-C15PRBK": "vidrio-deken-para-camara-negro-dk-c15prbk",
   "DK-C15PRSV": "vidrio-deken-para-camara-plateado-dk-c15prsv",
   "HG-15378": "cable-hypergear-flexi-mfi-lightning-blanco-hg-15378",
@@ -14,7 +17,8 @@ export function auditedRetailSku(slug: string) {
   return Object.keys(canonicalBySku).find(sku => canonicalBySku[sku] === slug);
 }
 
-export const auditedRetailRedirects = {
+export const auditedRetailRedirects: Readonly<Record<string, string>> = {
+  ...Object.fromEntries(searchConsoleCanonicalPairs.map(([, duplicate, canonical]) => [duplicate, canonical])),
   "vidrio-deken-para-camara-de-iphone-15-pro-max-6-7-black": canonicalBySku["DK-C15PRBK"]!,
   "vidrio-deken-para-camara-de-iphone-15-pro-max-6-7-silver": canonicalBySku["DK-C15PRSV"]!,
   "vidrio-deken-para-camara-de-iphone-16-pro-15-max-black": canonicalBySku["DK-C15PRBK"]!,

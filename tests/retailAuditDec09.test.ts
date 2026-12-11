@@ -3,9 +3,25 @@ import test from "node:test";
 import { approvedCatalogProducts, effectiveRetailPrice, preferredProductSlug } from "../src/lib/catalog";
 import { auditedRetailImage, auditedRetailRedirects, auditedRetailSku, verifiedRecoveredRetailSkus } from "../src/lib/retailAuditDec09";
 import { retailShippingEligibility } from "../src/lib/retailShipping";
+import { searchConsoleCanonicalPairs } from "../src/lib/retailSearchConsoleCanonicals";
 
 const retail = new Map(approvedCatalogProducts().map(p => [p.sku, p]));
 const wholesale = new Map(approvedCatalogProducts(false, false).map(p => [p.sku, p]));
+
+test("Search Console routes consolidate each verified SKU without chains or wholesale changes", () => {
+  assert.equal(new Set(searchConsoleCanonicalPairs.map(([, , canonical]) => canonical)).size, searchConsoleCanonicalPairs.length);
+  for (const [sku, duplicate, canonical] of searchConsoleCanonicalPairs) {
+    const product = retail.get(sku);
+    assert.ok(product, sku);
+    assert.equal(auditedRetailSku(canonical), sku);
+    assert.equal(auditedRetailRedirects[duplicate], canonical);
+    assert.equal(auditedRetailRedirects[canonical], undefined);
+    assert.equal(preferredProductSlug({ ...product, slug: duplicate }), canonical);
+    if (duplicate.endsWith(`-${sku.toLowerCase()}`)) {
+      assert.equal(preferredProductSlug({ ...product, slug: duplicate }, false), duplicate);
+    }
+  }
+});
 
 test("HO-10110 preserves the indexed canonical and redirects the duplicate for the same SKU", () => {
   const canonical = "soporte-universal-hoco-flying-para-bicicleta-y-motocicleta-ho-10110";
