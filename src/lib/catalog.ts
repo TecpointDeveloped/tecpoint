@@ -159,18 +159,21 @@ export function normalizeText(value: string) {
 const SEARCH_ALIASES: Array<[RegExp, string]> = [
   [/\b(rock\s*space|rockspace|rok\s*space|rokspace)\b/g, " rockspace "],
   [/\b(celular|telefono|movil|smartphone)\b/g, " telefono "],
-  [/\b(audifono|audifonos|auricular|auriculares|headset|earbuds)\b/g, " audifono "],
+  [/\b(audifonos?|auriculares?|headsets?|earbuds?|headphones?)\b/g, " audifono "],
+  [/\b(bocinas?|parlantes?|altavoces|altavoz|speakers?)\b/g, " parlante "],
+  [/\b(baterias? (?:externas?|portatil(?:es)?)|cargador(?:es)? portatil(?:es)?|power\s*banks?)\b/g, " powerbank "],
+  [/\b(forros?|fundas?|cases?|cobertores?|forritos?|carcasas?|covers?|protector de telefono)\b/g, " case "],
+  [/\b(protectores? de pantalla|vidrios? templados?|screen protectors?|tempered glass|micas?(?: de pantalla)?)\b/g, " protector "],
   [/\b(cargador|cargadores|charger|carga)\b/g, " cargador "],
   [/\b(cabeza|cabezal|cubo|cubito|taco|bloque|adaptador de pared)\b/g, " cargador "],
   [/\b(lamina|laminas|vidrio|protector|proteccion|film)\b/g, " protector "],
-  [/\b(forro|funda|case|cobertor|forrito|cover|protector de telefono)\b/g, " case "],
-  [/\b(bateria|powerbank|power bank)\b/g, " powerbank "],
-  [/\b(reloj|smartwatch|watch)\b/g, " smartwatch "],
-  [/\b(airpod|airpods|airdop|audifono inalambrico|audifonos inalambricos)\b/g, " audifono "],
-  [/\b(cable tipo c|usb c|type c|tipo-c|tipoc)\b/g, " usb-c "],
+  [/\b(reloj inteligente|reloj|smart\s*watch|watch)\b/g, " smartwatch "],
+  [/\b(airpods?|airdop)\b/g, " audifono "],
+  [/\b(usb\s*c|type c|tipo c|tipoc)\b/g, " usbc "],
+  [/\b(inalambricos?|inalambricas?|wireless)\b/g, " inalambrico "],
   [/\b(iphone|aifon|ifon|ayfon)\b/g, " iphone "],
   [/\b(samsung|samsun|samsum|sansung)\b/g, " samsung "],
-  [/\b(carro|vehiculo|auto|automovil)\b/g, " vehiculo "],
+  [/\b(carro|vehiculo|auto|automovil|car)\b/g, " vehiculo "],
 ];
 
 export function normalizeSearchText(value: string) {
@@ -178,6 +181,7 @@ export function normalizeSearchText(value: string) {
     (text, [pattern, replacement]) => text.replace(pattern, replacement),
     normalizeText(value).replace(/[^a-z0-9]+/g, " "),
   )
+    .replace(/\b(?:de|del|para|el|la|las|los|con|en)\b/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -201,6 +205,7 @@ function editDistance(left: string, right: string) {
 }
 
 function tokenMatches(queryToken: string, candidateToken: string) {
+  if (/\d/.test(queryToken) || /\d/.test(candidateToken)) return queryToken === candidateToken;
   if (
     queryToken.length >= 3 &&
     candidateToken.length >= 3 &&
@@ -216,6 +221,10 @@ function tokenMatches(queryToken: string, candidateToken: string) {
 export function matchesProductSearch(product: CatalogProduct, query: string) {
   const normalizedQuery = normalizeSearchText(query);
   if (!normalizedQuery) return true;
+  const compactIdentifier = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const identifier = compactIdentifier(query);
+  if (/\d/.test(identifier) && [product.sku, product.extradata?.upc]
+    .some((code) => code && compactIdentifier(String(code)) === identifier)) return true;
 
   const haystack = normalizeSearchText(
     [
@@ -230,7 +239,7 @@ export function matchesProductSearch(product: CatalogProduct, query: string) {
     ].join(" "),
   );
 
-  if (haystack.includes(normalizedQuery)) return true;
+  if (` ${haystack} `.includes(` ${normalizedQuery} `)) return true;
   const candidateTokens = [...new Set(haystack.split(" ").filter(Boolean))];
   return normalizedQuery
     .split(" ")
