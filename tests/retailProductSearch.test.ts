@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { approvedCatalogProducts, matchesProductSearch } from "../src/lib/catalog";
+import { approvedCatalogProducts, matchesProductSearch, OFFICIAL_CATEGORIES } from "../src/lib/catalog";
 import { retailProductSeo } from "../src/lib/retailProductSeo";
-import { OFFICIAL_CATEGORIES } from "../src/lib/catalog";
 import { RETAIL_CATEGORY_LABELS } from "../src/lib/retailDiscovery";
 
 const catalog = approvedCatalogProducts();
@@ -20,6 +19,16 @@ test("supports common searches without a brand, maintaining specific product int
   assert.ok(matchesProductSearch(holder, "soporte para bicicleta"));
   assert.ok(matchesProductSearch(carCharger, "cargador rápido para carro"));
   assert.ok(!matchesProductSearch(carCharger, "cargador rápido para carro 77W"));
+});
+
+test("does not mistake a cable or case for a battery or screen protector", () => {
+  const powerBank = catalog.find(p => p.sku === "FN-40103")!;
+  const screen = catalog.find(p => p.sku === "DK-PVSS24U")!;
+  const cable = { ...powerBank, sku: "TEST-CABLE", producto: "Cable USB-C", descripcion: "Conecta fácilmente a una batería portátil" };
+  const cover = { ...screen, sku: "TEST-FUNDA", producto: "Funda para celular", descripcion: "Compatible con mica de pantalla" };
+  assert.ok(matchesProductSearch(screen, "mica de pantalla"));
+  assert.ok(!matchesProductSearch(cover, "mica de pantalla"));
+  assert.ok(!matchesProductSearch(cable, "batería portátil"));
 });
 
 test("matches local product vocabulary without losing SKU, color or device", () => {

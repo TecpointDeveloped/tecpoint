@@ -165,7 +165,7 @@ const SEARCH_ALIASES: Array<[RegExp, string]> = [
   [/\b(?:soportes?|monturas?|holders?|mounts?)\b/g, " soporte "],
   [/\b(baterias? (?:externas?|portatil(?:es)?)|cargador(?:es)? portatil(?:es)?|power\s*banks?)\b/g, " powerbank "],
   [/\b(forros?|fundas?|cases?|cobertores?|forritos?|carcasas?|covers?|protector de telefono)\b/g, " case "],
-  [/\b(protectores? de pantalla|vidrios? templados?|screen protectors?|tempered glass|micas?(?: de pantalla)?)\b/g, " protector "],
+  [/\b(protector(?:es)? de pantalla|vidrios? templados?|screen protectors?|tempered glass|micas?(?: de pantalla)?)\b/g, " protector "],
   [/\b(cargador|cargadores|chargers?|carga)\b/g, " cargador "],
   [/\b(cabeza|cabezal|cubo|cubito|taco|bloque|adaptador de pared)\b/g, " cargador "],
   [/\b(lamina|laminas|vidrio|protector|proteccion|film)\b/g, " protector "],
@@ -227,10 +227,20 @@ export function matchesProductSearch(product: CatalogProduct, query: string) {
   const identifier = compactIdentifier(query);
   if (/\d/.test(identifier) && [product.sku, product.extradata?.upc]
     .some((code) => code && compactIdentifier(String(code)) === identifier)) return true;
+  const name = preferredProductName(product);
+  const identity = normalizeText(name).replace(/[^a-z0-9]+/g, " ");
+  const request = normalizeText(query).replace(/[^a-z0-9]+/g, " ");
+  // Compatibility copy and broad category tags are not evidence of a product's own type.
+  const powerBank = /\b(?:power\s*banks?|baterias? (?:externas?|portatil(?:es)?)|cargador(?:es)? portatil(?:es)?)\b/;
+  const screen = /\b(?:micas?|vidrios? templados?|protector(?:es)? de pantalla|screen protectors?|tempered glass)\b/;
+  const screenProduct = /\b(?:vidrios?|micas?|laminas?|hidrogel|nanopolimero|screen protectors?|tempered glass|protector(?:es)? de pantalla)\b/;
+  if (powerBank.test(request) && !powerBank.test(identity)) return false;
+  if (screen.test(request) &&
+      (!screenProduct.test(identity) || /\b(?:forros?|fundas?|carcasas?|cases?|cobertores?|camaras?|lente|lens)\b/.test(identity))) return false;
 
   const haystack = normalizeSearchText(
     [
-      preferredProductName(product),
+      name,
       product.sku,
       product.descripcion,
       product.Subcategorias,
