@@ -1,14 +1,33 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { approvedCatalogProducts, matchesProductSearch, OFFICIAL_CATEGORIES } from "../src/lib/catalog";
+import { approvedCatalogProducts, isRetailWatch, matchesProductSearch, OFFICIAL_CATEGORIES, publicCatalog, scoreProductSearch } from "../src/lib/catalog";
 import { retailProductSeo } from "../src/lib/retailProductSeo";
-import { RETAIL_CATEGORY_LABELS } from "../src/lib/retailDiscovery";
+import { RETAIL_CATEGORY_GROUPS, RETAIL_CATEGORY_LABELS, RETAIL_WATCH_CATEGORY } from "../src/lib/retailDiscovery";
 
 const catalog = approvedCatalogProducts();
 
 test("covers each existing category with a unique generic label without replacing its route", () => {
   assert.deepEqual(Object.keys(RETAIL_CATEGORY_LABELS).sort(), OFFICIAL_CATEGORIES.map(c => c.slug).sort());
   assert.equal(new Set(Object.values(RETAIL_CATEGORY_LABELS)).size, OFFICIAL_CATEGORIES.length);
+  assert.deepEqual(RETAIL_CATEGORY_GROUPS.flatMap(group => [...group.categories]).sort(),
+    [...OFFICIAL_CATEGORIES.map(c => c.slug), RETAIL_WATCH_CATEGORY].sort());
+});
+
+test("watch searches find actual W51 watches without phone cases or internal displays", () => {
+  const publicProducts = publicCatalog(catalog);
+  const stocked = publicProducts.filter(p => p.extradata?.stock);
+  const expected = ["XO-30109", "HO-10140", "HG-16031"];
+  for (const term of ["smartwatch", "smart watch", "reloj", "relojes inteligentes"]) {
+    const results = stocked.filter(p => matchesProductSearch(p, term));
+    assert.ok(expected.every(sku => results.some(p => p.sku === sku)), term);
+    assert.ok(results.every(isRetailWatch), term);
+    assert.ok(!results.some(p => ["XO-30143", "BS-DHKS26UBK", "DK-NAW38", "DK-NAWS741", "HG-15082"].includes(p.sku)), term);
+    assert.ok(results.every(p => p.categorias?.[0] === "Smart Tech"), term);
+  }
+  const exact = stocked.find(p => p.sku === "XO-30109")!;
+  assert.equal(scoreProductSearch(exact, "XO30109"), 1000);
+  assert.equal(exact.extradata?.inventoryQuantity, 5);
+  assert.equal(exact.precio.detalle, 1420);
 });
 
 test("supports common searches without a brand, maintaining specific product intent", () => {

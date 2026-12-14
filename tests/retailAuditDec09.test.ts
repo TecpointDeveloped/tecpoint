@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { approvedCatalogProducts, effectiveRetailPrice, preferredProductSlug } from "../src/lib/catalog";
+import { approvedCatalogProducts, effectiveRetailPrice, getCurrentInventory, preferredProductSlug } from "../src/lib/catalog";
 import { auditedRetailImage, auditedRetailRedirects, auditedRetailSku, verifiedRecoveredRetailSkus } from "../src/lib/retailAuditDec09";
 import { retailShippingEligibility } from "../src/lib/retailShipping";
 import { searchConsoleCanonicalPairs } from "../src/lib/retailSearchConsoleCanonicals";
@@ -49,7 +49,8 @@ test("se publican solo imágenes verificadas al detalle, preservando precio y st
     assert.equal(retail.get(sku)?.imagenes.imagen_01.img, auditedRetailImage(sku));
     assert.notEqual(wholesale.get(sku)?.imagenes.imagen_01.img, auditedRetailImage(sku));
     assert.deepEqual(retail.get(sku)?.precio, wholesale.get(sku)?.precio);
-    assert.equal(retail.get(sku)?.extradata?.inventoryQuantity, wholesale.get(sku)?.extradata?.inventoryQuantity);
+    assert.equal(retail.get(sku)?.extradata?.inventoryQuantity, getCurrentInventory(sku)?.stock);
+    assert.equal(wholesale.get(sku)?.extradata?.inventoryQuantity, getCurrentInventory(sku, false)?.stock);
   }
 });
 
