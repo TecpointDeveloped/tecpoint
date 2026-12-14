@@ -1,69 +1,192 @@
 import Head from "next/head";
 import Link from "next/link";
+import dynamic from "next/dynamic";
+import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/context/useAuth";
 import { isAdminEmail } from "@/lib/adminAccess";
 import { prepareAdminImage } from "@/lib/adminImageUpload";
-import styles from "@/styles/adminProducts.module.css";
+import { BENEFIT_ICONS, editorialSlug, type RetailEditorial } from "@/lib/retailEditorial";
+import { OFFICIAL_CATEGORIES } from "@/lib/catalog";
+import s from "@/styles/productEditor.module.css";
 
-type Item = {
-  id: string; sku?: string; producto?: string; slug?: string; descripcion?: string;
-  categorias?: string[]; Subcategorias?: string; marca_producto?: { marca?: string };
-  precio?: { detalle?: number | string; mayoreo?: number | string };
-  extradata?: { upc?: string; color?: string; wholesaleEnabled?: boolean; wholesaleCategory?: string };
-  imagenes?: Record<string, { img?: string }>;
-  issues: string[]; duplicates: string[]; publicReady: boolean;
-};
-type Summary = { total: number; ready: number; incomplete: number; duplicates: number; wholesale: number };
-type Pagination = { page:number; pageSize:number; totalItems:number; totalPages:number };
-const issueNames: Record<string,string> = { sku:"SKU",upc:"UPC",nombre:"nombre",slug:"slug",descripcion:"descripción",categoria:"categoría",marca:"marca",precio:"precio",imagen:"imagen" };
+const Legacy = dynamic(() => import("@/components/AdminLegacyProducts"));
+const tabs = ["Información general","Descripciones","Imágenes y videos","Especificaciones técnicas","Beneficios","Compatibilidad","Clasificación y búsqueda","SEO","Inventario y precios","Publicación e historial"];
+const missingFields = { images:"Sin imágenes",description:"Sin descripción",specifications:"Sin especificaciones",benefits:"Sin beneficios",seo:"SEO incompleto" };
+const iconNames = ["Destacado","Conexión","Protección","Batería","Audio","Compatibilidad"];
+type Item = { sku:string; name:string; brand:string; state:string };
+type Listing = { items:Item[]; page:number; pages:number; total:number; categories:string[]; subcategories:string[] };
+type Editor = { sku:string; version:number; mode:string; form:RetailEditorial; permalink:string; commercial:{ upc:string; price:number; quantity:number|null }; history:Array<{version:number; by:string; at:string; action:string}> };
+type ImportRow = { sku:string; error?:string; version?:number; saved?:boolean; changed?:string[]; differences?:Array<{field:string;before:string;after:string}> };
+type Upload = { filename:string; file:string };
+const split = (value:string) => value.split(/[\r\n|]+/).map(v=>v.trim()).filter(Boolean);
+const dataUrl = (file:File) => new Promise<string>((resolve,reject)=>{
+  const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error("No se pudo leer el archivo."));reader.readAsDataURL(file);
+});
+function move<T>(items:T[],from:number,to:number) {
+  if(from<0||to<0||from>=items.length||to>=items.length)return items;
+  const result=[...items];result.splice(to,0,result.splice(from,1)[0]);return result;
+}
+function Order({ i, length, moveRow, remove }: {i:number;length:number;moveRow:(next:number)=>void;remove:()=>void}) {
+  return <div className={s.buttons}><button type="button" disabled={i===0} onClick={()=>moveRow(i-1)} aria-label="Subir">↑</button><button type="button" disabled={i+1===length} onClick={()=>moveRow(i+1)} aria-label="Bajar">↓</button><button type="button" onClick={()=>{if(window.confirm("¿Quitar el elemento de esta ficha?"))remove();}}>Quitar</button></div>;
+}
 
-export default function AdminProducts() {
-  const { currentUser, loading } = useAuth();
-  const [authorized, setAuthorized] = useState<boolean|null>(null);
-  const [items,setItems]=useState<Item[]>([]); const [summary,setSummary]=useState<Summary|null>(null); const [pagination,setPagination]=useState<Pagination>({page:1,pageSize:30,totalItems:0,totalPages:1});
-  const [filter,setFilter]=useState("all"); const [query,setQuery]=useState(""); const [error,setError]=useState(""); const [notice,setNotice]=useState(""); const [busy,setBusy]=useState(false);
-  useEffect(()=>{setAuthorized(isAdminEmail(currentUser?.email));},[currentUser]);
-  const request=useCallback(async(method="GET",body?:object,path="/api/admin/catalog")=>{if(!currentUser)throw new Error("Sesión no disponible.");const token=await currentUser.getIdToken();const response=await fetch(path,{method,headers:{Authorization:`Bearer ${token}`,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});const data=await response.json();if(!response.ok)throw new Error(data.error||"No fue posible cargar el catálogo.");return data;},[currentUser]);
-  const load=useCallback(async(page=1,nextFilter=filter,nextQuery=query)=>{setBusy(true);try{const params=new URLSearchParams({page:String(page),pageSize:"30",filter:nextFilter,query:nextQuery});const data=await request("GET",undefined,`/api/admin/catalog?${params}`);setItems(data.items);setSummary(data.summary);setPagination(data.pagination);setError("");}catch(e){setError(e instanceof Error?e.message:"Error inesperado.");}finally{setBusy(false);}},[request,filter,query]);
-  useEffect(()=>{if(!authorized)return;const timer=window.setTimeout(()=>load(1,filter,query),query?350:0);return()=>window.clearTimeout(timer);},[authorized,filter,query,load]);
-  async function save(item:Item,form:HTMLFormElement){const data=new FormData(form);setBusy(true);setNotice("");try{await request("PATCH",{id:item.id,producto:data.get("producto"),slug:data.get("slug"),descripcion:data.get("descripcion"),categoria:data.get("categoria"),subcategoria:data.get("subcategoria"),marca:data.get("marca"),upc:data.get("upc"),color:data.get("color"),precioDetalle:data.get("precioDetalle"),precioMayoreo:data.get("precioMayoreo"),wholesaleEnabled:data.get("wholesaleEnabled")==="on",wholesaleCategory:data.get("wholesaleCategory"),imagen:data.get("imagen")});setNotice(`Cambios de ${item.sku||item.producto||"producto"} guardados. El precio nuevo puede tardar unos minutos en aparecer en páginas en caché.`);await load(pagination.page);}catch(e){setError(e instanceof Error?e.message:"No fue posible guardar.");setBusy(false);}}
-  async function syncCatalog(action:"syncW34"|"syncW34Drafts"|"syncW35"|"syncW40"="syncW40"){setBusy(true);setNotice("");setError("");try{const result=await request("POST",{action});setNotice(`Catálogo sincronizado: ${result.created} creados y ${result.updated} actualizados.`);await load();}catch(e){setError(e instanceof Error?e.message:"No fue posible sincronizar el catálogo.");setBusy(false);}}
-  async function uploadImage(item: Item, file: File, form: HTMLFormElement | null) {
-    setBusy(true); setError(""); setNotice("Subiendo y optimizando la foto…");
-    try {
-      const dataUrl = await prepareAdminImage(file);
-      const { url } = await request("POST", { id: item.id, scope: "retail", dataUrl }, "/api/wholesale-admin/image");
-      const input = form?.elements.namedItem("imagen");
-      if (input instanceof HTMLInputElement) input.value = url;
-      setItems(current => current.map(product => product.id === item.id
-        ? { ...product, imagenes: { ...product.imagenes, imagen_01: { img: url } } }
-        : product));
-      setNotice(`Foto principal de ${item.sku || item.producto} guardada. Puede tardar unos minutos en verse en la tienda.`);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "No fue posible subir la foto.");
-      setNotice("");
-    } finally { setBusy(false); }
+function EditorPage() {
+  const router=useRouter();
+  const {currentUser,loading}=useAuth();
+  const authorized=isAdminEmail(currentUser?.email);
+  const [query,setQuery]=useState(""),[missing,setMissing]=useState(""),[category,setCategory]=useState(""),[sub,setSub]=useState(""),[page,setPage]=useState(1);
+  const [listing,setListing]=useState<Listing>({items:[],page:1,pages:1,total:0,categories:[],subcategories:[]});
+  const [selected,setSelected]=useState<Editor|null>(null),[form,setForm]=useState<RetailEditorial|null>(null),[tab,setTab]=useState(0);
+  const [error,setError]=useState(""),[note,setNote]=useState(""),[busy,setBusy]=useState(false),[preview,setPreview]=useState(false),[progress,setProgress]=useState("");
+  const [upload,setUpload]=useState<Upload|null>(null),[importRows,setImportRows]=useState<ImportRow[]>([]),[importApplied,setImportApplied]=useState(false);
+  const dirty=Boolean(selected&&form&&JSON.stringify(selected.form)!==JSON.stringify(form));
+  const mayLeave=()=>!dirty||window.confirm("Hay cambios sin guardar. ¿Desea descartarlos?");
+  const api=useCallback(async(path:string,body?:object,signal?:AbortSignal)=>{
+    if(!currentUser||!isAdminEmail(currentUser.email))throw new Error("Acceso administrativo requerido.");
+    const bearer=await currentUser.getIdToken();
+    const result=await fetch(path,{signal,method:body?"POST":"GET",headers:{Authorization:`Bearer ${bearer}`,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
+    if(!result.ok)throw new Error(await result.json().then(r=>r.error).catch(()=>null)||"No se pudo completar la solicitud.");
+    return result;
+  },[currentUser]);
+  const params=useCallback(()=>new URLSearchParams({query,category,subcategory:sub,filter:missing,page:String(page)}),[query,category,sub,missing,page]);
+  const refresh=useCallback(async(signal?:AbortSignal)=>setListing(await api(`/api/admin/product-editor?${params()}`,undefined,signal).then(r=>r.json())),[api,params]);
+  useEffect(()=>{if(!authorized)return;const c=new AbortController();const timer=window.setTimeout(()=>refresh(c.signal).catch(e=>{if(!c.signal.aborted)setError(e.message);}),220);return()=>{c.abort();clearTimeout(timer);};},[authorized,refresh]);
+  useEffect(()=>{
+    if(!dirty)return;
+    const block=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue="";};
+    window.addEventListener("beforeunload",block);router.beforePopState(()=>window.confirm("Hay cambios sin guardar. ¿Desea salir?"));
+    return()=>{window.removeEventListener("beforeunload",block);router.beforePopState(()=>true);};
+  },[dirty,router]);
+  async function run(task:()=>Promise<void>){setBusy(true);setError("");try{await task();}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
+  async function open(sku:string,reset=true) {
+    const entry:Editor=await api(`/api/admin/product-editor?sku=${encodeURIComponent(sku)}`).then(r=>r.json());
+    setSelected(entry);setForm(entry.form);setPreview(false);if(reset)setTab(0);
   }
-  if(loading||authorized===null)return <main className={styles.state}>Verificando acceso…</main>;
-  if(!authorized)return <main className={styles.state}><h1>Acceso reservado</h1><Link href="/my-account">Iniciar sesión</Link></main>;
-  return <><Head><title>Productos | Administración TECPOINT</title><meta name="robots" content="noindex,nofollow"/></Head><main className={styles.page}>
-    <header><div><Link href="/admin">← Panel central</Link><p>CATÁLOGO Y CALIDAD</p><h1>Productos.</h1></div><div className={styles.headerActions}><button onClick={()=>syncCatalog("syncW40")} disabled={busy}>{busy?"Procesando…":"Sincronizar fichas con W50"}</button><button onClick={()=>syncCatalog("syncW34Drafts")} disabled={busy}>{busy?"Procesando…":"Preparar pendientes W34"}</button><button onClick={()=>load(pagination.page)} disabled={busy}>{busy?"Revisando…":"Actualizar auditoría"}</button></div></header>
-    {error&&<div className={styles.error}>{error}</div>}
-    {notice&&<div className={styles.notice}>{notice}</div>}
-    <section className={styles.searchPanel} role="search"><label htmlFor="admin-product-search">Buscar producto para actualizar</label><div className={styles.searchRow}><input id="admin-product-search" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Nombre, SKU, UPC, marca o categoría" autoComplete="off"/>{query&&<button type="button" onClick={()=>setQuery("")}>Limpiar búsqueda</button>}</div><p>Busca en todo el catálogo. Selecciona una ficha para editarla y guardar sus cambios.</p></section>
-    <section className={styles.metrics}>{summary&&Object.entries(summary).map(([key,value])=><button key={key} type="button" aria-pressed={filter===(key==="total"?"all":key)} className={filter===(key==="total"?"all":key)?styles.activeMetric:""} onClick={()=>setFilter(key==="total"?"all":key)}><span>{key==="total"?"Total":key==="ready"?"Listos":key==="incomplete"?"Incompletos":key==="wholesale"?"Mayoreo":"Duplicados"}</span><strong>{value}</strong></button>)}</section>
-    <section className={styles.tools}><span>{busy?"Buscando…":`${pagination.totalItems} productos encontrados`}</span>{filter!=="all"&&<button type="button" onClick={()=>setFilter("all")}>Ver todos</button>}</section>
-    <section className={styles.list}>{!busy&&items.length===0&&<div className={styles.empty}>No encontramos productos con esos criterios. Prueba otro nombre, SKU o quita el filtro.</div>}{items.map(item=><details key={item.id}><summary><div><strong>{item.producto||"Producto sin nombre"}</strong><span>{item.sku||"Sin SKU"} · {item.marca_producto?.marca||"Sin marca"}</span></div><div className={styles.badges}>{item.issues.map(issue=><b key={issue}>Falta {issueNames[issue]||issue}</b>)}{item.duplicates.map(issue=><b key={`d-${issue}`}>Duplicado {issue.toUpperCase()}</b>)}{item.publicReady&&<em>Visible</em>}</div></summary><form onSubmit={e=>{e.preventDefault();save(item,e.currentTarget)}}>
-      <label>Nombre<input name="producto" defaultValue={item.producto}/></label><label>Slug<input name="slug" defaultValue={item.slug}/></label><label className={styles.wide}>Descripción<textarea name="descripcion" defaultValue={item.descripcion}/></label><label>Categoría detalle<input name="categoria" defaultValue={item.categorias?.[0]}/></label><label>Subcategoría<input name="subcategoria" defaultValue={item.Subcategorias}/></label><label>Marca<input name="marca" defaultValue={item.marca_producto?.marca}/></label><label>UPC<input name="upc" defaultValue={item.extradata?.upc}/></label><label>Color<input name="color" defaultValue={item.extradata?.color}/></label><label>Precio detalle<input name="precioDetalle" type="number" step="0.01" defaultValue={item.precio?.detalle}/></label><label>Precio mayoreo<input name="precioMayoreo" type="number" step="0.01" defaultValue={item.precio?.mayoreo}/></label><label>Categoría mayoreo<input name="wholesaleCategory" defaultValue={item.extradata?.wholesaleCategory||item.categorias?.[0]}/></label><label className={styles.checkLabel}><input name="wholesaleEnabled" type="checkbox" defaultChecked={item.extradata?.wholesaleEnabled||Number(item.precio?.mayoreo)>0}/> Mostrar en catálogo de mayoreo</label><label className={styles.wide}>Imagen principal<input name="imagen" defaultValue={item.imagenes?.imagen_01?.img||Object.values(item.imagenes||{})[0]?.img}/></label><div className={styles.notice}>El SKU no se modifica desde este panel. Los productos incompletos permanecen ocultos al público.</div><button disabled={busy}>Guardar y volver a validar</button>
-      <label className={styles.wide}>Subir o cambiar foto principal — se guarda al elegirla
-        <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={busy} onChange={event => {
-          const file = event.currentTarget.files?.[0];
-          if (file) void uploadImage(item, file, event.currentTarget.form);
-          event.currentTarget.value = "";
-        }}/>
-        <small>JPG, PNG, WebP o AVIF · hasta 15 MB antes de optimizar.</small>
-      </label>
-    </form></details>)}</section>{pagination.totalPages>1&&<nav className={styles.tools}><button disabled={busy||pagination.page===1} onClick={()=>load(pagination.page-1)}>Anterior</button><span>Página {pagination.page} de {pagination.totalPages}</span><button disabled={busy||pagination.page===pagination.totalPages} onClick={()=>load(pagination.page+1)}>Siguiente</button></nav>}
+  function put<K extends keyof RetailEditorial>(key:K,value:RetailEditorial[K]){setForm(current=>current&&{...current,[key]:value});}
+  async function save(action:"save-draft"|"publish"|"restore",restoreVersion?:number){
+    if(!selected||!form)return;
+    if(action==="restore"&&!window.confirm("¿Recuperar esta versión como borrador?"))return;
+    await run(async()=>{
+      setNote("");
+      const result=await api("/api/admin/product-editor",{action,sku:selected.sku,version:selected.version,content:form,restoreVersion}).then(r=>r.json());
+      setNote(action==="publish"?result.refreshed?"Ficha publicada y actualizada.":"Ficha guardada; algunas páginas aún pueden estar en caché.":"Borrador guardado. No se publicó en la tienda.");
+      await open(selected.sku,false);await refresh();
+    });
+  }
+  async function uploadFiles(files:File[],type:"images"|"videos") {
+    if(!files.length)return;
+    await run(async()=>{
+      try{
+        for(const [i,file] of files.entries()){
+          setProgress(`Subiendo ${i+1} de ${files.length}: ${file.name}`);
+          const encoded=type==="images"?await prepareAdminImage(file):await dataUrl(file);
+          const {url}=await api("/api/admin/editorial-media",{dataUrl:encoded}).then(r=>r.json());
+          setForm(v=>v&&{...v,[type]:[...v[type],{url,alt:""}].slice(0,15)});
+        }
+        setNote("Archivos cargados. Guardá o publicá para aplicar a la ficha.");
+      }finally{setProgress("");}
+    });
+  }
+  async function importPreview(file:File|undefined) {
+    if(!file)return;
+    setUpload(null);setImportRows([]);setImportApplied(false);
+    await run(async()=>{if(file.size>1_300_000)throw new Error("Archivo demasiado grande (límite: 1,3 MB).");
+      const input={filename:file.name,file:(await dataUrl(file)).split(",")[1]};
+      const result=await api("/api/admin/product-editor",{action:"preview-import",...input}).then(r=>r.json());
+      setUpload(input);setImportRows(result.rows);});
+  }
+  async function applyImport() {
+    if(!upload||!window.confirm("¿Guardar las filas revisadas como borradores?"))return;
+    await run(async()=>{
+      const versions=Object.fromEntries(importRows.filter(r=>!r.error).map(r=>[r.sku,r.version]));
+      const result=await api("/api/admin/product-editor",{action:"apply-import",...upload,versions}).then(r=>r.json());
+      setImportRows(result.rows);setImportApplied(true);await refresh();});
+  }
+  async function download(){
+    await run(async()=>{const q=params();q.set("download","csv");const url=URL.createObjectURL(await api(`/api/admin/product-editor?${q}`).then(r=>r.blob()));
+      const a=document.createElement("a");a.href=url;a.download="tecpoint-catalogo-comercial.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+  }
+  if(loading)return <main className={s.page}>Verificando acceso…</main>;
+  if(!authorized)return <main className={s.page}><h1>Acceso reservado</h1><Link href="/my-account">Iniciar sesión</Link></main>;
+
+  function input<K extends "name"|"brand"|"model"|"shortDescription"|"description"|"compatibility"|"subcategory"|"seoTitle"|"seoDescription"|"slug">(label:string,key:K,multi=false) {
+    const props={value:form?.[key]||"",onChange:(e:React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement>)=>put(key,e.target.value)};
+    return <label>{label}{multi?<textarea {...props}/>:<input {...props}/>}</label>;
+  }
+  function multi(label:string,key:"tags"|"aliases"|"features"|"relatedSkus") {
+    return <label>{label}<textarea key={`${selected?.sku}:${selected?.version}:${key}`} defaultValue={form?.[key].join("\n")} onChange={e=>put(key,split(e.target.value))}/></label>;
+  }
+  function media(field:"images"|"videos") {
+    const items=form?.[field]||[];
+    return <fieldset><legend>{field==="images"?"Imágenes. La primera es la portada.":"Videos"}</legend>
+      <label>Subir archivos<input type="file" multiple disabled={busy||items.length>=15} accept={field==="images"?"image/jpeg,image/png,image/webp,image/avif":"video/mp4,video/webm"} onChange={e=>{void uploadFiles(Array.from(e.target.files||[]).slice(0,15-items.length),field);e.target.value="";}}/></label>
+      {items.map((row,i)=><div key={i} className={s.row} draggable onDragStart={e=>e.dataTransfer.setData("text/x-tp-"+field,String(i))} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();const from=e.dataTransfer.getData("text/x-tp-"+field);if(from!=="")put(field,move(items,Number(from),i));}}>
+        {field==="images"&&/^https:\/\/|^\/(?:images|brand|logos)\//.test(row.url)&&<div className={s.thumb}>{/* eslint-disable-next-line @next/next/no-img-element */}<img loading="lazy" src={row.url} alt={row.alt||"Vista previa"}/></div>}
+        <label>Enlace<input value={row.url} onChange={e=>put(field,items.map((item,n)=>n===i?{...item,url:e.target.value}:item))}/></label>
+        <label>Texto ALT / título<input value={row.alt} onChange={e=>put(field,items.map((item,n)=>n===i?{...item,alt:e.target.value}:item))}/></label>
+        <Order i={i} length={items.length} moveRow={to=>put(field,move(items,i,to))} remove={()=>put(field,items.filter((_,n)=>i!==n))}/>
+        {field==="images"&&i>0&&<button type="button" onClick={()=>put(field,move(items,i,0))}>Usar como portada</button>}
+      </div>)}
+      <button type="button" disabled={items.length>=15} onClick={()=>put(field,[...items,{url:"",alt:""}])}>Agregar enlace</button>
+    </fieldset>;
+  }
+  return <><Head><title>Editor de productos | TECPOINT</title><meta name="robots" content="noindex,nofollow"/></Head><main className={s.page}>
+    <header><div><Link href="/admin" onClick={e=>{if(!mayLeave())e.preventDefault();}}>← Panel central</Link><h1>Editor de productos</h1><p>Contenido comercial de la tienda de detalle.</p></div><Link href="/admin/productos?legacy=1" onClick={e=>{if(!mayLeave())e.preventDefault();}}>Herramientas anteriores</Link></header>
+    {error&&<p className={s.error} role="alert">{error}</p>}{note&&<p className={s.notice} role="status">{note}</p>}
+    <div className={s.layout}><aside className={s.list}>
+      <label>Buscar<input type="search" value={query} placeholder="SKU, UPC, nombre, marca o modelo" onChange={e=>{setQuery(e.target.value);setPage(1);}}/></label>
+      <label>Categoría<select value={category} onChange={e=>{setCategory(e.target.value);setSub("");setPage(1);}}><option value="">Todas</option>{listing.categories.map(c=><option key={c}>{c}</option>)}</select></label>
+      <label>Subcategoría<select value={sub} onChange={e=>{setSub(e.target.value);setPage(1);}}><option value="">Todas</option>{listing.subcategories.map(c=><option key={c}>{c}</option>)}</select></label>
+      <label>Contenido pendiente<select value={missing} onChange={e=>{setMissing(e.target.value);setPage(1);}}><option value="">Todos</option>{Object.entries(missingFields).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>
+      <p>{listing.total} productos</p>{listing.items.map(item=><button type="button" className={s.product} key={item.sku} aria-pressed={item.sku===selected?.sku} disabled={busy} onClick={()=>{if(mayLeave())void run(()=>open(item.sku));}}><strong>{item.name||item.sku}</strong><span>{item.sku} · {item.brand} · {item.state}</span></button>)}
+      <div className={s.buttons}><button type="button" disabled={listing.page<=1} onClick={()=>setPage(listing.page-1)}>Anterior</button><span>{listing.page} / {listing.pages}</span><button type="button" disabled={listing.page>=listing.pages} onClick={()=>setPage(listing.page+1)}>Siguiente</button></div>
+      <details className={s.bulk}><summary>Importación y exportación de contenido</summary><button type="button" disabled={busy} onClick={()=>void download()}>Exportar CSV</button>
+        <label>Revisar un Excel o CSV<input type="file" accept=".xlsx,.csv" disabled={busy} onChange={e=>{void importPreview(e.target.files?.[0]);e.target.value="";}}/></label><small>Hasta 150 SKU por lote. Las celdas vacías no reemplazan datos. Se guardan borradores.</small>
+        {importRows.length>0&&<><ul>{importRows.map((row,i)=><li key={i}>{row.sku}: {row.error||row.changed?.join(", ")||"Sin cambios"}{row.saved?" · Guardado":""}
+          {Boolean(row.differences?.length)&&<details><summary>Antes y después</summary>{row.differences?.map(change=><p key={change.field}>{change.field}: {change.before||"(vacío)"} → {change.after||"(vacío)"}</p>)}</details>}</li>)}</ul>
+          {!importApplied&&<button type="button" disabled={busy||!importRows.some(row=>!row.error&&row.changed?.length)} onClick={()=>void applyImport()}>Guardar lote como borradores</button>}</>}
+      </details>
+    </aside>
+    {selected&&form?<section className={s.editor} aria-label={`Editar ${selected.sku}`}><h2>{form.name||selected.sku}</h2><p>{selected.sku} · {dirty?"Cambios sin guardar":selected.mode==="draft"?"Borrador guardado":"Sin cambios pendientes"}</p>
+      <nav className={s.tabs} aria-label="Secciones">{tabs.map((label,i)=><button type="button" key={i} aria-pressed={i===tab} onClick={()=>{setTab(i);setPreview(false);}}>{label}</button>)}</nav>
+      <div className={s.fields}>
+        {tab===0&&<>{input("Nombre comercial","name")}{input("Marca","brand")}{input("Modelo","model")}</>}
+        {tab===1&&<>{input("Descripción corta","shortDescription",true)}{input("Descripción completa","description",true)}{multi("Características (una por línea)","features")}<label className={s.check}><input type="checkbox" checked={form.automatic} onChange={e=>put("automatic",e.target.checked)}/>Permitir textos descriptivos automáticos cuando falte información comercial</label></>}
+        {tab===2&&<>{progress&&<p role="status">{progress}</p>}{media("images")}{media("videos")}<small>Para videos grandes, usá un enlace HTTPS directo.</small></>}
+        {tab===3&&<>{form.specifications.map((row,i)=><div key={i} className={s.row}>
+          <label>Atributo<input value={row.label} onChange={e=>put("specifications",form.specifications.map((r,n)=>n===i?{...r,label:e.target.value}:r))}/></label>
+          <label>Valor<input value={row.value} onChange={e=>put("specifications",form.specifications.map((r,n)=>n===i?{...r,value:e.target.value}:r))}/></label>
+          <Order i={i} length={form.specifications.length} moveRow={to=>put("specifications",move(form.specifications,i,to))} remove={()=>put("specifications",form.specifications.filter((_,n)=>i!==n))}/>
+        </div>)}<button type="button" onClick={()=>put("specifications",[...form.specifications,{label:"",value:""}])}>Agregar atributo</button></>}
+        {tab===4&&<><label className={s.check}><input type="checkbox" checked={form.showBenefits} onChange={e=>put("showBenefits",e.target.checked)}/>Mostrar sección de beneficios</label>
+          {form.benefits.map((r,i)=><div key={i} className={s.row}>
+            <label>Icono<select value={r.icon} onChange={e=>put("benefits",form.benefits.map((b,n)=>n===i?{...b,icon:e.target.value as typeof r.icon}:b))}>{BENEFIT_ICONS.map((key,n)=><option key={key} value={key}>{iconNames[n]}</option>)}</select></label>
+            <label>Título<input value={r.title} onChange={e=>put("benefits",form.benefits.map((b,n)=>n===i?{...b,title:e.target.value}:b))}/></label>
+            <label>Descripción<textarea value={r.description} onChange={e=>put("benefits",form.benefits.map((b,n)=>n===i?{...b,description:e.target.value}:b))}/></label>
+            <label className={s.check}><input type="checkbox" checked={r.hidden} onChange={e=>put("benefits",form.benefits.map((b,n)=>n===i?{...b,hidden:e.target.checked}:b))}/>Ocultar beneficio</label>
+            <Order i={i} length={form.benefits.length} moveRow={to=>put("benefits",move(form.benefits,i,to))} remove={()=>put("benefits",form.benefits.filter((_,n)=>i!==n))}/>
+          </div>)}<button type="button" onClick={()=>put("benefits",[...form.benefits,{icon:"sparkles",title:"",description:"",hidden:false}])}>Agregar beneficio</button></>}
+        {tab===5&&input("Compatibilidad comprobada","compatibility",true)}
+        {tab===6&&<><fieldset><legend>Categorías (la primera es principal)</legend>{OFFICIAL_CATEGORIES.map(c=><label className={s.check} key={c.slug}><input type="checkbox" checked={form.categories.includes(c.name)} onChange={e=>put("categories",e.target.checked?[...form.categories,c.name]:form.categories.filter(m=>m!==c.name))}/>{c.name}</label>)}</fieldset>{input("Subcategoría","subcategory")}{multi("Etiquetas, una por línea","tags")}{multi("Variantes y palabras de búsqueda","aliases")}{multi("Productos relacionados (SKU)","relatedSkus")}</>}
+        {tab===7&&<>{input("Título SEO","seoTitle")}{input("Meta descripción","seoDescription",true)}{input("Slug","slug")}<p>Permalink: tecpoint.ws/shop/{editorialSlug(form.slug)}</p></>}
+        {tab===8&&<dl><dt>SKU</dt><dd>{selected.sku}</dd><dt>UPC</dt><dd>{selected.commercial.upc||"Sin UPC"}</dd><dt>Precio regular</dt><dd>L {Number(selected.commercial.price).toFixed(2)}</dd><dt>Existencias</dt><dd>{selected.commercial.quantity??"No informado"}</dd><dt>Origen</dt><dd>Inventario y promociones se sincronizan por separado. Este editor no los modifica.</dd></dl>}
+        {tab===9&&<><label className={s.check}><input type="checkbox" checked={form.visible} onChange={e=>put("visible",e.target.checked)}/>Visible en tienda después de publicar</label>
+          <h3>Historial</h3>{selected.history.map(v=><div key={v.version}>Versión {v.version} · {v.action} · {v.at?new Date(v.at).toLocaleString("es-HN"):""} · {v.by} <button type="button" disabled={busy} onClick={()=>void save("restore",v.version)}>Recuperar en borrador</button></div>)}</>}
+        {preview&&<section className={s.preview} aria-label="Vista previa local"><h3>{form.name}</h3><p>{form.shortDescription}</p><p>{form.description}</p>
+          {form.images.slice(0,2).map((item,i)=>/^https:\/\/|^\/(?:images|brand|logos)\//.test(item.url)&&<div className={s.thumb} key={i}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={item.url} alt={item.alt}/></div>)}
+          {form.showBenefits&&form.benefits.filter(b=>!b.hidden).map((b,i)=><p key={i}><strong>{b.title}</strong> {b.description}</p>)}
+          {form.specifications.map((r,i)=><p key={i}>{r.label}: {r.value}</p>)}<p>{form.compatibility}</p><p>{form.seoTitle} · {form.seoDescription}</p></section>}
+      </div>
+      <div className={s.buttons}><button type="button" className={s.primary} disabled={busy||!dirty} onClick={()=>void save(selected.mode==="published"?"publish":"save-draft")}>Guardar cambios</button>
+        <button type="button" disabled={busy} onClick={()=>void save("save-draft")}>Guardar como borrador</button><button type="button" className={s.primary} disabled={busy} onClick={()=>void save("publish")}>Publicar</button>
+        <button type="button" aria-expanded={preview} onClick={()=>setPreview(p=>!p)}>Vista previa</button><a href={selected.permalink} target="_blank" rel="noreferrer">Ver producto en tienda</a>
+        <button type="button" disabled={busy} onClick={()=>{if(mayLeave())void run(()=>open(selected.sku,false));}}>Cancelar cambios</button></div>
+    </section>:<section className={s.editor}>Buscá un producto por SKU o nombre para editarlo.</section>}</div>
   </main></>;
+}
+
+export default function Page(){
+  const router=useRouter();
+  return router.query.legacy==="1"?<Legacy/>:<EditorPage/>;
 }

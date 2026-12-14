@@ -14,29 +14,17 @@ import { useCartStore } from "../../lib/cartStore";
 import { trackAddToCart, trackContact, trackViewContent } from "@/lib/tracking";
 import {
   BatteryCharging,
-  Bluetooth,
   Cable,
-  Camera,
-  CarFront,
-  CheckCircle2,
-  Cpu,
   Headphones,
-  Palette,
-  Package,
   ShieldCheck,
   Smartphone,
   Sparkles,
-  Watch,
-  Wifi,
-  Zap,
-  type LucideIcon,
 } from "lucide-react";
 import detailStyles from "@/styles/productDetail2026.module.css";
 import {
   enrichProduct,
   approvedCatalogProducts,
   isPublicProduct,
-  officialCategory,
   preferredProductSlug,
   isNewProduct,
   productPromotion,
@@ -47,8 +35,11 @@ import { brandLogo, canonicalBrandName } from "@/lib/brands";
 import { retailProductSeo } from "@/lib/retailProductSeo";
 import { useSiteConfig, whatsappLink } from "@/lib/siteConfig";
 import { productImageFallback } from "@/lib/imageFallback";
+import { applyRetailEditorial, retailSkuKey, type RetailEditorialMap } from "@/lib/retailEditorial";
+import { getPublicRetailEditorial } from "@/lib/retailEditorial.server";
 
 interface ProductDetailProps {
+  related?: Array<{ name: string; slug: string }>;
   product: Product | null;
   Banners: BannerInterface[]
   ghostekVariants?: Array<{ sku: string; slug: string; color: string; device: string; image: string }>;
@@ -65,7 +56,7 @@ function ghostekVariantParts(description: string) {
   };
 }
 
-function ghostekVariantsFor(product: Product) {
+function ghostekVariantsFor(product: Product, contents: RetailEditorialMap) {
   if (product.marca_producto?.marca.toLowerCase() !== "ghostek" || !/case|cover|cobertor|funda|forro/i.test(product.producto)) return [];
   const all = approvedCatalogProducts();
   const source = all.find((item) => item.sku === product.sku);
@@ -76,8 +67,9 @@ function ghostekVariantsFor(product: Product) {
     .filter((item) => item.marca_producto?.marca.toLowerCase() === "ghostek" && ghostekVariantParts(item.descripcion)?.family === selected.family && isPublicProduct(item) && item.extradata?.stock)
     .map((item) => {
       const parts = ghostekVariantParts(item.descripcion)!;
-      return { sku: item.sku, slug: preferredProductSlug(item), color: parts.color, device: parts.device, image: item.imagenes?.imagen_01?.img || "/brand/isologo.svg" };
-    });
+      const display = applyRetailEditorial(item, contents.get(retailSkuKey(item.sku)));
+      return display.extradata?.retailEditorial?.visible === false ? null : { sku: item.sku, slug: preferredProductSlug(display), color: parts.color, device: parts.device, image: display.imagenes?.imagen_01?.img || "/brand/isologo.svg" };
+    }).filter(item => item !== null);
 }
 
 interface CartItem {
@@ -99,132 +91,62 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
 import BannersData from "@/data/banners.json";
 
-const FEATURE_ICONS: Array<[RegExp, LucideIcon]> = [
-  [/(carga|watt|volt|bater|power|energia|usb)/i, BatteryCharging],
-  [/(bluetooth|inalambr|wireless)/i, Bluetooth],
-  [/(cable|conector|lightning|tipo c|type c)/i, Cable],
-  [/(audio|audif|sonido|parlante|microfono)/i, Headphones],
-  [/(prote|resisten|durab|garantia|seguridad)/i, ShieldCheck],
-  [/(carro|vehiculo|auto)/i, CarFront],
-  [/(reloj|watch|hora)/i, Watch],
-  [/(color|acabado|material)/i, Palette],
-  [/(tripode|selfie|fotografia|camara)/i, Camera],
-  [/(compact|portatil|ligero|viaj)/i, Package],
-  [/(telefono|celular|smartphone|iphone|samsung|pantalla|compatib)/i, Smartphone],
-  [/(wifi|red|conexion)/i, Wifi],
-  [/(chip|procesador|memoria|capacidad)/i, Cpu],
-  [/(rapido|velocidad|potencia)/i, Zap],
-];
-
-function featureIcon(label: string, value: string) {
-  const normalize = (text: string) =>
-    text
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
-  const normalizedLabel = normalize(label);
-  const text = normalize(`${label} ${value}`);
-  return (
-    FEATURE_ICONS.find(([pattern]) => pattern.test(normalizedLabel))?.[1] ||
-    FEATURE_ICONS.find(([pattern]) => pattern.test(text))?.[1] ||
-    Sparkles
-  );
-}
-
-function explainSpecification(label: string) {
-  const normalized = label.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  if (normalized.includes("sku") || normalized.includes("upc")) return "Identificador útil para confirmar el producto exacto con un asesor.";
-  if (normalized.includes("compat")) return "Revise también el modelo, año, tamaño y tipo de conector de su dispositivo.";
-  if (normalized.includes("categoria") || normalized.includes("subcategoria")) return "Clasificación utilizada para encontrar alternativas y productos relacionados.";
-  if (normalized.includes("color")) return "La disponibilidad de esta variante puede cambiar según la sucursal.";
-  return "Compare este valor con las especificaciones oficiales de su dispositivo.";
-}
+const editorialIcons = { sparkles: Sparkles, connection: Cable, shield: ShieldCheck, battery: BatteryCharging, sound: Headphones, compatibility: Smartphone };
 
 export const getStaticProps: GetStaticProps = async ({ params }) => {
-  const slug = params?.slug as string;
-  const repairedSku = auditedRetailSku(slug);
-  const approvedProduct = approvedCatalogProducts().find(
-    (item) => repairedSku ? item.sku === repairedSku : preferredProductSlug(item) === slug,
-  );
-  const approvedFallback = () => {
-    if (!approvedProduct || !isPublicProduct(approvedProduct)) return { notFound: true as const };
-    const productBanner = BannersData.find(banner => banner.marca === approvedProduct.marca_producto?.marca);
-    return {
-      props: { product: approvedProduct, Banners: productBanner ? [productBanner] : [], ghostekVariants: ghostekVariantsFor(approvedProduct) },
-      revalidate: 30,
-    };
+  const slug = String(params?.slug || "");
+  const { contents, routes } = await getPublicRetailEditorial();
+  const routedSku = routes.get(slug) || auditedRetailSku(slug);
+  const candidates = approvedCatalogProducts();
+  const approved = candidates.find(product => routedSku ? retailSkuKey(product.sku) === retailSkuKey(routedSku) : preferredProductSlug(product) === slug);
+  const finish = (base?: Product) => {
+    if (!base) return { notFound: true as const, revalidate: 30 };
+    const product = applyRetailEditorial(base, contents.get(retailSkuKey(base.sku)));
+    if (!isPublicProduct(product)) return { notFound: true as const, revalidate: 30 };
+    const destination = preferredProductSlug(product);
+    if (slug !== destination) {
+      return product.extradata?.retailEditorial
+        ? { redirect: { destination: "/shop/" + destination, statusCode: 301 as const }, revalidate: 30 }
+        : { redirect: { destination: "/shop/" + destination, permanent: true }, revalidate: 30 };
+    }
+    const productBanner = BannersData.find(banner => banner.marca === product.marca_producto?.marca);
+    const related = (product.extradata?.retailEditorial?.relatedSkus || []).flatMap(sku => {
+      const found = candidates.find(item => retailSkuKey(item.sku) === sku);
+      if (!found || sku === retailSkuKey(product.sku)) return [];
+      const item = applyRetailEditorial(found, contents.get(sku));
+      return isPublicProduct(item) ? [{ name: item.producto, slug: preferredProductSlug(item) }] : [];
+    });
+    return { props: { product, Banners: productBanner ? [productBanner] : [],
+      ghostekVariants: ghostekVariantsFor(product, contents), related }, revalidate: 30 };
   };
-
   try {
-    const productsRef = collection(db, process.env.NEXT_PUBLIC_DATABASE_NAME as string);
-    const q = query(productsRef, repairedSku ? where("sku", "==", repairedSku) : where("slug", "==", slug));
-    const querySnapshot = await getDocs(q);
-    // Retain the existing canonical record when more than one stored document
-    // represents the already verified exact SKU.
-    let productDoc: (typeof querySnapshot.docs)[number] | null = (repairedSku && querySnapshot.docs.find((item) => item.data().slug === slug))
-      || querySnapshot.docs[0] || null;
-
-    if (!productDoc && !repairedSku) {
-      const allProducts = await getDocs(productsRef);
-      productDoc = allProducts.docs.find((item) =>
-        preferredProductSlug(item.data() as Product) === slug
-      ) || null;
+    const collectionName = process.env.NEXT_PUBLIC_DATABASE_NAME;
+    if (!collectionName) return finish(approved);
+    const products = collection(db, collectionName);
+    const q = query(products, routedSku ? where("sku", "==", routedSku) : where("slug", "==", slug));
+    const snapshot = await getDocs(q);
+    let record: (typeof snapshot.docs)[number] | undefined = snapshot.docs.find(item => item.data().slug === slug) || snapshot.docs[0];
+    if (!record && approved && !routedSku) {
+      const matching = await getDocs(query(products, where("sku", "==", approved.sku)));
+      record = matching.docs.find(item => preferredProductSlug(item.data() as Product) === slug) || matching.docs[0];
     }
-
-    if (productDoc) {
-      const doc = productDoc;
-      const data = doc.data();
-
-      const serializedData = enrichProduct({
-        ...data,
-        id: doc.id,
-        fecha_agregado: data.fecha_agregado?.toDate?.().toISOString() || null,
-      } as Product);
-      if (!isPublicProduct(serializedData)) return repairedSku ? approvedFallback() : { notFound: true };
-      const canonicalSlug = preferredProductSlug(serializedData);
-
-      if (slug !== canonicalSlug) {
-        return {
-          redirect: {
-            destination: `/shop/${canonicalSlug}`,
-            permanent: true,
-          },
-        };
-      }
-
-      const productBanner = BannersData.find((banner) => banner.marca === data.marca_producto?.marca);
-
-      return {
-        props: {
-          product: serializedData,
-          Banners: productBanner ? [productBanner] : [],
-          ghostekVariants: ghostekVariantsFor(serializedData),
-        },
-        revalidate: 30,
-      };
-    } else if (repairedSku) {
-      return approvedFallback();
-    } else if (approvedProduct && isPublicProduct(approvedProduct)) {
-      const productBanner = BannersData.find(
-        (banner) => banner.marca === approvedProduct.marca_producto?.marca,
-      );
-      return {
-        props: {
-          product: approvedProduct,
-          Banners: productBanner ? [productBanner] : [],
-          ghostekVariants: ghostekVariantsFor(approvedProduct),
-        },
-        revalidate: 300,
-      };
-    } else {
-      return { notFound: true };
+    if (!record && !routedSku) {
+      const all = await getDocs(products);
+      record = all.docs.find(item => preferredProductSlug(item.data() as Product) === slug);
     }
+    if (!record) return finish(approved);
+    const data = record.data();
+    const base = enrichProduct({
+      ...data, id: record.id, fecha_agregado: data.fecha_agregado?.toDate?.().toISOString() || null,
+    } as Product);
+    return finish(isPublicProduct(base) ? base : approved);
   } catch (error) {
     console.error("Error fetching product by slug:", error);
-    return repairedSku ? approvedFallback() : { notFound: true };
+    return finish(approved);
   }
 };
 
-const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetailProps) => {
+const ProductDetail = ({ product, Banners, ghostekVariants = [], related = [] }: ProductDetailProps) => {
   const { mainWhatsApp } = useSiteConfig();
   const [isAddedToCart, setIsAddedToCart] = useState(false);
   const [quantity, setQuantity] = useState(1);
@@ -317,65 +239,32 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
   const canAddToCart =
     product.extradata?.stock === true && Number(product.precio?.detalle) > 0;
   const shipping = retailShippingEligibility(retailProductsSubtotalCents([{ price: retailPrice, quantity }]));
-  const specificationEntries = Object.entries(
-    product.extradata?.especificaciones || {},
-  )
-    .map(([label, value]) => ({
-      label: String(label).trim(),
-      value: String(value || "").trim(),
-    }))
-    .filter((item) => item.label && item.value);
-  const technicalEntries = [
-    ...specificationEntries,
-    { label: "SKU", value: product.sku || "" },
+  const editorial = product.extradata?.retailEditorial;
+  const specificationEntries = editorial?.specifications || Object.entries(product.extradata?.especificaciones || {})
+    .map(([label, value]) => ({ label: label.trim(), value: String(value || "").trim() }))
+    .filter(item => item.label && item.value);
+  const technicalEntries = [...specificationEntries, { label: "SKU", value: product.sku || "" },
     { label: "UPC", value: product.extradata?.upc || "" },
-    { label: "Categoría", value: product.categorias?.[0] || "" },
-    { label: "Subcategoría", value: product.Subcategorias || "" },
     { label: "Color", value: product.extradata?.color || "" },
-  ]
-    .filter((item) => item.value)
-    .filter(
-      (item, index, list) =>
-        list.findIndex(
-          (candidate) =>
-            candidate.label.toLowerCase() === item.label.toLowerCase(),
-        ) === index,
-    );
-  const explicitCompatibility = specificationEntries.find((entry) =>
-    entry.label.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().includes("compat"),
-  )?.value;
-  const compatibleWith = explicitCompatibility || product.Subcategorias || "Compatibilidad no especificada en el catálogo";
-  const category = officialCategory(product);
-  const solutionByCategory: Record<string, { title: string; problem: string; benefit: string }> = {
-    "Power & Charge": { title: "Energía cuando la necesita", problem: "Ayuda a evitar interrupciones por batería baja o una carga poco práctica.", benefit: "Úselo como una solución de energía acorde con la potencia, el conector y el ritmo de uso de su dispositivo." },
-    "Screen Protection": { title: "Menos preocupación por la pantalla", problem: "Ayuda a reducir el impacto del roce y del uso cotidiano sobre la superficie más expuesta.", benefit: "Confirme el modelo y el tamaño exactos para lograr el ajuste y la cobertura adecuados." },
-    "Sound Essentials": { title: "Audio más cómodo en su rutina", problem: "Facilita escuchar, conversar o disfrutar contenido sin depender del altavoz del dispositivo.", benefit: "Revise conexión, autonomía y formato para elegir la experiencia que realmente necesita." },
-    "Smart Drive": { title: "Una experiencia más ordenada al conducir", problem: "Ayuda a mantener la energía, el acceso o la organización del dispositivo dentro del vehículo.", benefit: "Compruebe el tipo de instalación y la compatibilidad con su vehículo antes de comprar." },
-    "Travel & Carry": { title: "Tecnología organizada y protegida", problem: "Ayuda a transportar accesorios sin perder tiempo buscando cables, cargadores o dispositivos.", benefit: "Compare capacidad y dimensiones con lo que lleva habitualmente." },
-    "Outdoor Pro": { title: "Preparado para acompañar su ritmo", problem: "Ofrece una alternativa práctica para actividades fuera de casa y usos más exigentes.", benefit: "Revise los materiales y las certificaciones indicadas; no asuma resistencia que no figure en la ficha." },
-    "Smart Tech": { title: "Una función útil, sin complicaciones", problem: "Resuelve una necesidad concreta y amplía lo que puede hacer con sus dispositivos.", benefit: "Compare la función principal y los requisitos de conexión antes de elegir." },
-  };
-  const categorySolution = solutionByCategory[category] || solutionByCategory["Smart Tech"];
-  const purchaseReasons = [
-    categorySolution,
-    {
-      title: "Compatibilidad con mayor seguridad",
-      problem: `La referencia registrada corresponde a: ${compatibleWith}.`,
-      benefit: "Evita comprar solo por apariencia. Si su modelo, generación o conector no aparece, consulte con un asesor antes de pagar.",
-    },
-    {
-      title: "Una elección que puede verificar",
-      problem: `TECPOINT identifica esta unidad como ${product.sku}${product.extradata?.upc ? ` y UPC ${product.extradata.upc}` : ""}.`,
-      benefit: "Estos datos permiten confirmar el artículo exacto, consultar disponibilidad y recibir orientación más rápida.",
-    },
-  ];
+  ].filter((item, index, all) => item.value && all.findIndex(row => row.label.toLowerCase() === item.label.toLowerCase()) === index);
+  const compatibleWith = editorial ? editorial.compatibility
+    : specificationEntries.find(entry => /compat/i.test(entry.label))?.value || "";
+  const purchaseReasons = editorial?.showBenefits ? editorial.benefits.filter(item => !item.hidden) : [];
+  const hasDescription = Boolean(product.descripcion || editorial?.features.length);
+  const visibleTab = activeInfoTab === "features" && !purchaseReasons.length ? (hasDescription ? "description" : "specs")
+    : activeInfoTab === "description" && !hasDescription ? "specs" : activeInfoTab;
 
-  const seo = retailProductSeo({
+  const suggestedSeo = retailProductSeo({
     name: product.producto,
     brand: product.marca_producto?.marca,
     sku: product.sku,
     description: product.descripcion,
   });
+  const seo = {
+    title: editorial?.seoTitle || (editorial?.automatic === false ? `${product.producto} | TECPOINT` : suggestedSeo.title),
+    description: editorial?.seoDescription || (editorial?.automatic === false ? editorial.shortDescription || product.descripcion : suggestedSeo.description),
+    alternate: editorial?.automatic === false ? undefined : suggestedSeo.alternate,
+  };
 
   const productSchema = {
     "@context": "https://schema.org",
@@ -432,7 +321,7 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
 
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema).replace(/</g, "\\u003c") }}
         />
 
         <meta property="og:type" content="product" />
@@ -450,7 +339,7 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
         <meta name="twitter:title" content={seo.title} />
         <meta name="twitter:description" content={seo.description} />
         <meta name="twitter:image" content={primaryImage} />
-        <meta name="twitter:image:alt" content={product.producto || "Imagen del producto"} />
+        <meta name="twitter:image:alt" content={imagenesArray[0]?.alt || product.producto || "Imagen del producto"} />
 
         <link rel="canonical" href={`https://tecpoint.ws/shop/${product.slug}`} />
         <link rel="alternate" hrefLang="es-HN" href={`https://tecpoint.ws/shop/${product.slug}`} />
@@ -466,14 +355,15 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
             <Carousel className="border rounded-xl flex-1 sm:size-[480px] md:size-[500px]" opts={{ loop: true }}>
               <CarouselContent className="">
                 {imagenesArray.length > 0 ?
-                  imagenesArray.map((img: { img: string }, index: number) => (
+                  imagenesArray.map((img, index) => (
                     <CarouselItem key={index}>
                       <Image
                         rel="noopener noreferrer"
                         quality={82}
                         priority={index === 0}
                         src={img.img || "/default-product.png"}
-                        alt={product.producto || `Imagen ${index + 1}`}
+                        alt={img.alt || product.producto || `Imagen ${index + 1}`}
+                        unoptimized={Boolean(editorial)}
                         className="flex-1 sm:size-[480px] md:size-[500px] aspect-square object-contain rounded-xl"
                         width={1100}
                         height={1100}
@@ -495,7 +385,8 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
                   key={index}
                   quality={65}
                   src={img.img || "/default-product.png"}
-                  alt={product.producto || `Imagen ${index + 1}`}
+                  alt={img.alt || product.producto || `Imagen ${index + 1}`}
+                  unoptimized={Boolean(editorial)}
                   className="size-[110px] md:size-[110px] aspect-square object-contain border cursor-pointer rounded-lg"
                   width={110}
                   height={110}
@@ -552,6 +443,8 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
                 {product.producto}
               </h1>
               {seo.alternate && <p className="text-sm text-gray-600">{seo.alternate}</p>}
+              {editorial?.model && <p className="text-sm">Modelo: {editorial.model}</p>}
+              {editorial?.shortDescription && <p className="text-sm text-gray-700">{editorial.shortDescription}</p>}
 
               {ghostekVariants.length > 0 && (() => {
                 const selected = ghostekVariants.find((variant) => variant.sku === product.sku) || ghostekVariants[0];
@@ -722,46 +615,46 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
 
         <article className={detailStyles.productStory}>
           <nav className={detailStyles.infoTabs} role="tablist" aria-label="Información del producto">
-            <button
+            {purchaseReasons.length > 0 && <button
               type="button"
               role="tab"
-              aria-selected={activeInfoTab === "features"}
+              aria-selected={visibleTab === "features"}
               aria-controls="product-features"
               className={activeInfoTab === "features" ? detailStyles.activeTab : ""}
               onClick={() => setActiveInfoTab("features")}
             >
-              <span>01</span> Tres razones para elegirlo
-            </button>
-            <button
+              ¿Por qué elegir este producto?
+            </button>}
+            {hasDescription && <button
               type="button"
               role="tab"
-              aria-selected={activeInfoTab === "description"}
+              aria-selected={visibleTab === "description"}
               aria-controls="product-description"
               className={activeInfoTab === "description" ? detailStyles.activeTab : ""}
               onClick={() => setActiveInfoTab("description")}
             >
-              <span>02</span> Conozca el producto
-            </button>
+              Conozca el producto
+            </button>}
             <button
               type="button"
               role="tab"
-              aria-selected={activeInfoTab === "specs"}
+              aria-selected={visibleTab === "specs"}
               aria-controls="product-specs"
               className={activeInfoTab === "specs" ? detailStyles.activeTab : ""}
               onClick={() => setActiveInfoTab("specs")}
             >
-              <span>03</span> Ficha técnica
+              Ficha técnica
             </button>
           </nav>
 
-          {activeInfoTab === "features" && <section id="product-features" role="tabpanel" className={detailStyles.features} aria-labelledby="feature-title">
+          {visibleTab === "features" && <section id="product-features" role="tabpanel" className={detailStyles.features} aria-labelledby="feature-title">
             <div className={detailStyles.sectionIntro}>
               <p>LO ESENCIAL</p>
-              <div><h2 id="feature-title">Tres razones para elegirlo.</h2><span>Entienda qué aporta cada característica y por qué puede ser útil en su día a día.</span></div>
+              <div><h2 id="feature-title">¿Por qué elegir este producto?</h2></div>
             </div>
             <div className={detailStyles.featureGrid}>
               {purchaseReasons.map((reason, index) => {
-                const Icon = featureIcon(reason.title, `${reason.problem} ${reason.benefit}`);
+                const Icon = editorialIcons[reason.icon] || Sparkles;
                 return (
                   <div className={detailStyles.featureCard} key={`${reason.title}-${index}`}>
                     <span>
@@ -769,29 +662,24 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
                     </span>
                     <small>0{index + 1}</small>
                     <h3>{reason.title}</h3>
-                    <p>{reason.problem}</p>
-                    <p className={detailStyles.featureBenefit}>{reason.benefit}</p>
+                    <p>{reason.description}</p>
                   </div>
                 );
               })}
             </div>
           </section>}
 
-          {activeInfoTab === "description" && <section id="product-description" role="tabpanel" className={detailStyles.singlePanel} aria-labelledby="description-title">
+          {visibleTab === "description" && <section id="product-description" role="tabpanel" className={detailStyles.singlePanel} aria-labelledby="description-title">
             <div className={detailStyles.description}>
               <p>DESCRIPCIÓN</p>
               <h2 id="description-title">Conozca el producto.</h2>
               <div className={detailStyles.descriptionRule} />
-              <p>{product.descripcion}</p>
-              <p className={detailStyles.descriptionSupport}>Antes de comprar, compare el tipo de conexión, las dimensiones y el modelo exacto de su dispositivo. Una coincidencia visual no garantiza compatibilidad.</p>
-              <div className={detailStyles.verified}>
-                <CheckCircle2 aria-hidden="true" />
-                Información verificada con el catálogo TECPOINT.
-              </div>
+              {product.descripcion && <p className="whitespace-pre-line">{product.descripcion}</p>}
+              {Boolean(editorial?.features.length) && <ul>{editorial?.features.map((feature,index)=><li key={index}>{feature}</li>)}</ul>}
             </div>
           </section>}
 
-          {activeInfoTab === "specs" && <section id="product-specs" role="tabpanel" className={detailStyles.singlePanel} aria-labelledby="technical-title">
+          {visibleTab === "specs" && <section id="product-specs" role="tabpanel" className={detailStyles.singlePanel} aria-labelledby="technical-title">
             <div className={detailStyles.specificationPanel}>
               <p>DATOS DEL PRODUCTO</p>
               <h2 id="technical-title">Ficha técnica.</h2>
@@ -800,19 +688,24 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
                 {technicalEntries.map((entry) => (
                   <div key={entry.label}>
                     <dt>{entry.label}</dt>
-                    <dd><strong>{entry.value}</strong><small>{explainSpecification(entry.label)}</small></dd>
+                    <dd><strong>{entry.value}</strong></dd>
                   </div>
                 ))}
               </dl>
-              <div className={detailStyles.compatibilityGuide}>
+              {compatibleWith && <div className={detailStyles.compatibilityGuide}>
                 <div><span>Compatible con</span><strong>{compatibleWith}</strong></div>
-                <div><span>No asuma compatibilidad con</span><strong>Modelos, tamaños, generaciones o conectores que no aparezcan expresamente en esta ficha.</strong></div>
                 <a href={whatsappLink(mainWhatsApp, `Hola TECPOINT, necesito confirmar la compatibilidad de ${product.producto} (SKU ${product.sku}) con mi dispositivo.`)} target="_blank" rel="noreferrer">¿No está seguro? Hablar con un asesor →</a>
-              </div>
+              </div>}
             </div>
           </section>}
 
-          <section
+          {Boolean(editorial?.videos.length) && <section className={detailStyles.singlePanel} aria-label="Videos del producto">
+            <h2>Videos</h2>{editorial?.videos.map((video,index)=><figure key={index}><video className="max-w-full" controls playsInline preload="none" src={video.url} aria-label={video.alt||"Video del producto"} />{video.alt&&<figcaption>{video.alt}</figcaption>}</figure>)}
+          </section>}
+          {related.length > 0 && <section className={detailStyles.singlePanel} aria-label="Productos relacionados">
+            <h2>Productos relacionados</h2><ul>{related.map(item=><li key={item.slug}><Link href={`/shop/${item.slug}`}>{item.name}</Link></li>)}</ul>
+          </section>}
+          {!editorial && <section
             className={`bg-[#ECECEC] flex flex-col md:gap-y-12 md:mt-10 ${(!product.secciones?.seccion_01?.imagenUrl || typeof product.secciones?.seccion_01?.imagenUrl !== 'string' || !product.secciones?.seccion_01?.imagenUrl.trim()) &&
               (!product.secciones?.seccion_02?.imagenUrl || typeof product.secciones?.seccion_02?.imagenUrl !== 'string' || !product.secciones?.seccion_02?.imagenUrl.trim()) &&
               (!product.secciones?.ficha_descriptiva?.ficha_image || typeof product.secciones?.ficha_descriptiva?.ficha_image !== 'string' || !product.secciones?.ficha_descriptiva?.ficha_image.trim()) ? 'hidden' : ''}`}
@@ -886,7 +779,7 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [] }: ProductDetail
                 </div>
               ) : null}
             </section>
-          </section>
+          </section>}
 
         </article>
       </main>

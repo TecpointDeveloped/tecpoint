@@ -6,10 +6,11 @@ import {
   approvedCatalogProducts,
   enrichProduct,
   OFFICIAL_CATEGORIES,
-  publicCatalog,
+  publicRetailEditorialCatalog,
   preferredProductSlug,
 } from "@/lib/catalog";
 import { RETIRED_XBASE_GOLD_SLUG } from "@/lib/retailAuditDec09";
+import { getPublicRetailEditorial } from "@/lib/retailEditorial.server";
 import { Product } from "@/types/ProductTypes";
 
 const BASE_URL = "https://tecpoint.ws";
@@ -49,15 +50,16 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
 
   try {
     const databaseName = process.env.NEXT_PUBLIC_DATABASE_NAME;
-    if (databaseName) {
-      const snapshot = await getDocs(collection(db, databaseName));
-      productUrls = publicCatalog([
-        ...snapshot.docs.map((item) => enrichProduct({
+    {
+      const snapshot = databaseName ? await getDocs(collection(db, databaseName)) : null;
+      const { contents } = await getPublicRetailEditorial();
+      productUrls = publicRetailEditorialCatalog([
+        ...(snapshot?.docs || []).map((item) => enrichProduct({
           id: item.id,
           ...item.data(),
         } as Product)),
         ...approvedCatalogProducts(),
-      ])
+      ], contents)
         .filter((product) => Boolean(getCurrentInventory(product.sku)))
         .map((item) => preferredProductSlug(item))
         .filter((slug): slug is string => Boolean(slug) && slug !== RETIRED_XBASE_GOLD_SLUG)
@@ -88,7 +90,7 @@ ${urls
   res.setHeader("Content-Type", "application/xml; charset=utf-8");
   res.setHeader(
     "Cache-Control",
-    "public, s-maxage=3600, stale-while-revalidate=86400",
+    "public, s-maxage=30, stale-while-revalidate=30",
   );
   res.write(xml);
   res.end();

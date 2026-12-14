@@ -27,9 +27,10 @@ import {
   isRetailWatch,
   RETAIL_LIQUIDATION_SLUG,
   productPromotion,
-  publicCatalog,
+  publicRetailEditorialCatalog,
 } from "@/lib/catalog";
 import { RETAIL_CATEGORY_LABELS, RETAIL_WATCH_CATEGORY } from "@/lib/retailDiscovery";
+import { getPublicRetailEditorial } from "@/lib/retailEditorial.server";
 import shopStyles from "@/styles/shopHero2026.module.css";
 import blackNovemberStyles from "@/styles/retailBlackNovember.module.css";
 import { trackSearch, trackViewCategory } from "@/lib/tracking";
@@ -45,7 +46,7 @@ interface ShopProps {
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   context.res.setHeader(
     "Cache-Control",
-    "public, s-maxage=60, stale-while-revalidate=120",
+    "no-store",
   );
 
   try {
@@ -54,7 +55,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       ? await getDocs(collection(db, collectionName)).catch(() => null)
       : null;
 
-    const allProducts = publicCatalog([...(querySnapshot?.docs || []).map((doc) => {
+    const { contents } = await getPublicRetailEditorial();
+    const allProducts = publicRetailEditorialCatalog([...(querySnapshot?.docs || []).map((doc) => {
       const data = doc.data();
       return enrichProduct({
         id: doc.id,
@@ -65,7 +67,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         // Si data.categorias no es un array, se inicializa como un array vacío.
         categorias: Array.isArray(data.categorias) ? data.categorias : [],
       } as Product);
-    }) as Product[], ...approvedCatalogProducts()])
+    }) as Product[], ...approvedCatalogProducts()], contents)
       .filter((product) => Boolean(getCurrentInventory(product.sku)))
       .sort((left, right) => {
         const dateDifference = productAddedTime(right) - productAddedTime(left);
@@ -447,7 +449,8 @@ const Shop = ({ products = [], totalProducts = 0, brands = [], colors = [] }: Sh
                   >
                     <Image
                       src={imagen_01}
-                      alt={product.producto ? `Imagen de ${product.producto}` : "Imagen del producto"}
+                      alt={product.imagenes?.imagen_01?.alt || product.producto || "Imagen del producto"}
+                      unoptimized={Boolean(product.extradata?.retailEditorial)}
                       width={240}
                       height={240}
                       className="m-auto sm:size-[240px] size-[180px] aspect-square object-contain mb-4"

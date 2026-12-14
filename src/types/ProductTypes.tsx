@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import type { RetailEditorial } from "@/lib/retailEditorial";
 
 export interface Product {
   id: string;
@@ -6,7 +7,7 @@ export interface Product {
   Subcategorias: string;
   descripcion: string;
   fecha_agregado: string | null;
-  imagenes: { [key: string]: { id: string; img: string } };
+  imagenes: { [key: string]: { id: string; img: string; alt?: string } };
   marca_producto: {
     logo: string;
     marca: string;
@@ -38,6 +39,7 @@ export interface Product {
     }
   }
   extradata?: {
+    retailEditorial?: RetailEditorial;
     stock?: boolean;
     inventoryQuantity?: number;
     imagePending?: boolean;
