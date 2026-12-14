@@ -1,7 +1,6 @@
 import Image from "next/image";
-import Head from "next/head";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import styles from "@/styles/marketingContent.module.css";
 
@@ -95,9 +94,19 @@ export function HomepageBannerCarousel({ assets }: { assets: MarketingAsset[] })
   const validAssets = assets.filter((asset) => Boolean(asset.imageUrl || asset.videoUrl));
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
+  const carousel = useRef<HTMLElement>(null);
+  const hasAssets = validAssets.length > 0;
 
   useEffect(() => {
-    if (validAssets.length < 2 || paused) return;
+    if (!hasAssets || !carousel.current || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: .15 });
+    observer.observe(carousel.current);
+    return () => observer.disconnect();
+  }, [hasAssets]);
+
+  useEffect(() => {
+    if (validAssets.length < 2 || paused || !inView) return;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) return;
     const timer = window.setInterval(
@@ -105,16 +114,15 @@ export function HomepageBannerCarousel({ assets }: { assets: MarketingAsset[] })
       6500,
     );
     return () => window.clearInterval(timer);
-  }, [paused, validAssets.length]);
+  }, [inView, paused, validAssets.length]);
 
   if (!validAssets.length) return null;
   const asset = validAssets[active] || validAssets[0];
   const previous = () => setActive((active - 1 + validAssets.length) % validAssets.length);
   const next = () => setActive((active + 1) % validAssets.length);
-  const preloadAssets = validAssets.slice(0, 3);
   const artwork = (
     <span key={asset.id} className={styles.bannerScene}>
-      <ResponsiveArtwork key={asset.id} asset={asset} priority={active === 0} />
+      <ResponsiveArtwork key={asset.id} asset={asset} />
       {!asset.artworkOnly && <span className={styles.bannerShade} />}
       {!asset.artworkOnly && (
         <span className={styles.bannerCopy}>
@@ -128,19 +136,8 @@ export function HomepageBannerCarousel({ assets }: { assets: MarketingAsset[] })
   );
 
   return (
-    <>
-      <Head>
-        {preloadAssets.flatMap((item) => {
-          if (item.mediaType === "video" || !item.imageUrl) return [];
-          const desktop = localBannerWebp(item.imageUrl) || item.imageUrl;
-          const mobile = localBannerWebp(item.mobileImageUrl) || item.mobileImageUrl;
-          return [
-            <link key={`${item.id}-desktop`} rel="preload" as="image" href={desktop} media="(min-width: 681px)" />,
-            ...(mobile ? [<link key={`${item.id}-mobile`} rel="preload" as="image" href={mobile} media="(max-width: 680px)" />] : []),
-          ];
-        })}
-      </Head>
       <section
+        ref={carousel}
         className={styles.carousel}
         aria-roledescription="carrusel"
         aria-label="Campañas TECPOINT"
@@ -180,7 +177,6 @@ export function HomepageBannerCarousel({ assets }: { assets: MarketingAsset[] })
         </>
       )}
       </section>
-    </>
   );
 }
 

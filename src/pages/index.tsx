@@ -8,6 +8,7 @@ import { Product } from "@/types/ProductTypes";
 import NavbarMenu from "@/components/navbarmenu/page";
 import Footer from "@/components/Footer/page";
 import styles from "@/styles/home2026.module.css";
+import entry from "@/styles/homeEntry.module.css";
 import currentCatalog from "@/data/current-catalog-w50.json";
 import {
   enrichProduct,
@@ -35,14 +36,8 @@ import {
 } from "lucide-react";
 import { LiveMarketingContent, type MarketingAsset } from "@/components/MarketingContent/page";
 import { useSiteConfig, whatsappLink } from "@/lib/siteConfig";
-import dynamic from "next/dynamic";
 import { productImageFallback } from "@/lib/imageFallback";
-import ChristmasMotion from "@/components/ChristmasMotion/page";
 import { FREE_RETAIL_SHIPPING_BANNER } from "@/lib/retailShipping";
-
-const AppIntro = dynamic(() => import("@/components/AppIntro/page"), {
-  ssr: false,
-});
 
 type MarketingDoc = Omit<MarketingAsset, "id"> & {
   active?: boolean;
@@ -92,14 +87,15 @@ function activeMarketingAssets(docs: Awaited<ReturnType<typeof getDocs>>["docs"]
 
 export async function getServerSideProps({ res }: { res: { setHeader: (name: string, value: string) => void } }) {
   res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=120");
+  const productCollection = process.env.NEXT_PUBLIC_DATABASE_NAME;
   const [productDocs, bannerDocs, promotionDocs, settingsDoc] = await Promise.all([
-    getDocs(collection(db, process.env.NEXT_PUBLIC_DATABASE_NAME as string)),
+    productCollection ? getDocs(collection(db, productCollection)) : null,
     getDocs(collection(db, "site_banners")).catch(() => null),
     getDocs(collection(db, "flash_promotions")).catch(() => null),
     getDoc(doc(db, "site_settings", "general")).catch(() => null),
   ]);
 
-  const catalogProducts = publicCatalog([...productDocs.docs.map<Product>((doc) => {
+  const catalogProducts = publicCatalog([...(productDocs?.docs || []).map<Product>((doc) => {
     const data = doc.data();
     return enrichProduct({
       id: doc.id,
@@ -190,11 +186,11 @@ function priceForNumber(value: number) {
 }
 
 const QUICK_CATEGORIES = [
-  { ...OFFICIAL_CATEGORIES[0], label: "Carga", icon: BatteryCharging },
-  { ...OFFICIAL_CATEGORIES[1], label: "Protección", icon: ShieldCheck },
-  { ...OFFICIAL_CATEGORIES[2], label: "Audio", icon: Headphones },
-  { ...OFFICIAL_CATEGORIES[3], label: "Smart Tech", icon: Watch },
-  { ...OFFICIAL_CATEGORIES[4], label: "Movilidad", icon: BriefcaseBusiness },
+  { ...OFFICIAL_CATEGORIES[0], label: "Carga y baterías", icon: BatteryCharging },
+  { ...OFFICIAL_CATEGORIES[1], label: "Protectores de pantalla", icon: ShieldCheck },
+  { ...OFFICIAL_CATEGORIES[2], label: "Audífonos y parlantes", icon: Headphones },
+  { ...OFFICIAL_CATEGORIES[3], label: "Fundas para celular", icon: Watch },
+  { ...OFFICIAL_CATEGORIES[5], label: "Accesorios para carro", icon: BriefcaseBusiness },
 ];
 
 export default function Home({
@@ -230,8 +226,6 @@ export default function Home({
 
   return (
     <>
-      <AppIntro />
-      <ChristmasMotion />
       <Head>
         <title>{RETAIL_DISCOVERY_TITLE}</title>
         <meta
@@ -320,93 +314,48 @@ export default function Home({
         />
       </Head>
 
-      <div className={styles.announcement}>
+      <div className={entry.announcement}>
         <span><b>MERRY TECPOINT</b> · REGALOS QUE CONECTAN</span>
         <span>{FREE_RETAIL_SHIPPING_BANNER}</span>
       </div>
 
       <NavbarMenu />
 
-      <LiveMarketingContent initialBanners={homepageBanners} initialPromotion={flashPromotion} />
-
       <main className={styles.page}>
-        <section className={styles.quickPaths} aria-label="Comprar por necesidad">
-          <div className={styles.quickPathsIntro}>
-            <span>COMPRAR POR NECESIDAD</span>
-            <strong>Encuentre más rápido.</strong>
-          </div>
-          <div className={styles.quickPathsGrid}>
+        <div className={entry.shell}>
+          <section className={entry.hero} aria-labelledby="merry-heading">
+            <div className={entry.copy}>
+              <p className={entry.campaign}>MERRY TECPOINT <span>·</span> NAVIDAD 2026</p>
+              <h1 id="merry-heading">Regalos<br />que <em>conectan.</em></h1>
+              <p className={entry.lead}>Audífonos, cargadores y accesorios para regalar y usar todos los días.</p>
+              <div className={entry.actions}>
+                <Link className={entry.primary} href="/shop">Explorar productos <span aria-hidden="true">→</span></Link>
+                <a className={entry.secondary} href="#ofertas-inicio">Ver ofertas</a>
+              </div>
+            </div>
+            <figure className={entry.photo}>
+              <Image
+                src="/images/producto-editorial-2026.webp"
+                alt="Audífonos, batería portátil, cable y cargador"
+                fill
+                preload
+                sizes="(max-width: 760px) calc(100vw - 30px), (max-width: 1344px) 52vw, 680px"
+              />
+              <figcaption>SELECCIÓN TECPOINT</figcaption>
+            </figure>
+          </section>
+          <nav className={entry.quickPaths} aria-label="Comprar por categoría">
             {QUICK_CATEGORIES.map(({ slug, label, icon: Icon }) => (
-              <Link href={`/categories/${slug}`} key={slug}>
-                <Icon size={22} strokeWidth={1.7} />
+              <Link href={`/categories/${slug}`} key={slug} prefetch={false}>
+                <Icon size={17} aria-hidden="true" />
                 <span>{label}</span>
-                <b>↗</b>
               </Link>
             ))}
-          </div>
-          <Link className={styles.quickPathsAll} href="/categories">
-            Ver todas
-          </Link>
-        </section>
+            <Link href="/categories" className={entry.all} prefetch={false}>Ver todas <span aria-hidden="true">→</span></Link>
+          </nav>
+        </div>
 
-        <section className={styles.hero}>
-          <div className={styles.heroCopy}>
-            <div className={styles.seasonalBadge}><span>MERRY TECPOINT</span><i>NAVIDAD 2026</i></div>
-            <p className={styles.eyebrow}>EL PUNTO DE LA TECNOLOGÍA</p>
-            <h1>
-              Regalos
-              <br />
-              <span>que conectan.</span>
-            </h1>
-            <p className={styles.lead}>
-              Tecnología para sorprender a quienes más quiere, con productos
-              seleccionados y una experiencia de compra cuidada.
-            </p>
-            <div className={styles.actions}>
-              <Link className={styles.primaryButton} href="/shop">
-                Explorar productos
-              </Link>
-              <a className={styles.secondaryButton} href="#experiencia">
-                Conocer TECPOINT
-              </a>
-            </div>
-            <div className={styles.proof}>
-              <div><strong>3</strong><span>puntos de atención</span></div>
-              <div><strong>HN</strong><span>cobertura nacional</span></div>
-              <div><strong>+1,400</strong><span>productos registrados</span></div>
-            </div>
-          </div>
-          <div className={styles.heroVisual}>
-            <Image
-              src="/images/producto-editorial-2026.webp"
-              alt="Accesorios tecnológicos seleccionados por TECPOINT"
-              fill
-              priority={!homepageBanners.length}
-              quality={85}
-              sizes="(max-width: 900px) 100vw, 1200px"
-            />
-            <div className={styles.heroSignal} aria-hidden="true">
-              <Image src="/brand/isologo.svg" alt="" width={190} height={190} />
-            </div>
-            <div className={styles.heroMotion} aria-hidden="true">
-              <span>REGALA</span>
-              <span>CELEBRA</span>
-              <span>CONECTA</span>
-            </div>
-            <div className={styles.heroSeal}>
-              <Image src="/brand/isologo.svg" alt="" width={62} height={62} />
-              <span>SELECCIÓN TECPOINT</span>
-            </div>
-            <div className={styles.heroTicker} aria-hidden="true">
-              <span>REGALOS</span>
-              <span>MOMENTOS</span>
-              <span>TECNOLOGÍA</span>
-              <span>MERRY TECPOINT</span>
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.casePromotion} aria-labelledby="case-promotion-title">
+        <section className={`${styles.casePromotion} ${entry.promotion}`} id="ofertas-inicio" aria-labelledby="case-promotion-title">
           <div className={styles.casePromotionBadge} aria-hidden="true">
             <strong>★</strong>
             <span>COBERTORES</span>
@@ -425,6 +374,8 @@ export default function Home({
             <Image src="/logos/xbase.png" alt="XBase" width={210} height={80} />
           </div>
         </section>
+
+        <LiveMarketingContent initialBanners={homepageBanners} initialPromotion={flashPromotion} />
 
         <section className={styles.trustStrip} aria-label="Beneficios de comprar en TECPOINT">
           <div><Truck size={24} /><span><strong>Envíos nacionales</strong><small>Reciba donde esté</small></span></div>
