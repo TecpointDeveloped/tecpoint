@@ -221,14 +221,14 @@ function tokenMatches(queryToken: string, candidateToken: string) {
   return editDistance(queryToken, candidateToken) <= 1;
 }
 
-const WATCH_ACCESSORY = /\b(?:protector(?:es)?|micas?|laminas?|nano\s*polimeros?|nano\s*shield|hidrogel|vidrios?|cargadores?|chargers?|cables?|correas?|straps?|case|cover|fundas?|display stand|estuches?)\b/;
+const WATCH_ACCESSORY = /\b(?:protector(?:es)?|micas?|laminas?|nano\s*polimeros?|nano\s*shield|hidrogel|vidrios?|cargadores?|chargers?|cables?|correas?|straps?|case|cover|fundas?|display stand|estuches?|band(?:s)? for|banda(?:s)? (?:de|para)(?: el)? reloj|(?:leather|silicone|nylon|replacement) band(?:s)?)\b/;
 
 export function isRetailWatch(product: CatalogProduct) {
   const record = getCurrentInventory(product.sku);
   const category = normalizeText(record?.category || "");
   if (/^(?:nanopolimero|vidrio templado|proteccion de pantalla|cobertores|empaque|merchandising)\b/.test(category)) return false;
   const name = normalizeText([product.producto, record?.description].join(" ")).replace(/[^a-z0-9]+/g, " ");
-  if (WATCH_ACCESSORY.test(name)) return false;
+  if (WATCH_ACCESSORY.test(name) || WATCH_ACCESSORY.test(normalizeText(record?.subcategory || ""))) return false;
   return /\b(?:smart\s*watch(?:es)?|watch|reloj(?:es)?|fitness tracker|smart band|pulsera inteligente)\b/.test(name)
     || category === "reloj inteligente";
 }

@@ -21,7 +21,7 @@ test("watch searches find actual W51 watches without phone cases or internal dis
     const results = stocked.filter(p => matchesProductSearch(p, term));
     assert.ok(expected.every(sku => results.some(p => p.sku === sku)), term);
     assert.ok(results.every(isRetailWatch), term);
-    assert.ok(!results.some(p => ["XO-30143", "BS-DHKS26UBK", "DK-NAW38", "DK-NAWS741"].includes(p.sku)), term);
+    assert.ok(!results.some(p => ["XO-30143", "BS-DHKS26UBK", "DK-NAW38", "DK-NAWS741", "HG-15082"].includes(p.sku)), term);
     assert.ok(results.every(p => p.categorias?.[0] === "Smart Tech"), term);
   }
   const exact = stocked.find(p => p.sku === "XO-30109")!;
