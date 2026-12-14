@@ -26,10 +26,13 @@ import {
   BadgeCheck,
   BatteryCharging,
   BriefcaseBusiness,
+  Gift,
   Headphones,
   MapPin,
   MessageCircle,
   ShieldCheck,
+  Snowflake,
+  Sparkles,
   Star,
   Truck,
   Watch,
@@ -323,10 +326,12 @@ export default function Home({
 
       <main className={styles.page}>
         <div className={entry.shell}>
-          <section className={entry.hero} aria-labelledby="merry-heading">
+          <h1 className="sr-only">Accesorios para celular en Honduras</h1>
+          <LiveMarketingContent initialBanners={homepageBanners} initialPromotion={flashPromotion} featured={(
+          <section className={`${entry.hero} ${entry.christmasHero}`} aria-labelledby="merry-heading">
             <div className={entry.copy}>
-              <p className={entry.campaign}>MERRY TECPOINT <span>·</span> NAVIDAD 2026</p>
-              <h1 id="merry-heading">Regalos<br />que <em>conectan.</em></h1>
+              <p className={entry.campaign}><Gift size={16} aria-hidden="true" /> MERRY TECPOINT <span>·</span> NAVIDAD 2026</p>
+              <h2 id="merry-heading">Regalos<br />que <em>conectan.</em></h2>
               <p className={entry.lead}>Audífonos, cargadores y accesorios para regalar y usar todos los días.</p>
               <div className={entry.actions}>
                 <Link className={entry.primary} href="/shop">Explorar productos <span aria-hidden="true">→</span></Link>
@@ -343,7 +348,11 @@ export default function Home({
               />
               <figcaption>SELECCIÓN TECPOINT</figcaption>
             </figure>
+            <span className={entry.festiveMotif} aria-hidden="true">
+              <Sparkles /><Snowflake /><Gift />
+            </span>
           </section>
+          )} />
           <nav className={entry.quickPaths} aria-label="Comprar por categoría">
             {QUICK_CATEGORIES.map(({ slug, label, icon: Icon }) => (
               <Link href={`/categories/${slug}`} key={slug} prefetch={false}>
@@ -374,8 +383,6 @@ export default function Home({
             <Image src="/logos/xbase.png" alt="XBase" width={210} height={80} />
           </div>
         </section>
-
-        <LiveMarketingContent initialBanners={homepageBanners} initialPromotion={flashPromotion} />
 
         <section className={styles.trustStrip} aria-label="Beneficios de comprar en TECPOINT">
           <div><Truck size={24} /><span><strong>Envíos nacionales</strong><small>Reciba donde esté</small></span></div>
