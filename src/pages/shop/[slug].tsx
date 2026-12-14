@@ -35,7 +35,7 @@ import { brandLogo, canonicalBrandName } from "@/lib/brands";
 import { retailProductSeo } from "@/lib/retailProductSeo";
 import { useSiteConfig, whatsappLink } from "@/lib/siteConfig";
 import { productImageFallback } from "@/lib/imageFallback";
-import { applyRetailEditorial, retailSkuKey, type RetailEditorialMap } from "@/lib/retailEditorial";
+import { applyRetailEditorial, legacySpecificationRows, retailSkuKey, type RetailEditorialMap } from "@/lib/retailEditorial";
 import { getPublicRetailEditorial } from "@/lib/retailEditorial.server";
 
 interface ProductDetailProps {
@@ -240,9 +240,7 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [], related = [] }:
     product.extradata?.stock === true && Number(product.precio?.detalle) > 0;
   const shipping = retailShippingEligibility(retailProductsSubtotalCents([{ price: retailPrice, quantity }]));
   const editorial = product.extradata?.retailEditorial;
-  const specificationEntries = editorial?.specifications || Object.entries(product.extradata?.especificaciones || {})
-    .map(([label, value]) => ({ label: label.trim(), value: String(value || "").trim() }))
-    .filter(item => item.label && item.value);
+  const specificationEntries = editorial?.specifications || legacySpecificationRows(product.extradata?.especificaciones);
   const technicalEntries = [...specificationEntries, { label: "SKU", value: product.sku || "" },
     { label: "UPC", value: product.extradata?.upc || "" },
     { label: "Color", value: product.extradata?.color || "" },

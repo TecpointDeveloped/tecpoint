@@ -2,7 +2,7 @@ import Head from "next/head";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/router";
-import { useCallback, useEffect, useState } from "react";
+import { Component, useCallback, useEffect, useState, type ReactNode } from "react";
 import { useAuth } from "@/context/useAuth";
 import { isAdminEmail } from "@/lib/adminAccess";
 import { prepareAdminImage } from "@/lib/adminImageUpload";
@@ -19,6 +19,17 @@ type Listing = { items:Item[]; page:number; pages:number; total:number; categori
 type Editor = { sku:string; version:number; mode:string; form:RetailEditorial; permalink:string; commercial:{ upc:string; price:number; quantity:number|null }; history:Array<{version:number; by:string; at:string; action:string}> };
 type ImportRow = { sku:string; error?:string; version?:number; saved?:boolean; changed?:string[]; differences?:Array<{field:string;before:string;after:string}> };
 type Upload = { filename:string; file:string };
+class FieldsBoundary extends Component<{children:ReactNode}, {failed:boolean}> {
+  state = {failed:false};
+  static getDerivedStateFromError() { return {failed:true}; }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return <div role="alert" className={s.error}>
+      <p>No se pudo mostrar esta sección. Podés cambiar de sección o volver a intentarlo.</p>
+      <button type="button" onClick={()=>this.setState({failed:false})}>Reintentar</button>
+    </div>;
+  }
+}
 const split = (value:string) => value.split(/[\r\n|]+/).map(v=>v.trim()).filter(Boolean);
 const dataUrl = (file:File) => new Promise<string>((resolve,reject)=>{
   const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error("No se pudo leer el archivo."));reader.readAsDataURL(file);
@@ -150,11 +161,11 @@ function EditorPage() {
     </aside>
     {selected&&form?<section className={s.editor} aria-label={`Editar ${selected.sku}`}><h2>{form.name||selected.sku}</h2><p>{selected.sku} · {dirty?"Cambios sin guardar":selected.mode==="draft"?"Borrador guardado":"Sin cambios pendientes"}</p>
       <nav className={s.tabs} aria-label="Secciones">{tabs.map((label,i)=><button type="button" key={i} aria-pressed={i===tab} onClick={()=>{setTab(i);setPreview(false);}}>{label}</button>)}</nav>
-      <div className={s.fields}>
+      <div className={s.fields}><FieldsBoundary key={`${selected.sku}:${tab}:${preview}`}>
         {tab===0&&<>{input("Nombre comercial","name")}{input("Marca","brand")}{input("Modelo","model")}</>}
         {tab===1&&<>{input("Descripción corta","shortDescription",true)}{input("Descripción completa","description",true)}{multi("Características (una por línea)","features")}<label className={s.check}><input type="checkbox" checked={form.automatic} onChange={e=>put("automatic",e.target.checked)}/>Permitir textos descriptivos automáticos cuando falte información comercial</label></>}
         {tab===2&&<>{progress&&<p role="status">{progress}</p>}{media("images")}{media("videos")}<small>Para videos grandes, usá un enlace HTTPS directo.</small></>}
-        {tab===3&&<>{form.specifications.map((row,i)=><div key={i} className={s.row}>
+        {tab===3&&<><p>Escribí una característica y su valor. Ejemplo: «Color» → «Gris».</p>{form.specifications.map((row,i)=><div key={i} className={s.row}>
           <label>Atributo<input value={row.label} onChange={e=>put("specifications",form.specifications.map((r,n)=>n===i?{...r,label:e.target.value}:r))}/></label>
           <label>Valor<input value={row.value} onChange={e=>put("specifications",form.specifications.map((r,n)=>n===i?{...r,value:e.target.value}:r))}/></label>
           <Order i={i} length={form.specifications.length} moveRow={to=>put("specifications",move(form.specifications,i,to))} remove={()=>put("specifications",form.specifications.filter((_,n)=>i!==n))}/>
@@ -177,7 +188,7 @@ function EditorPage() {
           {form.images.slice(0,2).map((item,i)=>/^https:\/\/|^\/(?:images|brand|logos)\//.test(item.url)&&<div className={s.thumb} key={i}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={item.url} alt={item.alt}/></div>)}
           {form.showBenefits&&form.benefits.filter(b=>!b.hidden).map((b,i)=><p key={i}><strong>{b.title}</strong> {b.description}</p>)}
           {form.specifications.map((r,i)=><p key={i}>{r.label}: {r.value}</p>)}<p>{form.compatibility}</p><p>{form.seoTitle} · {form.seoDescription}</p></section>}
-      </div>
+      </FieldsBoundary></div>
       <div className={s.buttons}><button type="button" className={s.primary} disabled={busy||!dirty} onClick={()=>void save(selected.mode==="published"?"publish":"save-draft")}>Guardar cambios</button>
         <button type="button" disabled={busy} onClick={()=>void save("save-draft")}>Guardar como borrador</button><button type="button" className={s.primary} disabled={busy} onClick={()=>void save("publish")}>Publicar</button>
         <button type="button" aria-expanded={preview} onClick={()=>setPreview(p=>!p)}>Vista previa</button><a href={selected.permalink} target="_blank" rel="noreferrer">Ver producto en tienda</a>
