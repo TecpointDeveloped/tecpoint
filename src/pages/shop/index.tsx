@@ -17,17 +17,19 @@ import {
   approvedCatalogProducts,
   enrichProduct,
   getCurrentInventory,
-  matchesProductSearch,
+  scoreProductSearch,
   normalizeText,
   OFFICIAL_CATEGORIES,
   productColor,
   productAddedTime,
   isNewProduct,
   isRetailLiquidation,
+  isRetailWatch,
   RETAIL_LIQUIDATION_SLUG,
   productPromotion,
   publicCatalog,
 } from "@/lib/catalog";
+import { RETAIL_CATEGORY_LABELS, RETAIL_WATCH_CATEGORY } from "@/lib/retailDiscovery";
 import shopStyles from "@/styles/shopHero2026.module.css";
 import blackNovemberStyles from "@/styles/retailBlackNovember.module.css";
 import { trackSearch, trackViewCategory } from "@/lib/tracking";
@@ -47,10 +49,12 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   );
 
   try {
-    const productsRef = collection(db, process.env.NEXT_PUBLIC_DATABASE_NAME as string);
-    const querySnapshot = await getDocs(productsRef);
+    const collectionName = process.env.NEXT_PUBLIC_DATABASE_NAME;
+    const querySnapshot = collectionName
+      ? await getDocs(collection(db, collectionName)).catch(() => null)
+      : null;
 
-    const allProducts = publicCatalog([...querySnapshot.docs.map((doc) => {
+    const allProducts = publicCatalog([...(querySnapshot?.docs || []).map((doc) => {
       const data = doc.data();
       return enrichProduct({
         id: doc.id,
@@ -75,7 +79,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
     const queryValue = (value: string | string[] | undefined) =>
       Array.isArray(value) ? value[0] : value || "";
-    const page = Math.max(1, Number(queryValue(context.query.page)) || 1);
+    const requestedPage = Math.max(1, Math.floor(Number(queryValue(context.query.page))) || 1);
     const brand = queryValue(context.query.brand).trim().toLowerCase();
     const category = queryValue(context.query.category).trim().toLowerCase();
     const color = queryValue(context.query.color).trim().toLowerCase();
@@ -99,27 +103,35 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     const colors = [...new Set(allProducts.map((product) => productColor(product)).filter(Boolean))]
       .sort((a, b) => a.localeCompare(b));
 
-    const filteredProducts = allProducts.filter((product) => {
+    const filtered = allProducts.flatMap((product) => {
       const matchesBrand = brand
         ? normalizeText(product.marca_producto?.marca || "") === normalizeText(brand)
         : true;
       const matchesCategory = category === RETAIL_LIQUIDATION_SLUG
         ? isRetailLiquidation(product)
+        : category === RETAIL_WATCH_CATEGORY ? isRetailWatch(product)
         : !category || category === "all" ||
           (product.categorias || []).some((item) => categorySlug(item) === category);
       const matchesColor = color
         ? normalizeText(productColor(product)) === normalizeText(color)
         : true;
-      const matchesSearch = matchesProductSearch(product, search);
       const visibleByStock = product.extradata?.stock === true || Boolean(search);
 
-      return visibleByStock && matchesBrand && matchesCategory && matchesColor && matchesSearch;
+      if (!visibleByStock || !matchesBrand || !matchesCategory || !matchesColor) return [];
+      const score = search ? scoreProductSearch(product, search) : 1;
+      return score > 0 ? [{ product, score }] : [];
     });
-    const totalProducts = filteredProducts.length;
-    const products = filteredProducts.slice(
+    if (search) filtered.sort((left, right) =>
+      Number(right.score >= 1000) - Number(left.score >= 1000)
+      || Number(Boolean(right.product.extradata?.stock)) - Number(Boolean(left.product.extradata?.stock))
+      || right.score - left.score
+    );
+    const totalProducts = filtered.length;
+    const page = Math.min(requestedPage, Math.max(1, Math.ceil(totalProducts / productsPerPage)));
+    const products = filtered.slice(
       (page - 1) * productsPerPage,
       page * productsPerPage,
-    );
+    ).map(({ product }) => product);
 
     return {
       props: {
@@ -145,7 +157,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 const Shop = ({ products = [], totalProducts = 0, brands = [], colors = [] }: ShopProps) => {
   const router = useRouter();
   const { page, brand, search } = router.query;
-  const [searchTerm, setSearchTerm] = useState(search || "");
+  const [searchTerm, setSearchTerm] = useState((Array.isArray(search) ? search[0] : search) || "");
   const [selectedBrand, setSelectedBrand] = useState<string | undefined>(
     Array.isArray(brand) ? brand[0] : (brand || undefined) as string | undefined
   );
@@ -158,18 +170,13 @@ const Shop = ({ products = [], totalProducts = 0, brands = [], colors = [] }: Sh
       (router.query.category && router.query.category !== "all") ||
       (router.query.page && router.query.page !== "1"),
   );
+  const hasNarrowingFilters = Boolean(selectedBrand || router.query.color || (router.query.category && router.query.category !== "all"));
 
   useEffect(() => {
-    if (page) {
-      setCurrentPage(Number(page));
-    }
-    if (brand) {
-      setSelectedBrand(Array.isArray(brand) ? brand[0] : brand);
-    }
-    if (search) {
-      setSearchTerm(Array.isArray(search) ? search[0] : search);
-    }
-  }, [page, brand, search]);
+    setCurrentPage(Math.min(Math.max(1, Number(page) || 1), Math.max(1, Math.ceil(totalProducts / productsPerPage))));
+    setSelectedBrand(Array.isArray(brand) ? brand[0] : brand);
+    setSearchTerm((Array.isArray(search) ? search[0] : search) || "");
+  }, [page, brand, search, totalProducts, productsPerPage]);
 
   useEffect(() => {
     if (!router.isReady) return;
@@ -199,10 +206,8 @@ const Shop = ({ products = [], totalProducts = 0, brands = [], colors = [] }: Sh
     e.preventDefault();
     const currentSearch = Array.isArray(searchTerm) ? searchTerm[0] : searchTerm;
     trackSearch(currentSearch || "");
-    const currentCategory = Array.isArray(router.query.category) ? router.query.category[0] : router.query.category || "all";
-    const currentBrand = selectedBrand || "";
-    const currentColor = Array.isArray(router.query.color) ? router.query.color[0] : router.query.color || "";
-    navigateToShop({ page: 1, brand: currentBrand, category: currentCategory, color: currentColor, search: currentSearch });
+    setSelectedBrand(undefined);
+    navigateToShop({ page: 1, category: "all", search: currentSearch.trim() });
   };
 
   const currentProducts = products;
@@ -224,18 +229,6 @@ const Shop = ({ products = [], totalProducts = 0, brands = [], colors = [] }: Sh
     const currentColor = Array.isArray(router.query.color) ? router.query.color[0] : router.query.color || "";
     return `/shop?page=${pageNumber}&brand=${encodeURIComponent(currentBrand)}&category=${encodeURIComponent(category)}&color=${encodeURIComponent(currentColor)}&search=${encodeURIComponent(currentSearch)}`;
   };
-
-  if (!products || products.length === 0) {
-    return (
-      <>
-        <NavbarMenu />
-        <main className="grid place-content-center fixed inset-0 -z-10">
-          <p className="text-xl font-bold text-center">Ups... no se encontraron productos.</p>
-        </main>
-        <Footer />
-      </>
-    );
-  }
 
   return (
     <>
@@ -301,7 +294,8 @@ const Shop = ({ products = [], totalProducts = 0, brands = [], colors = [] }: Sh
           <input
             className="border w-full py-3 px-6 rounded-full"
             type="text"
-            placeholder="Buscar por producto, compatibilidad, marca o SKU"
+            placeholder="Buscá reloj, cable USB-C, modelo o SKU"
+            aria-label="Buscar en todo el catálogo"
             value={searchTerm}
             onChange={handleSearchChange}
           />
@@ -343,10 +337,11 @@ const Shop = ({ products = [], totalProducts = 0, brands = [], colors = [] }: Sh
                 <SelectGroup>
                   <SelectLabel>Categorías</SelectLabel>
                   <SelectItem value="all">Todas</SelectItem>
-                  <SelectItem value={RETAIL_LIQUIDATION_SLUG}>Liquidación</SelectItem>
                   {OFFICIAL_CATEGORIES.map((category) => (
-                    <SelectItem key={category.slug} value={category.slug}>{category.name}</SelectItem>
+                    <SelectItem key={category.slug} value={category.slug}>{RETAIL_CATEGORY_LABELS[category.slug] ?? category.name}</SelectItem>
                   ))}
+                  <SelectItem value={RETAIL_WATCH_CATEGORY}>Relojes inteligentes</SelectItem>
+                  <SelectItem value={RETAIL_LIQUIDATION_SLUG}>Liquidación</SelectItem>
                 </SelectGroup>
               </SelectContent>
             </Select>
@@ -381,7 +376,7 @@ const Shop = ({ products = [], totalProducts = 0, brands = [], colors = [] }: Sh
             <div className="min-w-0">
               <span className="block text-[9px] font-extrabold uppercase tracking-[.18em] text-[#c8102e]">Resultados</span>
               <p className="mt-1 text-sm leading-5 text-[#5e686a]">
-                <strong className="font-bold text-[#111516]">{totalProducts === 1 ? "1 producto disponible" : `${totalProducts} productos disponibles`}</strong>
+                <strong className="font-bold text-[#111516]">{totalProducts === 1 ? "1 resultado" : `${totalProducts} resultados`}</strong>
                 {searchTerm ? " · Opciones cercanas a su búsqueda." : " · Encuentre la opción adecuada para usted."}
               </p>
             </div>
@@ -516,8 +511,11 @@ const Shop = ({ products = [], totalProducts = 0, brands = [], colors = [] }: Sh
         </div>
 
         {currentProducts.length === 0 ? (
-          <section className="w-full h-[50vh] flex flex-col gap-6 items-center justify-center pb-20">
-            <h1 className="text-gray-600 text-center">Ups... Actualmente no hay Productos con los filtros seleccionados</h1>
+          <section className="w-full min-h-64 flex flex-col gap-4 items-center justify-center py-10">
+            <h2 className="text-gray-600 text-center">No encontramos productos con esa búsqueda.</h2>
+            <Link href={searchTerm && hasNarrowingFilters ? `/shop?search=${encodeURIComponent(searchTerm)}` : "/shop"} className="text-sm font-semibold text-[#c8102e] underline">
+              {searchTerm && hasNarrowingFilters ? "Buscar sin filtros" : "Ver todos los productos"}
+            </Link>
 
             <div className="flex flex-col items-center mt-4 gap-2">
               <span className="text-sm text-gray-600">

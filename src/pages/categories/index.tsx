@@ -1,5 +1,5 @@
 import Head from "next/head";
-import { RETAIL_CATEGORY_LABELS } from "@/lib/retailDiscovery";
+import { RETAIL_CATEGORY_GROUPS, RETAIL_CATEGORY_LABELS, RETAIL_WATCH_CATEGORY } from "@/lib/retailDiscovery";
 import Link from "next/link";
 import Image from "next/image";
 import NavbarMenu from "@/components/navbarmenu/page";
@@ -25,36 +25,41 @@ export default function Categories() {
       <main className={styles.page}>
         <section className={styles.hero}>
           <div>
-            <p>SIETE FORMAS DE ENCONTRAR SU PUNTO</p>
+            <p>ENCUENTRE SU PRODUCTO POR TIPO</p>
             <h1>Accesorios para celular, carro y más.</h1>
           </div>
           <Image src="/brand/isologo.svg" alt="" width={170} height={170} />
         </section>
 
-        <section className={styles.grid}>
-          {OFFICIAL_CATEGORIES.map((category, index) => (
-            <Link
-              href={`/categories/${category.slug}`}
-              key={category.slug}
-              className={styles.card}
-            >
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <div>
-                <h2>{RETAIL_CATEGORY_LABELS[category.slug] ?? category.name}</h2>
-                <p>{category.description}</p>
+        <div className={styles.groups}>
+          {RETAIL_CATEGORY_GROUPS.map((group, index) => (
+            <section key={group.title} aria-labelledby={`group-${index}`}>
+              <h2 id={`group-${index}`} className={styles.groupTitle}>{group.title}</h2>
+              <div className={styles.groupGrid}>
+                {group.categories.map((categorySlug) => {
+                  const category = OFFICIAL_CATEGORIES.find((item) => item.slug === categorySlug);
+                  const watches = categorySlug === RETAIL_WATCH_CATEGORY;
+                  if (!category && !watches) return null;
+                  return (
+                    <Link key={categorySlug} href={watches ? `/shop?category=${RETAIL_WATCH_CATEGORY}` : `/categories/${categorySlug}`} className={styles.groupCard}>
+                      <h3>{watches ? "Relojes inteligentes" : (RETAIL_CATEGORY_LABELS[categorySlug] ?? category?.name)}</h3>
+                      <p>{watches ? "Smartwatches y relojes deportivos." : category?.description}</p>
+                      <strong>Ver productos <span aria-hidden="true">→</span></strong>
+                    </Link>
+                  );
+                })}
               </div>
-              <strong>Explorar categoría →</strong>
-            </Link>
+            </section>
           ))}
-          <Link href={`/shop?category=${RETAIL_LIQUIDATION_SLUG}`} className={styles.card}>
-            <span>Oferta</span>
-            <div>
-              <h2>Liquidación</h2>
+          <section aria-labelledby="liquidacion-heading">
+            <h2 id="liquidacion-heading" className={styles.groupTitle}>Últimas unidades</h2>
+            <Link href={`/shop?category=${RETAIL_LIQUIDATION_SLUG}`} className={styles.groupCard}>
+              <h3>Liquidación</h3>
               <p>Productos con una o dos unidades disponibles.</p>
-            </div>
-            <strong>Ver últimas unidades →</strong>
-          </Link>
-        </section>
+              <strong>Ver liquidación <span aria-hidden="true">→</span></strong>
+            </Link>
+          </section>
+        </div>
 
         <section className={styles.help}>
           <div>

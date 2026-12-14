@@ -9,7 +9,7 @@ import NavbarMenu from "@/components/navbarmenu/page";
 import Footer from "@/components/Footer/page";
 import styles from "@/styles/home2026.module.css";
 import entry from "@/styles/homeEntry.module.css";
-import currentCatalog from "@/data/current-catalog-w50.json";
+import currentCatalog from "@/data/retail-inventory-w51.json";
 import {
   enrichProduct,
   approvedCatalogProducts,

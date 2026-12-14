@@ -36,8 +36,8 @@ const longNames = publicProducts.filter((product) => (product.producto || "").le
 const report = {
   recordsInCrud: all.length,
   publicProducts: publicProducts.length,
-  genericProductsPublic: publicProducts.filter(isGenericProduct).length,
-  internalProductsPublic: publicProducts.filter(isInternalCatalogProduct).length,
+  genericProductsPublic: publicProducts.filter(product => isGenericProduct(product)).length,
+  internalProductsPublic: publicProducts.filter(product => isInternalCatalogProduct(product)).length,
   suspectBrandCount: suspectBrands.length,
   suspectTermCount: suspectTerms.length,
   longNameCount: longNames.length,

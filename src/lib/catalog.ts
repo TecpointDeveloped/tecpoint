@@ -1,6 +1,7 @@
 import { Product } from "@/types/ProductTypes";
 import validatedCatalog from "@/data/validated-web-catalog.json";
 import currentCatalog from "@/data/current-catalog-w50.json";
+import retailW51 from "@/data/retail-inventory-w51.json";
 import approvedImages from "@/data/approved-product-images.json";
 import merryTecpointPrices from "@/data/merry-retail-prices.json";
 import merryTecpointPriceHolds from "@/data/merry-retail-price-holds.json";
@@ -147,6 +148,13 @@ const records = validatedCatalog.records as Record<string, ValidatedEntry>;
 const currentInventory = new Map(
   currentCatalog.records.map((item) => [String(item.sku).trim().toUpperCase(), item]),
 );
+type InventoryEntry = (typeof currentCatalog.records)[number] | (typeof retailW51.records)[number];
+const retailInventory = new Map<string, InventoryEntry>(
+  [...currentInventory].map(([sku, item]) => [sku, { ...item, stock: 0 }]),
+);
+for (const item of retailW51.records) {
+  retailInventory.set(item.sku, { ...currentInventory.get(item.sku), ...item });
+}
 
 export function normalizeText(value: string) {
   return value
@@ -169,7 +177,7 @@ const SEARCH_ALIASES: Array<[RegExp, string]> = [
   [/\b(cargador|cargadores|chargers?|carga)\b/g, " cargador "],
   [/\b(cabeza|cabezal|cubo|cubito|taco|bloque|adaptador de pared)\b/g, " cargador "],
   [/\b(lamina|laminas|vidrio|protector|proteccion|film)\b/g, " protector "],
-  [/\b(reloj inteligente|reloj|smart\s*watch|watch)\b/g, " smartwatch "],
+  [/\b(?:reloj(?:es)?(?: inteligentes?)?|smart\s*watch(?:es)?|watch(?:es)?|pulseras? inteligentes?|fitness trackers?)\b/g, " smartwatch "],
   [/\b(airpods?|airdop)\b/g, " audifono "],
   [/\b(usb\s*c|type c|tipo c|tipoc)\b/g, " usbc "],
   [/\b(inalambricos?|inalambricas?|wireless)\b/g, " inalambrico "],
@@ -208,25 +216,30 @@ function editDistance(left: string, right: string) {
 
 function tokenMatches(queryToken: string, candidateToken: string) {
   if (/\d/.test(queryToken) || /\d/.test(candidateToken)) return queryToken === candidateToken;
-  if (
-    queryToken.length >= 3 &&
-    candidateToken.length >= 3 &&
-    (candidateToken.includes(queryToken) || queryToken.includes(candidateToken))
-  ) {
-    return true;
-  }
-  if (queryToken.length < 4 || candidateToken.length < 4) return false;
-  const tolerance = queryToken.length >= 8 ? 2 : 1;
-  return editDistance(queryToken, candidateToken) <= tolerance;
+  if (queryToken === candidateToken || (queryToken.length >= 3 && candidateToken.startsWith(queryToken))) return true;
+  if (queryToken.length < 5 || candidateToken.length < 5 || Math.abs(queryToken.length - candidateToken.length) > 1) return false;
+  return editDistance(queryToken, candidateToken) <= 1;
 }
 
-export function matchesProductSearch(product: CatalogProduct, query: string) {
+const WATCH_ACCESSORY = /\b(?:protector(?:es)?|micas?|laminas?|nano\s*polimeros?|nano\s*shield|hidrogel|vidrios?|cargadores?|chargers?|cables?|correas?|straps?|case|cover|fundas?|display stand|estuches?)\b/;
+
+export function isRetailWatch(product: CatalogProduct) {
+  const record = getCurrentInventory(product.sku);
+  const category = normalizeText(record?.category || "");
+  if (/^(?:nanopolimero|vidrio templado|proteccion de pantalla|cobertores|empaque|merchandising)\b/.test(category)) return false;
+  const name = normalizeText([product.producto, record?.description].join(" ")).replace(/[^a-z0-9]+/g, " ");
+  if (WATCH_ACCESSORY.test(name)) return false;
+  return /\b(?:smart\s*watch(?:es)?|watch|reloj(?:es)?|fitness tracker|smart band|pulsera inteligente)\b/.test(name)
+    || category === "reloj inteligente";
+}
+
+export function scoreProductSearch(product: CatalogProduct, query: string) {
   const normalizedQuery = normalizeSearchText(query);
-  if (!normalizedQuery) return true;
+  if (!normalizedQuery) return 1;
   const compactIdentifier = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
   const identifier = compactIdentifier(query);
   if (/\d/.test(identifier) && [product.sku, product.extradata?.upc]
-    .some((code) => code && compactIdentifier(String(code)) === identifier)) return true;
+    .some((code) => code && compactIdentifier(String(code)) === identifier)) return 1000;
   const name = preferredProductName(product);
   const identity = normalizeText(name).replace(/[^a-z0-9]+/g, " ");
   const request = normalizeText(query).replace(/[^a-z0-9]+/g, " ");
@@ -234,33 +247,43 @@ export function matchesProductSearch(product: CatalogProduct, query: string) {
   const powerBank = /\b(?:power\s*banks?|baterias? (?:externas?|portatil(?:es)?)|cargador(?:es)? portatil(?:es)?)\b/;
   const screen = /\b(?:micas?|vidrios? templados?|protector(?:es)? de pantalla|screen protectors?|tempered glass)\b/;
   const screenProduct = /\b(?:vidrios?|micas?|laminas?|hidrogel|nanopolimero|screen protectors?|tempered glass|protector(?:es)? de pantalla)\b/;
-  if (powerBank.test(request) && !powerBank.test(identity)) return false;
+  if (powerBank.test(request) && !powerBank.test(identity)) return 0;
   if (screen.test(request) &&
-      (!screenProduct.test(identity) || /\b(?:forros?|fundas?|carcasas?|cases?|cobertores?|camaras?|lente|lens)\b/.test(identity))) return false;
+      (!screenProduct.test(identity) || /\b(?:forros?|fundas?|carcasas?|cases?|cobertores?|camaras?|lente|lens)\b/.test(identity))) return 0;
+  const watchQuery = normalizedQuery.split(" ").includes("smartwatch") && !WATCH_ACCESSORY.test(request);
+  if (watchQuery && !isRetailWatch(product)) return 0;
 
-  const haystack = normalizeSearchText(
+  const inventory = getCurrentInventory(product.sku);
+  const direct = normalizeSearchText([name, product.producto, inventory?.description, product.marca_producto?.marca].join(" "));
+  const supporting = normalizeSearchText(
     [
-      name,
       product.sku,
       product.descripcion,
       product.Subcategorias,
-      product.marca_producto?.marca,
+      inventory?.subcategory,
+      product.extradata?.upc,
       Array.isArray(product.extradata?.tags) ? product.extradata?.tags.join(" ") : product.extradata?.tags,
       Array.isArray(product.extradata?.searchAliases) ? product.extradata?.searchAliases.join(" ") : product.extradata?.searchAliases,
       ...(product.categorias || []),
     ].join(" "),
   );
 
-  if (` ${haystack} `.includes(` ${normalizedQuery} `)) return true;
-  const candidateTokens = [...new Set(haystack.split(" ").filter(Boolean))];
-  return normalizedQuery
-    .split(" ")
-    .filter(Boolean)
-    .every((queryToken) =>
-      candidateTokens.some((candidateToken) =>
-        tokenMatches(queryToken, candidateToken),
-      ),
-    );
+  const primaryTokens = new Set(direct.split(" "));
+  const secondaryTokens = new Set(supporting.split(" "));
+  let score = ` ${direct} `.includes(` ${normalizedQuery} `) ? 45 : 0;
+  for (const token of new Set(normalizedQuery.split(" "))) {
+    if (primaryTokens.has(token)) score += 16;
+    else if (watchQuery && token === "smartwatch") score += 12;
+    else if ([...primaryTokens].some(candidate => tokenMatches(token, candidate))) score += 8;
+    else if (secondaryTokens.has(token)) score += 4;
+    else if ([...secondaryTokens].some(candidate => tokenMatches(token, candidate))) score += 1;
+    else return 0;
+  }
+  return score;
+}
+
+export function matchesProductSearch(product: CatalogProduct, query: string) {
+  return scoreProductSearch(product, query) > 0;
 }
 
 export function productSearchTerms(product: CatalogProduct) {
@@ -312,8 +335,8 @@ export function getValidatedEntry(sku?: string) {
   return sku ? records[String(sku).trim()] : undefined;
 }
 
-export function getCurrentInventory(sku?: string) {
-  return sku ? currentInventory.get(String(sku).trim().toUpperCase()) : undefined;
+export function getCurrentInventory(sku?: string, retail = true) {
+  return sku ? (retail ? retailInventory : currentInventory).get(String(sku).trim().toUpperCase()) : undefined;
 }
 
 export type ProductPromotion = {
@@ -384,7 +407,7 @@ export function isNewProduct(product: Pick<Product, "fecha_agregado">, reference
 
 export function approvedCatalogProducts(includeMissingPrice = false, retail = true): Product[] {
   const imageMap = approvedImages as Record<string, string>;
-  return currentCatalog.records.flatMap((inventory) => {
+  return [...(retail ? retailInventory : currentInventory).values()].flatMap((inventory) => {
     const sku = String(inventory.sku || "").trim();
     if (!sku || (!includeMissingPrice && inventory.detailPrice <= 0)) {
       return [];
@@ -402,14 +425,14 @@ export function approvedCatalogProducts(includeMissingPrice = false, retail = tr
       categorias: [inventory.category],
       Subcategorias: inventory.subcategory,
       marca_producto: { marca: brand, logo: brandLogo(brand) },
-      precio: { detalle: inventory.detailPrice, mayoreo: inventory.bronzePrice },
+      precio: { detalle: inventory.detailPrice, mayoreo: "bronzePrice" in inventory ? inventory.bronzePrice : 0 },
       imagenes: approvedProductImages(sku, image),
       extradata: {
         upc: inventory.upc,
         stock: inventory.stock > 0,
         inventoryQuantity: inventory.stock,
         imagePending: !exactImage,
-        wholesaleEnabled: inventory.bronzePrice > 0,
+        wholesaleEnabled: "bronzePrice" in inventory && inventory.bronzePrice > 0,
         wholesaleCategory: inventory.category,
         ...("dozenPrice" in inventory && Number(inventory.dozenPrice) > 0
           ? { wholesaleDozenPrice: inventory.dozenPrice }
@@ -421,8 +444,8 @@ export function approvedCatalogProducts(includeMissingPrice = false, retail = tr
   });
 }
 
-export function isGenericProduct(product: CatalogProduct) {
-  const inventory = getCurrentInventory(product.sku);
+export function isGenericProduct(product: CatalogProduct, retail = true) {
+  const inventory = getCurrentInventory(product.sku, retail);
   return normalizeText(inventory?.brand || product.marca_producto?.marca || "") === "varios";
 }
 
@@ -443,7 +466,7 @@ export function preferredProductName(product: CatalogProduct, retail = true) {
     return "Soporte universal HOCO Flying para bicicleta y motocicleta";
   }
   const validatedName = getValidatedEntry(product.sku)?.name || "";
-  const inventoryName = getCurrentInventory(product.sku)?.description || "";
+  const inventoryName = getCurrentInventory(product.sku, retail)?.description || "";
   const source =
     /(?:\/\s*){2,}/.test(validatedName) && inventoryName
       ? inventoryName
@@ -510,8 +533,16 @@ function categoryByKeywords(product: CatalogProduct) {
   return "Smart Tech";
 }
 
-export function officialCategory(product: CatalogProduct) {
-  if (isGenericProduct(product)) return "Accesorios Genéricos";
+export function officialCategory(product: CatalogProduct, retail = true) {
+  if (isGenericProduct(product, retail)) return "Accesorios Genéricos";
+  if (retail) {
+    if (isRetailWatch(product)) return "Smart Tech";
+    const inventory = getCurrentInventory(product.sku);
+    const sourceCategory = normalizeText(inventory?.category || "");
+    if (/^(vidrio templado|nanopolimero|proteccion de pantalla)$/.test(sourceCategory)) return "Screen Protection";
+    if (sourceCategory === "cobertores") return "Smart Tech";
+    if (sourceCategory === "audio") return "Sound Essentials";
+  }
   return getValidatedEntry(product.sku)?.category || categoryByKeywords(product);
 }
 
@@ -584,16 +615,17 @@ export function enrichProduct<T extends CatalogProduct>(product: T, retail = tru
       ([key]) => key !== "createdAt" && key !== "updatedAt",
     ),
   ) as T;
-  const category = isInternalCatalogProduct(product)
+  const category = isInternalCatalogProduct(product, retail)
     ? String(product.categorias?.[0] || "Merchandising")
-    : officialCategory(product);
-  const inventory = getCurrentInventory(product.sku);
+    : officialCategory(product, retail);
+  const inventory = getCurrentInventory(product.sku, retail);
+  const bronzePrice = inventory && "bronzePrice" in inventory ? Number(inventory.bronzePrice) : undefined;
   const keepManualDetailPrice = hasCurrentManualPrice(product, "manualDetailPrice");
   const keepManualWholesalePrice = hasCurrentManualPrice(product, "manualWholesalePrice");
   const brand = canonicalBrandName(
     inventory?.brand || product.marca_producto?.marca,
   );
-  const displayBrand = isGenericProduct(product) ? "Genérico" : brand;
+  const displayBrand = isGenericProduct(product, retail) ? "Genérico" : brand;
   const auditSku = String(product.sku || "").trim().toUpperCase();
   const correction = retail ? retailCorrections[auditSku] : undefined;
   const verifiedRetailImage = retail ? auditedRetailImage(auditSku) : undefined;
@@ -635,7 +667,7 @@ export function enrichProduct<T extends CatalogProduct>(product: T, retail = tru
     marca_producto: {
       ...(product.marca_producto || {}),
       marca: displayBrand,
-      logo: isGenericProduct(product) ? "" : brandLogo(brand),
+      logo: isGenericProduct(product, retail) ? "" : brandLogo(brand),
     },
     precio: {
       ...(product.precio || {}),
@@ -643,8 +675,8 @@ export function enrichProduct<T extends CatalogProduct>(product: T, retail = tru
         ? product.precio?.detalle ?? inventory?.detailPrice ?? 0
         : inventory?.detailPrice ?? product.precio?.detalle ?? 0,
       mayoreo: keepManualWholesalePrice
-        ? product.precio?.mayoreo ?? inventory?.bronzePrice ?? 0
-        : inventory?.bronzePrice ?? product.precio?.mayoreo ?? 0,
+        ? product.precio?.mayoreo ?? bronzePrice ?? 0
+        : bronzePrice ?? product.precio?.mayoreo ?? 0,
     },
     extradata: {
       ...(product.extradata || {}),
@@ -657,7 +689,7 @@ export function enrichProduct<T extends CatalogProduct>(product: T, retail = tru
       inventoryQuantity: inventory?.stock ?? product.extradata?.inventoryQuantity,
       ...(genericMissingImage || hideLegacyImage ? { imagePending: true } : {}),
       wholesaleEnabled: product.extradata?.wholesaleEnabled ?? (inventory
-        ? inventory.stock > 0 && inventory.bronzePrice > 0
+        ? inventory.stock > 0 && (bronzePrice ?? 0) > 0
         : undefined),
       ...(
         Number(product.extradata?.wholesaleDozenPrice || 0) > 0
@@ -711,17 +743,17 @@ export function productQualityIssues(product: Product): ProductQualityIssue[] {
   return issues;
 }
 
-export function isPublicProduct(product: Product) {
+export function isPublicProduct(product: Product, retail = true) {
   return (
     productBlockingIssues(product).length === 0 &&
-    !isInternalCatalogProduct(product) &&
-    !isGenericProduct(product)
+    !isInternalCatalogProduct(product, retail) &&
+    !isGenericProduct(product, retail)
   );
 }
 
 /** Operational packaging, store displays and explicitly non-sellable SKUs stay in the CRUD only. */
-export function isInternalCatalogProduct(product: CatalogProduct) {
-  const inventory = getCurrentInventory(product.sku);
+export function isInternalCatalogProduct(product: CatalogProduct, retail = true) {
+  const inventory = getCurrentInventory(product.sku, retail);
   const category = normalizeText(inventory?.category || product.categorias?.[0] || "");
   const subcategory = normalizeText(inventory?.subcategory || product.Subcategorias || "");
   const sku = normalizeText(inventory?.sku || product.sku || "");
@@ -767,6 +799,6 @@ export function deduplicateProducts<T extends Product>(products: T[]) {
   return [...bySku.values()];
 }
 
-export function publicCatalog<T extends Product>(products: T[]) {
-  return deduplicateProducts(products).filter(isPublicProduct);
+export function publicCatalog<T extends Product>(products: T[], retail = true) {
+  return deduplicateProducts(products).filter(product => isPublicProduct(product, retail));
 }
