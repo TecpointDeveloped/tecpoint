@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import styles from "@/styles/marketingContent.module.css";
 
 export type MarketingAsset = {
@@ -90,10 +90,16 @@ export function HomepageBanner({ asset }: { asset?: MarketingAsset | null }) {
   );
 }
 
-export function HomepageBannerCarousel({ assets }: { assets: MarketingAsset[] }) {
-  const validAssets = assets.filter((asset) => Boolean(asset.imageUrl || asset.videoUrl));
+export function HomepageBannerCarousel({ assets, featured }: { assets: MarketingAsset[]; featured?: ReactNode }) {
+  const validAssets = [
+    ...(featured ? [{ id: "merry-tecpoint", title: "Merry TECPOINT" }] : []),
+    ...assets.filter((asset) => Boolean(asset.imageUrl || asset.videoUrl) && asset.id !== "merry-tecpoint"),
+  ] as MarketingAsset[];
   const [active, setActive] = useState(0);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
   const [inView, setInView] = useState(false);
   const carousel = useRef<HTMLElement>(null);
   const hasAssets = validAssets.length > 0;
@@ -106,20 +112,27 @@ export function HomepageBannerCarousel({ assets }: { assets: MarketingAsset[] })
   }, [hasAssets]);
 
   useEffect(() => {
-    if (validAssets.length < 2 || paused || !inView) return;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return;
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (validAssets.length < 2 || paused || hovered || focused || !inView || reducedMotion) return;
     const timer = window.setInterval(
       () => setActive((current) => (current + 1) % validAssets.length),
-      6500,
+      8000,
     );
     return () => window.clearInterval(timer);
-  }, [inView, paused, validAssets.length]);
+  }, [inView, paused, hovered, focused, reducedMotion, validAssets.length]);
 
   if (!validAssets.length) return null;
-  const asset = validAssets[active] || validAssets[0];
-  const previous = () => setActive((active - 1 + validAssets.length) % validAssets.length);
-  const next = () => setActive((active + 1) % validAssets.length);
+  const index = active % validAssets.length;
+  const asset = validAssets[index];
+  const previous = () => setActive((index - 1 + validAssets.length) % validAssets.length);
+  const next = () => setActive((index + 1) % validAssets.length);
   const artwork = (
     <span key={asset.id} className={styles.bannerScene}>
       <ResponsiveArtwork key={asset.id} asset={asset} />
@@ -141,12 +154,13 @@ export function HomepageBannerCarousel({ assets }: { assets: MarketingAsset[] })
         className={styles.carousel}
         aria-roledescription="carrusel"
         aria-label="Campañas TECPOINT"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onFocus={() => setPaused(true)}
-        onBlur={() => setPaused(false)}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={() => setFocused(true)}
+        onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}
       >
-      {asset.linkUrl ? (
+      <div className={styles.stage}>
+      {asset.id === "merry-tecpoint" ? featured : asset.linkUrl ? (
         <Link
           className={`${styles.banner} ${asset.artworkOnly ? styles.artworkOnly : ""} ${asset.id === "black-november-2026" ? styles.blackNovemberBanner : ""} ${asset.id === "foneng-nuevo-ingreso" ? styles.fonengBanner : ""}`}
           href={asset.linkUrl}
@@ -159,28 +173,34 @@ export function HomepageBannerCarousel({ assets }: { assets: MarketingAsset[] })
           {artwork}
         </div>
       )}
+      </div>
       {validAssets.length > 1 && (
-        <>
+        <div className={styles.controls}>
           <button className={`${styles.arrow} ${styles.previous}`} onClick={previous} aria-label="Banner anterior"><ChevronLeft aria-hidden="true" /></button>
-          <button className={`${styles.arrow} ${styles.next}`} onClick={next} aria-label="Banner siguiente"><ChevronRight aria-hidden="true" /></button>
-          <div className={styles.dots} aria-label={`Banner ${active + 1} de ${validAssets.length}`}>
-            {validAssets.map((item, index) => (
+          <div className={styles.dots} aria-label={`Banner ${index + 1} de ${validAssets.length}`}>
+            {validAssets.map((item, slide) => (
               <button
                 key={item.id}
-                className={index === active ? styles.activeDot : ""}
-                onClick={() => setActive(index)}
-                aria-label={`Mostrar banner ${index + 1}: ${item.title}`}
-                aria-current={index === active ? "true" : undefined}
+                className={slide === index ? styles.activeDot : ""}
+                onClick={() => setActive(slide)}
+                aria-label={`Mostrar banner ${slide + 1}: ${item.title}`}
+                aria-current={slide === index ? "true" : undefined}
               />
             ))}
           </div>
-        </>
+          <button className={`${styles.arrow} ${styles.next}`} onClick={next} aria-label="Banner siguiente"><ChevronRight aria-hidden="true" /></button>
+          {!reducedMotion && (
+            <button className={styles.arrow} onClick={() => setPaused(value => !value)} aria-label={paused ? "Reanudar carrusel" : "Pausar carrusel"}>
+              {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+            </button>
+          )}
+        </div>
       )}
       </section>
   );
 }
 
-export function LiveMarketingContent({ initialBanners, initialPromotion }: { initialBanners: MarketingAsset[]; initialPromotion?: MarketingAsset | null }) {
+export function LiveMarketingContent({ initialBanners, initialPromotion, featured }: { initialBanners: MarketingAsset[]; initialPromotion?: MarketingAsset | null; featured?: ReactNode }) {
   const [banners, setBanners] = useState(initialBanners);
   const [promotion, setPromotion] = useState(initialPromotion || null);
   const fonengBanner: MarketingAsset = {
@@ -205,7 +225,7 @@ export function LiveMarketingContent({ initialBanners, initialPromotion }: { ini
       .catch(() => undefined);
     return () => controller.abort();
   }, []);
-  return <><HomepageBannerCarousel assets={visibleBanners}/><FlashPromotion asset={promotion}/></>;
+  return <><HomepageBannerCarousel assets={visibleBanners} featured={featured}/><FlashPromotion asset={promotion}/></>;
 }
 
 export function FlashPromotion({ asset }: { asset?: MarketingAsset | null }) {
