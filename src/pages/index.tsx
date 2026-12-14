@@ -10,10 +10,11 @@ import Footer from "@/components/Footer/page";
 import styles from "@/styles/home2026.module.css";
 import entry from "@/styles/homeEntry.module.css";
 import currentCatalog from "@/data/retail-inventory-w51.json";
+import { getPublicRetailEditorial } from "@/lib/retailEditorial.server";
 import {
   enrichProduct,
   approvedCatalogProducts,
-  publicCatalog,
+  publicRetailEditorialCatalog,
   OFFICIAL_CATEGORIES,
   preferredProductSlug,
   isNewProduct,
@@ -89,7 +90,7 @@ function activeMarketingAssets(docs: Awaited<ReturnType<typeof getDocs>>["docs"]
 }
 
 export async function getServerSideProps({ res }: { res: { setHeader: (name: string, value: string) => void } }) {
-  res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=120");
+  res.setHeader("Cache-Control", "public, s-maxage=15, stale-while-revalidate=15");
   const productCollection = process.env.NEXT_PUBLIC_DATABASE_NAME;
   const [productDocs, bannerDocs, promotionDocs, settingsDoc] = await Promise.all([
     productCollection ? getDocs(collection(db, productCollection)) : null,
@@ -98,7 +99,8 @@ export async function getServerSideProps({ res }: { res: { setHeader: (name: str
     getDoc(doc(db, "site_settings", "general")).catch(() => null),
   ]);
 
-  const catalogProducts = publicCatalog([...(productDocs?.docs || []).map<Product>((doc) => {
+  const { contents } = await getPublicRetailEditorial();
+  const catalogProducts = publicRetailEditorialCatalog([...(productDocs?.docs || []).map<Product>((doc) => {
     const data = doc.data();
     return enrichProduct({
       id: doc.id,
@@ -107,7 +109,7 @@ export async function getServerSideProps({ res }: { res: { setHeader: (name: str
         ? data.fecha_agregado.toDate().toISOString()
         : null,
     } as Product);
-  }), ...approvedCatalogProducts()])
+  }), ...approvedCatalogProducts()], contents)
     .filter((product) =>
       currentCatalog.records.some(
         (item) => item.sku === String(product.sku || "").trim(),
@@ -468,7 +470,8 @@ export default function Home({
                       <span>-{promotion.percent}%</span>
                       <Image
                         src={imageFor(product)}
-                        alt={product.producto}
+                        alt={product.imagenes?.imagen_01?.alt || product.producto}
+                        unoptimized={Boolean(product.extradata?.retailEditorial)}
                         fill
                         sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 25vw"
                         onError={productImageFallback}
@@ -521,7 +524,8 @@ export default function Home({
                   ) : isNewProduct(product) ? <span>Nuevo</span> : index < 2 && <span>Selección</span>}
                   <Image
                     src={imageFor(product)}
-                    alt={product.producto}
+                    alt={product.imagenes?.imagen_01?.alt || product.producto}
+                    unoptimized={Boolean(product.extradata?.retailEditorial)}
                     fill
                     sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 25vw"
                     onError={productImageFallback}

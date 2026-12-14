@@ -1,6 +1,7 @@
 import { Product } from "@/types/ProductTypes";
 import validatedCatalog from "@/data/validated-web-catalog.json";
 import currentCatalog from "@/data/current-catalog-w50.json";
+import { applyRetailEditorials, type RetailEditorialMap } from "@/lib/retailEditorial";
 import retailW51 from "@/data/retail-inventory-w51.json";
 import approvedImages from "@/data/approved-product-images.json";
 import merryTecpointPrices from "@/data/merry-retail-prices.json";
@@ -254,7 +255,7 @@ export function scoreProductSearch(product: CatalogProduct, query: string) {
   if (watchQuery && !isRetailWatch(product)) return 0;
 
   const inventory = getCurrentInventory(product.sku);
-  const direct = normalizeSearchText([name, product.producto, inventory?.description, product.marca_producto?.marca].join(" "));
+  const direct = normalizeSearchText([name, product.producto, inventory?.description, product.marca_producto?.marca, product.extradata?.modelId].join(" "));
   const supporting = normalizeSearchText(
     [
       product.sku,
@@ -459,6 +460,7 @@ function cleanProductName(value: string) {
 }
 
 export function preferredProductName(product: CatalogProduct, retail = true) {
+  if (retail && product.extradata?.retailEditorial?.name) return product.extradata.retailEditorial.name;
   const sku = String(product.sku || "").trim().toUpperCase();
   const correction = retail ? retailCorrections[sku]?.name : undefined;
   if (correction) return correction;
@@ -476,6 +478,7 @@ export function preferredProductName(product: CatalogProduct, retail = true) {
 }
 
 export function preferredProductSlug(product: CatalogProduct, retail = true) {
+  if (retail && product.extradata?.retailEditorial?.slug) return product.extradata.retailEditorial.slug;
   const audited = retail ? auditedRetailSlug(String(product.sku || "")) : undefined;
   if (audited) return audited;
   const storedSlug = slugify(product.slug || "");
@@ -536,6 +539,7 @@ function categoryByKeywords(product: CatalogProduct) {
 export function officialCategory(product: CatalogProduct, retail = true) {
   if (isGenericProduct(product, retail)) return "Accesorios Genéricos";
   if (retail) {
+    if (product.extradata?.retailEditorial?.categories.length) return product.extradata.retailEditorial.categories[0];
     if (isRetailWatch(product)) return "Smart Tech";
     const inventory = getCurrentInventory(product.sku);
     const sourceCategory = normalizeText(inventory?.category || "");
@@ -745,6 +749,7 @@ export function productQualityIssues(product: Product): ProductQualityIssue[] {
 
 export function isPublicProduct(product: Product, retail = true) {
   return (
+    (!retail || product.extradata?.retailEditorial?.visible !== false) &&
     productBlockingIssues(product).length === 0 &&
     !isInternalCatalogProduct(product, retail) &&
     !isGenericProduct(product, retail)
@@ -801,4 +806,8 @@ export function deduplicateProducts<T extends Product>(products: T[]) {
 
 export function publicCatalog<T extends Product>(products: T[], retail = true) {
   return deduplicateProducts(products).filter(product => isPublicProduct(product, retail));
+}
+
+export function publicRetailEditorialCatalog(products: Product[], contents: RetailEditorialMap) {
+  return applyRetailEditorials(deduplicateProducts(products), contents).filter(product => isPublicProduct(product));
 }

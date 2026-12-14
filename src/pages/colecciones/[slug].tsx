@@ -1,4 +1,5 @@
 import Head from "next/head";
+import { getPublicRetailEditorial } from "@/lib/retailEditorial.server";
 import Image from "next/image";
 import Link from "next/link";
 import type { GetServerSideProps } from "next";
@@ -14,7 +15,7 @@ import {
   productPromotion,
   getCurrentInventory,
   preferredProductSlug,
-  publicCatalog,
+  publicRetailEditorialCatalog,
 } from "@/lib/catalog";
 import styles from "@/styles/collectionLanding.module.css";
 import type { Product } from "@/types/ProductTypes";
@@ -129,9 +130,9 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({
     const productsSnapshot = databaseName
       ? await getDocs(collection(db, databaseName))
       : null;
-    const all = productsSnapshot
-      ? publicCatalog([
-          ...productsSnapshot.docs.map((item) => {
+    const { contents } = await getPublicRetailEditorial();
+    const all = publicRetailEditorialCatalog([
+          ...(productsSnapshot?.docs || []).map((item) => {
             const value = item.data();
             return enrichProduct({
               id: item.id,
@@ -141,8 +142,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({
             } as Product);
           }),
           ...approvedCatalogProducts(),
-        ])
-      : [];
+        ], contents);
     const skus = new Set(campaign.productSkus.map(plain));
     const keywords = campaign.keywords.map(plain).filter(Boolean);
     const products = all
@@ -303,6 +303,7 @@ export default function CollectionLanding({ campaign, products }: Props) {
                   <div>
                     <Image
                       src={image(product)}
+                      unoptimized={Boolean(product.extradata?.retailEditorial)}
                       alt={product.producto}
                       width={520}
                       height={520}
