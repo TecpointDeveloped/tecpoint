@@ -2,12 +2,25 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Firestore } from "firebase-admin/firestore";
 import { approvedCatalogProducts, effectiveRetailPrice, isPublicProduct, preferredProductSlug, scoreProductSearch } from "../src/lib/catalog";
-import { applyRetailEditorial, editorialFromProduct, validateEditorial } from "../src/lib/retailEditorial";
+import { applyRetailEditorial, editorialFromProduct, legacySpecificationRows, validateEditorial } from "../src/lib/retailEditorial";
 import { readRetailEditorialImport } from "../src/lib/retailEditorialImport.server";
 import { saveRetailEditorial } from "../src/pages/api/admin/product-editor";
 
 const catalog = new Map(approvedCatalogProducts().map(product => [product.sku, product]));
 const hub = catalog.get("KR20121")!;
+test("los atributos antiguos de KR20121 se leen como filas y nunca como letras sueltas", () => {
+  const specs = legacySpecificationRows("Marca: Krieg\r\nModelo: KH-03\nConexión de entrada: USB-C y USB-A\nColor: Gris\ncolor: Repetido");
+  assert.deepEqual(specs, [
+    {label:"Marca",value:"Krieg"}, {label:"Modelo",value:"KH-03"},
+    {label:"Conexión de entrada",value:"USB-C y USB-A"}, {label:"Color",value:"Gris"},
+  ]);
+  assert.deepEqual(legacySpecificationRows({Puerto:"USB-C", Ranuras:2, Incompleto:{bad:true}}), [
+    {label:"Puerto",value:"USB-C"}, {label:"Ranuras",value:"2"},
+  ]);
+  assert.deepEqual(legacySpecificationRows("Compatible con USB-C"), [{label:"Detalles técnicos",value:"Compatible con USB-C"}]);
+  assert.deepEqual(editorialFromProduct({...hub,extradata:{...hub.extradata,especificaciones:"Color: Gris" as unknown as Record<string,string>}}).specifications, [{label:"Color",value:"Gris"}]);
+});
+
 const hubContent = validateEditorial({
   ...editorialFromProduct(hub), name:"Hub Krieg KH-03 de conectividad", slug:"Hub Krieg KH-03",
   description:"Conexión de periféricos y lectura de tarjetas", brand:"Krieg", model:"KH-03",

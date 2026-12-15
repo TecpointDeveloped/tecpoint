@@ -23,6 +23,34 @@ const list = (v: unknown, count = 30, max = 150) => Array.isArray(v)
 const rows = (v: unknown, count: number) => Array.isArray(v)
   ? v.filter((item): item is Record<string, unknown> => item !== null && typeof item === "object" && !Array.isArray(item)).slice(0, count) : [];
 
+const scalarText = (value: unknown, max: number) =>
+  typeof value === "number" && Number.isFinite(value) ? String(value) : clean(value, max);
+
+export function legacySpecificationRows(input: unknown): EditorialSpec[] {
+  const result: EditorialSpec[] = [];
+  const seen = new Set<string>();
+  const add = (rawLabel: unknown, rawValue: unknown) => {
+    const label = clean(rawLabel, 90);
+    const value = scalarText(rawValue, 750);
+    const key = label.toLowerCase();
+    if (!label || !value || seen.has(key) || result.length >= 60) return;
+    seen.add(key);
+    result.push({ label, value });
+  };
+  if (typeof input === "string") {
+    for (const line of input.split(/\r?\n/)) {
+      const separator = line.indexOf(":");
+      if (separator > 0) add(line.slice(0, separator), line.slice(separator + 1));
+    }
+    if (!result.length && input.trim()) add("Detalles técnicos", input);
+  } else if (Array.isArray(input)) {
+    for (const row of rows(input, 60)) add(row.label, row.value);
+  } else if (input && typeof input === "object") {
+    for (const [label, value] of Object.entries(input)) add(label, value);
+  }
+  return result;
+}
+
 function media(v: unknown, video = false): EditorialMedia[] {
   return rows(v, 15).map(item => {
     const url = clean(item.url, 1800);
@@ -67,14 +95,14 @@ export function validateEditorial(input: unknown, publish = false): RetailEditor
 
 export function editorialFromProduct(product: Product): RetailEditorial {
   return {
-    name: product.producto || "", brand: product.marca_producto?.marca || "", model: product.extradata?.modelId || "",
-    shortDescription: "", description: product.descripcion || "", categories: product.categorias || [],
-    subcategory: product.Subcategorias || "", tags: product.extradata?.tags || [],
-    aliases: Array.isArray(product.extradata?.searchAliases) ? product.extradata.searchAliases : String(product.extradata?.searchAliases || "").split(",").map(value => value.trim()).filter(Boolean),
-    features: [], compatibility: "", specifications: Object.entries(product.extradata?.especificaciones || {}).map(([label, value]) => ({ label, value })),
+    name: clean(product.producto, 250), brand: clean(product.marca_producto?.marca, 120), model: scalarText(product.extradata?.modelId, 120),
+    shortDescription: "", description: clean(product.descripcion, 8000), categories: list(product.categorias, 8),
+    subcategory: clean(product.Subcategorias, 120), tags: list(product.extradata?.tags),
+    aliases: list(typeof product.extradata?.searchAliases === "string" ? product.extradata.searchAliases.split(",") : product.extradata?.searchAliases),
+    features: [], compatibility: "", specifications: legacySpecificationRows(product.extradata?.especificaciones),
     benefits: [], showBenefits: true, automatic: true, visible: true,
-    images: Object.keys(product.imagenes || {}).sort().map(key => product.imagenes[key]).filter(item => item?.img).map(item => ({ url: item.img, alt: item.alt || "" })),
-    videos: [], seoTitle: "", seoDescription: "", slug: product.slug || "", relatedSkus: [],
+    images: Object.keys(product.imagenes || {}).sort().map(key => product.imagenes[key]).map(item => ({ url: clean(item?.img, 1800), alt: clean(item?.alt, 180) })).filter(item => item.url),
+    videos: [], seoTitle: "", seoDescription: "", slug: clean(product.slug, 180), relatedSkus: [],
   };
 }
 
