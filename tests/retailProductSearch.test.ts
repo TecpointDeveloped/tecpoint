@@ -26,7 +26,7 @@ test("watch searches find actual W51 watches without phone cases or internal dis
   }
   const exact = stocked.find(p => p.sku === "XO-30109")!;
   assert.equal(scoreProductSearch(exact, "XO30109"), 1000);
-  assert.equal(exact.extradata?.inventoryQuantity, 5);
+  assert.equal(exact.extradata?.inventoryQuantity, 15);
   assert.equal(exact.precio.detalle, 1420);
 });
 

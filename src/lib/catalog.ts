@@ -3,6 +3,7 @@ import validatedCatalog from "@/data/validated-web-catalog.json";
 import currentCatalog from "@/data/current-catalog-w50.json";
 import { applyRetailEditorials, type RetailEditorialMap } from "@/lib/retailEditorial";
 import retailW51 from "@/data/retail-inventory-w51.json";
+import retailBranches from "@/data/retail-branch-inventory.json";
 import approvedImages from "@/data/approved-product-images.json";
 import merryTecpointPrices from "@/data/merry-retail-prices.json";
 import merryTecpointPriceHolds from "@/data/merry-retail-price-holds.json";
@@ -155,6 +156,30 @@ const retailInventory = new Map<string, InventoryEntry>(
 );
 for (const item of retailW51.records) {
   retailInventory.set(item.sku, { ...currentInventory.get(item.sku), ...item });
+}
+// Each branch snapshot supplements Eliezer for retail only. It never replaces
+// an existing retail price or flows into the independent wholesale catalog.
+const branchBaseStock = new Map<string, number>();
+for (const point of retailBranches.records) {
+  const existing = retailInventory.get(point.sku);
+  branchBaseStock.set(point.sku, existing?.stock ?? 0);
+  if (existing?.detailPrice && existing.detailPrice > 0) {
+    retailInventory.set(point.sku, { ...existing, stock: existing.stock + point.stock });
+  } else if (typeof point.detailPrice === "number" && point.detailPrice > 0 && point.description && point.brand && point.slug) {
+    retailInventory.set(point.sku, {
+      ...existing,
+      sourceRow: existing?.sourceRow ?? 0,
+      sku: point.sku,
+      description: existing?.description || point.description,
+      brand: existing?.brand || point.brand,
+      category: existing?.category || "",
+      subcategory: existing?.subcategory || "",
+      upc: existing?.upc || point.upc || "",
+      slug: existing?.slug || point.slug,
+      stock: (existing?.stock ?? 0) + point.stock,
+      detailPrice: point.detailPrice,
+    });
+  }
 }
 
 export function normalizeText(value: string) {
@@ -370,7 +395,12 @@ export function productPromotion(product: CatalogProduct): ProductPromotion | nu
   const regular = Math.round(Number(product.precio?.detalle || 0) * 100);
   if (!Number.isSafeInteger(regular) || regular <= 0) return null;
   const htmlOffer = approved !== undefined;
-  if (!htmlOffer && !isRetailLiquidation(product)) return null;
+  // Importing stock must not activate or remove a previously configured price.
+  const originalStock = branchBaseStock.get(sku);
+  const previousLiquidation = originalStock === undefined
+    ? isRetailLiquidation(product)
+    : product.extradata?.stock !== false && (originalStock === 1 || originalStock === 2);
+  if (!htmlOffer && !previousLiquidation) return null;
   // Offers in the HTML always take precedence; the 15% is never stacked.
   const promotional = htmlOffer
     ? Math.min(approved, priceHolds[sku] ?? approved)
@@ -383,7 +413,7 @@ export function productPromotion(product: CatalogProduct): ProductPromotion | nu
     percent,
     regularPrice: regular / 100,
     promotionalPrice: promotional / 100,
-    label: htmlOffer ? "OFERTA MERRY TECPOINT" : "MERRY TECPOINT · ÚLTIMAS UNIDADES",
+    label: htmlOffer || !isRetailLiquidation(product) ? "OFERTA MERRY TECPOINT" : "MERRY TECPOINT · ÚLTIMAS UNIDADES",
   };
 }
 
