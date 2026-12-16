@@ -12,7 +12,7 @@ for (const file of ["current-catalog-w50", "retail-inventory-w51"]) {
 const tidy = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const branches = new Map();
 const branchStats = [];
-for (const [file, name] of [[carolina, "Plaza Carolina"], [viera, "Portal de Viera"]]) {
+for (const [file, name, key] of [[carolina, "Plaza Carolina", "carolina"], [viera, "Portal de Viera", "viera"]]) {
   const { rows, issues } = await read(file);
   assert.equal(issues.length, 0, `Extracción incompleta: ${name}`);
   assert(rows.length >= 800, `Reporte incompleto: ${name}`);
@@ -27,7 +27,7 @@ for (const [file, name] of [[carolina, "Plaza Carolina"], [viera, "Portal de Vie
   branchStats.push({ name, rows: rows.length, unique: unique.size, units: [...unique.values()].reduce((n,r)=>n+r.stock,0) });
   for (const [sku,row] of unique) {
     if (!row.stock) continue;
-    branches.set(sku, [...(branches.get(sku) ?? []), row]);
+    branches.set(sku, [...(branches.get(sku) ?? []), { ...row, point: key }]);
   }
 }
 const brandRules = [
@@ -61,8 +61,9 @@ for (const [sku, rows] of [...branches].sort(([a],[b])=>a.localeCompare(b,"en"))
     : !existing && new Set(rows.map(r=>tidy(r.description.replace(/\s+/g," ")).trim())).size > 1 ? "Descripciones distintas" : "";
   if(reason) { held.push({sku,stock,reason,description:desc}); continue; }
   if(existing?.detailPrice && prices.some(price=>price!==existing.detailPrice)) preservePrice++;
-  accepted.push(existing?.detailPrice ? {sku,stock} : {
-    sku, stock, detailPrice: prices[0], description: desc, brand, upc: rows.find(r=>r.upc)?.upc || "",
+  const points = rows.map(row=>row.point);
+  accepted.push(existing?.detailPrice ? {sku,stock,points} : {
+    sku, stock, points, detailPrice: prices[0], description: desc, brand, upc: rows.find(r=>r.upc)?.upc || "",
     slug: validated[sku]?.slug || tidy(`${desc}-${sku}`).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),
   });
 }

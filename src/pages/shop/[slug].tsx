@@ -16,6 +16,7 @@ import {
   BatteryCharging,
   Cable,
   Headphones,
+  MapPin,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -37,10 +38,12 @@ import { useSiteConfig, whatsappLink } from "@/lib/siteConfig";
 import { productImageFallback } from "@/lib/imageFallback";
 import { applyRetailEditorial, legacySpecificationRows, retailSkuKey, type RetailEditorialMap } from "@/lib/retailEditorial";
 import { getPublicRetailEditorial } from "@/lib/retailEditorial.server";
+import { retailAvailabilityPoints } from "@/lib/retailAvailability.server";
 
 interface ProductDetailProps {
   related?: Array<{ name: string; slug: string }>;
   product: Product | null;
+  availabilityPoints: string[];
   Banners: BannerInterface[]
   ghostekVariants?: Array<{ sku: string; slug: string; color: string; device: string; image: string }>;
 }
@@ -117,6 +120,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
       return isPublicProduct(item) ? [{ name: item.producto, slug: preferredProductSlug(item) }] : [];
     });
     return { props: { product, Banners: productBanner ? [productBanner] : [],
+      availabilityPoints: retailAvailabilityPoints(product.sku, product.extradata?.stock === true),
       ghostekVariants: ghostekVariantsFor(product, contents), related }, revalidate: 30 };
   };
   try {
@@ -146,7 +150,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
   }
 };
 
-const ProductDetail = ({ product, Banners, ghostekVariants = [], related = [] }: ProductDetailProps) => {
+const ProductDetail = ({ product, Banners, ghostekVariants = [], related = [], availabilityPoints = [] }: ProductDetailProps) => {
   const { mainWhatsApp } = useSiteConfig();
   const [isAddedToCart, setIsAddedToCart] = useState(false);
   const [quantity, setQuantity] = useState(1);
@@ -485,6 +489,23 @@ const ProductDetail = ({ product, Banners, ghostekVariants = [], related = [] }:
                   </div>
                 )}
               </span>
+
+              {availabilityPoints.length > 0 && (
+                <section aria-label="Disponibilidad por bodega" className="rounded-xl border border-gray-200 bg-gray-50 p-3">
+                  <h2 className="flex items-center gap-2 text-sm font-bold text-gray-900">
+                    <MapPin className="size-4 text-[#c8102e]" aria-hidden="true" />
+                    Disponible en
+                  </h2>
+                  <ul className="mt-2 flex flex-wrap gap-2">
+                    {availabilityPoints.map(point => (
+                      <li key={point} className="rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-semibold text-gray-800">
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-2 text-xs text-gray-600">Confirmá disponibilidad antes de visitar.</p>
+                </section>
+              )}
 
               <div className="flex gap-x-12 md:py-4">
                 <span className="flex flex-col gap-1">
