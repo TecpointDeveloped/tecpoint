@@ -31,6 +31,7 @@ import {
 } from "@/lib/catalog";
 import { RETAIL_CATEGORY_LABELS, RETAIL_WATCH_CATEGORY } from "@/lib/retailDiscovery";
 import { getPublicRetailEditorial } from "@/lib/retailEditorial.server";
+import { retailAvailabilityPoints } from "@/lib/retailAvailability.server";
 import shopStyles from "@/styles/shopHero2026.module.css";
 import blackNovemberStyles from "@/styles/retailBlackNovember.module.css";
 import { trackSearch, trackViewCategory } from "@/lib/tracking";
@@ -41,6 +42,7 @@ interface ShopProps {
   totalProducts: number;
   brands: string[];
   colors: string[];
+  availabilityBySku: Record<string, string[]>;
 }
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
@@ -138,6 +140,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     return {
       props: {
         products,
+        availabilityBySku: Object.fromEntries(products.map(product => [
+          product.sku, retailAvailabilityPoints(product.sku, product.extradata?.stock === true),
+        ])),
         totalProducts,
         brands,
         colors,
@@ -148,6 +153,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     return {
       props: {
         products: [],
+        availabilityBySku: {},
         totalProducts: 0,
         brands: [],
         colors: [],
@@ -156,7 +162,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   }
 }
 
-const Shop = ({ products = [], totalProducts = 0, brands = [], colors = [] }: ShopProps) => {
+const Shop = ({ products = [], totalProducts = 0, brands = [], colors = [], availabilityBySku = {} }: ShopProps) => {
   const router = useRouter();
   const { page, brand, search } = router.query;
   const [searchTerm, setSearchTerm] = useState((Array.isArray(search) ? search[0] : search) || "");
@@ -464,6 +470,11 @@ const Shop = ({ products = [], totalProducts = 0, brands = [], colors = [] }: Sh
                   <div>
                     <h2 className="text-[13px] md:text-[17px] font-semibold tracking-[-0.2px] leading-[1.35] break-words [overflow-wrap:anywhere]">{product.producto}</h2>
                     <p className="text-sm text-gray-500 mt-2">SKU: {product.sku}</p>
+                    {(availabilityBySku[product.sku]?.length ?? 0) > 0 && (
+                      <p className="mt-2 text-xs leading-relaxed text-gray-700">
+                        <strong>Disponible en:</strong> {availabilityBySku[product.sku].join(" · ")}
+                      </p>
+                    )}
                     {productColor(product) && (
                       <p className="text-xs text-[#cf2c28] mt-1 font-semibold">
                         Color: {productColor(product)}
