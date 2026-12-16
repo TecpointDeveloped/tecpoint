@@ -207,13 +207,15 @@
   .quickPaths a { font-size: 11px; }
   .promotion.promotion { width: calc(100% - 30px); margin-bottom: 15px; padding: 12px 9px; }
   .promotion > div:nth-child(2) > a { max-width: 120px; padding: 6px 9px; }
-  .christmasHero { height: auto; grid-template-rows: auto auto; }
-  .christmasHero .photo { margin: 0 12px 12px; aspect-ratio: auto; }
+  .christmasHero { grid-template-rows: auto minmax(0, 1fr); }
+  .christmasHero .photo {
+    margin: 0 12px 12px;
+    aspect-ratio: auto;
+    background: rgba(255, 255, 255, .065);
+  }
   .christmasHero .photo > img {
-    position: static !important;
-    display: block;
-    height: auto !important;
     object-fit: contain;
+    object-position: center;
   }
   .christmasHero .photo figcaption { right: 39px; }
   .festiveMotif svg:nth-child(1) { right: 13px; top: 12px; width: 23px; height: 23px; }
