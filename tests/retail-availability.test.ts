@@ -4,7 +4,7 @@ import { retailAvailabilityPoints } from "../src/lib/retailAvailability.server";
 import branches from "../src/data/retail-branch-inventory.json";
 
 test("publica únicamente las bodegas con stock del SKU exacto", () => {
-  assert.deepEqual(retailAvailabilityPoints(" bs-gscg-cl ", true), ["Inversiones Eliezer", "Plaza Carolina", "Portal de Viera"]);
+  assert.deepEqual(retailAvailabilityPoints(" bs-gscg-cl ", true), ["TECPOINT Los Andes", "Plaza Carolina", "Portal de Viera"]);
   assert.deepEqual(retailAvailabilityPoints("GHOLP014", true), ["Plaza Carolina", "Portal de Viera"]);
   assert.deepEqual(retailAvailabilityPoints("BS-GRHABK", true), ["Plaza Carolina"]);
   assert.deepEqual(retailAvailabilityPoints("BS-GSCG-CL", false), []);
