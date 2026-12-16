@@ -145,6 +145,11 @@ export function HomepageBannerCarousel({ assets, featured }: { assets: Marketing
           {asset.cta && <b>{asset.cta} →</b>}
         </span>
       )}
+      <span className={styles.mobileCaption}>
+        <strong>{asset.title}</strong>
+        {asset.subtitle ? <span>{asset.subtitle}</span> : asset.alt && asset.alt !== asset.title ? <span>{asset.alt}</span> : null}
+        {asset.linkUrl && <b>{asset.cta || "Ver campaña"} <span aria-hidden="true">→</span></b>}
+      </span>
     </span>
   );
 
@@ -159,7 +164,7 @@ export function HomepageBannerCarousel({ assets, featured }: { assets: Marketing
         onFocus={() => setFocused(true)}
         onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}
       >
-      <div className={styles.stage}>
+      <div className={`${styles.stage} ${asset.id !== "merry-tecpoint" ? styles.mediaStage : ""}`}>
       {asset.id === "merry-tecpoint" ? featured : asset.linkUrl ? (
         <Link
           className={`${styles.banner} ${asset.artworkOnly ? styles.artworkOnly : ""} ${asset.id === "black-november-2026" ? styles.blackNovemberBanner : ""} ${asset.id === "foneng-nuevo-ingreso" ? styles.fonengBanner : ""}`}
@@ -206,6 +211,7 @@ export function LiveMarketingContent({ initialBanners, initialPromotion, feature
   const fonengBanner: MarketingAsset = {
     id: "foneng-nuevo-ingreso",
     title: "FONENG: nueva marca en TECPOINT",
+    subtitle: "Power banks de carga rápida y diseño premium.",
     imageUrl: "/images/banners-current/foneng-nuevo-ingreso.webp",
     mobileImageUrl: "/images/banners-current/foneng-nuevo-ingreso.webp",
     linkUrl: "/shop?search=Foneng",
