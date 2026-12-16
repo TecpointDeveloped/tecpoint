@@ -76,26 +76,29 @@
 }
 @media (max-width: 760px) {
   .carousel { border-radius: 13px; }
-  .stage { height: auto; }
+  /* Reserve the same space for every slide, even before its artwork loads. */
+  .stage { height: clamp(22rem, 91vw, 26.5rem); }
   .controls .dots { max-width: min(100%, 460px); min-width: 0; }
-  .mediaStage { height: auto; background: #fff; }
-  .mediaStage > .banner { height: auto; background: #fff; }
-  .mediaStage .bannerScene { position: relative; inset: auto; animation: none; }
-  .mediaStage picture { display: block; }
+  .mediaStage > .banner { background: #fff; }
+  .mediaStage .bannerScene {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: stretch;
+    animation: none;
+  }
+  .mediaStage picture { position: relative; display: block; min-height: 0; }
   .mediaStage .artwork {
-    /* Next Image fill applies absolute sizing inline; use the actual art ratio here. */
-    position: static !important;
-    height: auto !important;
-    aspect-ratio: auto 2400 / 928;
+    min-height: 0;
     object-fit: contain;
     background: transparent !important;
   }
-  .mediaStage .artwork[poster] { aspect-ratio: auto; }
   .mediaStage .bannerShade, .mediaStage .bannerCopy { display: none; }
   .mediaStage .mobileCaption {
     display: grid;
     gap: 5px;
     padding: 14px 16px;
+    max-height: 11rem;
+    overflow-y: auto;
     color: #111817;
     background: #fff;
   }
