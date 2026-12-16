@@ -1,0 +1,5153 @@
+{
+  "snapshot": "2026-12-16",
+  "locations": [
+    "Plaza Carolina",
+    "Portal de Viera"
+  ],
+  "records": [
+    {
+      "sku": "AS-36387",
+      "stock": 3
+    },
+    {
+      "sku": "AS-36388",
+      "stock": 8
+    },
+    {
+      "sku": "AS-36389",
+      "stock": 6
+    },
+    {
+      "sku": "AS-36390",
+      "stock": 6
+    },
+    {
+      "sku": "AS-36391",
+      "stock": 4
+    },
+    {
+      "sku": "AS-36392",
+      "stock": 8
+    },
+    {
+      "sku": "AS-36393",
+      "stock": 8
+    },
+    {
+      "sku": "AS-36394",
+      "stock": 10
+    },
+    {
+      "sku": "AS-36395",
+      "stock": 10
+    },
+    {
+      "sku": "AS-36396",
+      "stock": 8
+    },
+    {
+      "sku": "AS-36399",
+      "stock": 6
+    },
+    {
+      "sku": "AS-36400",
+      "stock": 8
+    },
+    {
+      "sku": "AS-36401",
+      "stock": 4
+    },
+    {
+      "sku": "AS-36402",
+      "stock": 10
+    },
+    {
+      "sku": "AS-36403",
+      "stock": 10
+    },
+    {
+      "sku": "AS-36404",
+      "stock": 1,
+      "detailPrice": 485,
+      "description": "Samsung Car Fast Charger (15W) USB-C cable",
+      "brand": "Samsung",
+      "upc": "742990007897",
+      "slug": "samsung-car-fast-charger-15w-usb-c-cable-as-36404"
+    },
+    {
+      "sku": "AS-36408",
+      "stock": 8
+    },
+    {
+      "sku": "AS-36411",
+      "stock": 8
+    },
+    {
+      "sku": "AS-36412",
+      "stock": 2
+    },
+    {
+      "sku": "AS-36413",
+      "stock": 8
+    },
+    {
+      "sku": "AS-36414",
+      "stock": 6
+    },
+    {
+      "sku": "AS-36415",
+      "stock": 6
+    },
+    {
+      "sku": "AS-36416",
+      "stock": 8
+    },
+    {
+      "sku": "AS-36417",
+      "stock": 6
+    },
+    {
+      "sku": "AS-36418",
+      "stock": 8
+    },
+    {
+      "sku": "AS-36419",
+      "stock": 10
+    },
+    {
+      "sku": "AS-36422",
+      "stock": 1,
+      "detailPrice": 945,
+      "description": "Samsung Wireless Charger Pad Black",
+      "brand": "Samsung",
+      "upc": "742990023675",
+      "slug": "samsung-wireless-charger-pad-black-as-36422"
+    },
+    {
+      "sku": "AS-36423",
+      "stock": 2
+    },
+    {
+      "sku": "AS-36424",
+      "stock": 10
+    },
+    {
+      "sku": "AS-36425",
+      "stock": 8
+    },
+    {
+      "sku": "AS-36426",
+      "stock": 8
+    },
+    {
+      "sku": "AS-36427",
+      "stock": 8,
+      "detailPrice": 1850,
+      "description": "Apple Adapter Macbook 61W USB-C Power",
+      "brand": "Apple",
+      "upc": "742990025389",
+      "slug": "adaptador-apple-adaptador-original-para-macbook-de-61w-usb-c"
+    },
+    {
+      "sku": "AS-36428",
+      "stock": 6,
+      "detailPrice": 1950,
+      "description": "Apple Adapter Macbook 67W USB-C Power",
+      "brand": "Apple",
+      "upc": "742990025372",
+      "slug": "adaptador-apple-adaptador-original-para-macbook-de-67w-usb-c"
+    },
+    {
+      "sku": "AS-36429",
+      "stock": 4,
+      "detailPrice": 2450,
+      "description": "Apple Adapter Macbook 87W USB-C Power",
+      "brand": "Apple",
+      "upc": "742990025365",
+      "slug": "cargador-apple-rapido-87w"
+    },
+    {
+      "sku": "AS-36430",
+      "stock": 6
+    },
+    {
+      "sku": "AS-36431",
+      "stock": 1,
+      "detailPrice": 1030,
+      "description": "Apple Watch Magnetic Fast Charger to USB-C Cable (1 m)",
+      "brand": "Apple",
+      "upc": "742990025396",
+      "slug": "cargador-apple-magnetico-original-para-watch-de-cable-usb-c"
+    },
+    {
+      "sku": "AS-36432",
+      "stock": 1
+    },
+    {
+      "sku": "AS-36433",
+      "stock": 10
+    },
+    {
+      "sku": "AS-36434",
+      "stock": 4,
+      "detailPrice": 1395,
+      "description": "Samsung Adapter 65W USB-C Fast Charger Trio Black",
+      "brand": "Samsung",
+      "upc": "742990025433",
+      "slug": "adaptador-samsung-adaptador-original-de-65w-usb-c-trio"
+    },
+    {
+      "sku": "AS-36435",
+      "stock": 1
+    },
+    {
+      "sku": "AS-36436",
+      "stock": 8
+    },
+    {
+      "sku": "BS-ASZFL5C",
+      "stock": 1,
+      "detailPrice": 650,
+      "description": "XBase B-Air Samsung Z Flip 5 5G - Clear",
+      "brand": "XBase",
+      "upc": "810138341223",
+      "slug": "xbase-b-air-samsung-z-flip-5-5g-clear-bs-aszfl5c"
+    },
+    {
+      "sku": "BS-B15PRMA",
+      "stock": 4
+    },
+    {
+      "sku": "BS-B15PRMB",
+      "stock": 2
+    },
+    {
+      "sku": "BS-B15PRMM",
+      "stock": 4
+    },
+    {
+      "sku": "BS-B15PROA",
+      "stock": 4
+    },
+    {
+      "sku": "BS-B15PROB",
+      "stock": 6
+    },
+    {
+      "sku": "BS-B15PROM",
+      "stock": 4
+    },
+    {
+      "sku": "BS-B16BK",
+      "stock": 2
+    },
+    {
+      "sku": "BS-B16BL",
+      "stock": 1
+    },
+    {
+      "sku": "BS-B16EBL",
+      "stock": 1
+    },
+    {
+      "sku": "BS-B16PRMB",
+      "stock": 1
+    },
+    {
+      "sku": "BS-B16PROB",
+      "stock": 2
+    },
+    {
+      "sku": "BS-B17PRMA",
+      "stock": 4
+    },
+    {
+      "sku": "BS-B17PRMB",
+      "stock": 6
+    },
+    {
+      "sku": "BS-B17PROB",
+      "stock": 1
+    },
+    {
+      "sku": "BS-BC17PRMB",
+      "stock": 1
+    },
+    {
+      "sku": "BS-BCSS26UB",
+      "stock": 1
+    },
+    {
+      "sku": "BS-BSS24PB",
+      "stock": 1,
+      "detailPrice": 750,
+      "description": "XBase Boulder MagSafe Samsung S24 Plus - Black",
+      "brand": "XBase",
+      "upc": "810138341827",
+      "slug": "xbase-boulder-magsafe-samsung-s24-plus-black-bs-bss24pb"
+    },
+    {
+      "sku": "BS-BSS25UA",
+      "stock": 6,
+      "detailPrice": 950,
+      "description": "XBase Boulder MagSafe Samsung S25 Ultra - Blue",
+      "brand": "XBase",
+      "upc": "810138344439",
+      "slug": "xbase-boulder-magsafe-samsung-s25-ultra-blue-bs-bss25ua"
+    },
+    {
+      "sku": "BS-CK16CL",
+      "stock": 6
+    },
+    {
+      "sku": "BS-CK16PRM",
+      "stock": 6
+    },
+    {
+      "sku": "BS-CK16PRO",
+      "stock": 1,
+      "detailPrice": 675,
+      "description": "XBase Crystal Skin MagSafe Iphone 16 Pro  - Clear",
+      "brand": "XBase",
+      "upc": "810138343746",
+      "slug": "xbase-crystal-skin-magsafe-iphone-16-pro-clear-bs-ck16pro"
+    },
+    {
+      "sku": "BS-CKS26UC",
+      "stock": 6
+    },
+    {
+      "sku": "BS-CL17CL",
+      "stock": 6
+    },
+    {
+      "sku": "BS-CL17PCL",
+      "stock": 6
+    },
+    {
+      "sku": "BS-CL17PMCL",
+      "stock": 2
+    },
+    {
+      "sku": "BS-CS16PRM",
+      "stock": 6
+    },
+    {
+      "sku": "BS-CS16PRO",
+      "stock": 2,
+      "detailPrice": 675,
+      "description": "XBase Crystal Slim MagSafe Iphone 16 Pro  - Clear",
+      "brand": "XBase",
+      "upc": "810138343234",
+      "slug": "xbase-crystal-slim-magsafe-iphone-16-pro-clear-bs-cs16pro"
+    },
+    {
+      "sku": "BS-CSS23FC",
+      "stock": 4
+    },
+    {
+      "sku": "BS-CSS25UC",
+      "stock": 4
+    },
+    {
+      "sku": "BS-DH16EBK",
+      "stock": 4
+    },
+    {
+      "sku": "BS-DH16EBL",
+      "stock": 4
+    },
+    {
+      "sku": "BS-DH16PBK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-DH16PBL",
+      "stock": 6
+    },
+    {
+      "sku": "BS-DH16PK",
+      "stock": 1,
+      "detailPrice": 750,
+      "description": "XBase DuoHybrid iPhone 16 Pro - Pink",
+      "brand": "XBase",
+      "upc": "810138342589",
+      "slug": "xbase-duohybrid-iphone-16-pro-pink-bs-dh16pk"
+    },
+    {
+      "sku": "BS-DH16PMBK",
+      "stock": 4
+    },
+    {
+      "sku": "BS-DH16PMBL",
+      "stock": 6
+    },
+    {
+      "sku": "BS-DH16PMPK",
+      "stock": 2
+    },
+    {
+      "sku": "BS-DH17PMBL",
+      "stock": 2
+    },
+    {
+      "sku": "BS-DH17PMPK",
+      "stock": 4
+    },
+    {
+      "sku": "BS-DHK17C",
+      "stock": 6
+    },
+    {
+      "sku": "BS-DHK17PMC",
+      "stock": 8
+    },
+    {
+      "sku": "BS-DHK17PRC",
+      "stock": 6
+    },
+    {
+      "sku": "BS-DHKP17PMB",
+      "stock": 4
+    },
+    {
+      "sku": "BS-DHKPS26UB",
+      "stock": 6
+    },
+    {
+      "sku": "BS-DHKPS26UC",
+      "stock": 6
+    },
+    {
+      "sku": "BS-DHKS25UBK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-DHKS26UBK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-DHKS26UCL",
+      "stock": 2
+    },
+    {
+      "sku": "BS-DHP16PMSB",
+      "stock": 2
+    },
+    {
+      "sku": "BS-DHP16PSB",
+      "stock": 6
+    },
+    {
+      "sku": "BS-DHP16SB",
+      "stock": 6
+    },
+    {
+      "sku": "BS-DHP17PMSB",
+      "stock": 6
+    },
+    {
+      "sku": "BS-DHP17PSB",
+      "stock": 6
+    },
+    {
+      "sku": "BS-DHS25UBL",
+      "stock": 6
+    },
+    {
+      "sku": "BS-DHS25UPK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-DHS26UBL",
+      "stock": 6,
+      "detailPrice": 895,
+      "description": "XBase DuoHybrid Samsung S26 Ultra - Blue",
+      "brand": "XBASE",
+      "upc": "810138348031",
+      "slug": "forro-xbase-duohybrid-para-samsung-s26-ultra-en-color-azul"
+    },
+    {
+      "sku": "BS-DHS26UPK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-EFS26UBK",
+      "stock": 1,
+      "detailPrice": 1150,
+      "description": "XBase Exec Folio Wallet Magsafe Samsung S26 Ultra - Black",
+      "brand": "XBASE",
+      "upc": "810138348048",
+      "slug": "forro-xbase-tipo-wallet-con-magsafe-para-samsung-s26-ultra-en-color-negro"
+    },
+    {
+      "sku": "BS-FL102BK",
+      "stock": 8
+    },
+    {
+      "sku": "BS-FL109BK",
+      "stock": 1,
+      "detailPrice": 995,
+      "description": "XBase Folio Stand iPad Air 10.9\" 4th Gen 2020 - Black",
+      "brand": "XBase",
+      "upc": "814621015523",
+      "slug": "xbase-folio-stand-ipad-air-10-9-4th-gen-2020-black-bs-fl109bk"
+    },
+    {
+      "sku": "BS-FL11PRB",
+      "stock": 6
+    },
+    {
+      "sku": "BS-GRHABK",
+      "stock": 1,
+      "detailPrice": 375,
+      "description": "XBase Grip Stand HANDL MagSafe Compatible - Black Leather",
+      "brand": "XBase",
+      "upc": "811013036982",
+      "slug": "xbase-grip-stand-handl-magsafe-compatible-black-leather-bs-grhabk"
+    },
+    {
+      "sku": "BS-GSCG-BK",
+      "stock": 2
+    },
+    {
+      "sku": "BS-GSCG-CL",
+      "stock": 6
+    },
+    {
+      "sku": "BS-GSCG-WH",
+      "stock": 6
+    },
+    {
+      "sku": "BS-GSCGM-BK",
+      "stock": 8
+    },
+    {
+      "sku": "BS-HI13PMB",
+      "stock": 6,
+      "detailPrice": 795,
+      "description": "XBase ClipPro Combo IPhone 13 Pro Max (6.7) - Black",
+      "brand": "XBase",
+      "upc": "814621014205",
+      "slug": "xbase-clippro-combo-iphone-13-pro-max-6-7-black-bs-hi13pmb"
+    },
+    {
+      "sku": "BS-HI14PMB",
+      "stock": 6
+    },
+    {
+      "sku": "BS-HI14PRB",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L14PMBK",
+      "stock": 1,
+      "detailPrice": 765,
+      "description": "XBase Liquid Silicone MagSafe iPhone 14 Pro Max (6.7) -Black",
+      "brand": "XBase",
+      "upc": "814621016155",
+      "slug": "xbase-liquid-silicone-magsafe-iphone-14-pro-max-6-7-black-bs-l14pmbk"
+    },
+    {
+      "sku": "BS-L14PMBL",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L14PMPK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L15PMBK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L15PMGR",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L15PMPK",
+      "stock": 4,
+      "detailPrice": 765,
+      "description": "XBase Liquid Silicone MagSafe iPhone 15 Pro Max (6.7) - Pink",
+      "brand": "XBase",
+      "upc": "810138340561",
+      "slug": "xbase-liquid-silicone-magsafe-iphone-15-pro-max-6-7-pink-bs-l15pmpk"
+    },
+    {
+      "sku": "BS-L15PMPR",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L15PROB",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L15PROP",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L15PROR",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L16BK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L16EBK",
+      "stock": 4
+    },
+    {
+      "sku": "BS-L16EPK",
+      "stock": 4
+    },
+    {
+      "sku": "BS-L16PK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L16PROBK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L16PROMA",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L16PROMB",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L16PROMG",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L16PROMP",
+      "stock": 1,
+      "detailPrice": 895,
+      "description": "XBase Liquid Silicone MagSafe iPhone 16 Pro Max - Pink",
+      "brand": "XBase",
+      "upc": "810138343197",
+      "slug": "xbase-liquid-silicone-magsafe-iphone-16-pro-max-pink-bs-l16promp"
+    },
+    {
+      "sku": "BS-L16PROPK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L17BK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L17DG",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L17PK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L17PROBK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L17PRODG",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L17PROMBK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L17PROMPK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-L17PROPK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-LS26UBK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-LS26UBL",
+      "stock": 6
+    },
+    {
+      "sku": "BS-MI14PMP",
+      "stock": 6
+    },
+    {
+      "sku": "BS-MI14PRP",
+      "stock": 4,
+      "detailPrice": 650,
+      "description": "XBase Marble iPhone 14 Pro (6.1) - White/Pink",
+      "brand": "XBase",
+      "upc": "814621016308",
+      "slug": "xbase-marble-iphone-14-pro-6-1-white-pink-bs-mi14prp"
+    },
+    {
+      "sku": "BS-MI15PMA",
+      "stock": 6
+    },
+    {
+      "sku": "BS-MI15PMB",
+      "stock": 6
+    },
+    {
+      "sku": "BS-MI15PMC",
+      "stock": 6
+    },
+    {
+      "sku": "BS-MLG-BK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-MLG-CL",
+      "stock": 8
+    },
+    {
+      "sku": "BS-MLG-IR",
+      "stock": 6
+    },
+    {
+      "sku": "BS-PI14PMB",
+      "stock": 6
+    },
+    {
+      "sku": "BS-PI15PMB",
+      "stock": 6
+    },
+    {
+      "sku": "BS-PI16EBK",
+      "stock": 4
+    },
+    {
+      "sku": "BS-PI16EBL",
+      "stock": 4
+    },
+    {
+      "sku": "BS-PI16PB",
+      "stock": 6
+    },
+    {
+      "sku": "BS-PI16PMB",
+      "stock": 6
+    },
+    {
+      "sku": "BS-PI17BK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-PI17PA",
+      "stock": 6
+    },
+    {
+      "sku": "BS-PI17PB",
+      "stock": 6
+    },
+    {
+      "sku": "BS-PI17PMA",
+      "stock": 6
+    },
+    {
+      "sku": "BS-PI17PMB",
+      "stock": 4
+    },
+    {
+      "sku": "BS-PSS23FEB",
+      "stock": 6
+    },
+    {
+      "sku": "BS-PSS24FEA",
+      "stock": 6
+    },
+    {
+      "sku": "BS-PSS24FEB",
+      "stock": 1
+    },
+    {
+      "sku": "BS-PSS24PB",
+      "stock": 1,
+      "detailPrice": 825,
+      "description": "XBase ProTech MagSafe Samsung S24 Plus - Black",
+      "brand": "XBase",
+      "upc": "810138341537",
+      "slug": "xbase-protech-magsafe-samsung-s24-plus-black-bs-pss24pb"
+    },
+    {
+      "sku": "BS-PSS25UB",
+      "stock": 4,
+      "detailPrice": 895,
+      "description": "XBase ProTech MagSafe Samsung S25 Ultra - Black",
+      "brand": "XBASE",
+      "upc": "810138344644",
+      "slug": "forro-xbase-protech-con-magsafe-para-samsung-s25-ultra-en-color-negro"
+    },
+    {
+      "sku": "BS-PSS26UA",
+      "stock": 6
+    },
+    {
+      "sku": "BS-PSS26UB",
+      "stock": 6
+    },
+    {
+      "sku": "BS-S15PROC",
+      "stock": 6
+    },
+    {
+      "sku": "BS-S15PROR",
+      "stock": 6
+    },
+    {
+      "sku": "BS-S15PROW",
+      "stock": 6
+    },
+    {
+      "sku": "BS-S16EGS",
+      "stock": 4
+    },
+    {
+      "sku": "BS-S16EIR",
+      "stock": 4
+    },
+    {
+      "sku": "BS-S16ESL",
+      "stock": 4
+    },
+    {
+      "sku": "BS-S16ESS",
+      "stock": 4
+    },
+    {
+      "sku": "BS-S16GS",
+      "stock": 6
+    },
+    {
+      "sku": "BS-S16IR",
+      "stock": 6
+    },
+    {
+      "sku": "BS-S16PRMGS",
+      "stock": 6
+    },
+    {
+      "sku": "BS-S16PRMIR",
+      "stock": 6
+    },
+    {
+      "sku": "BS-S16PRMSS",
+      "stock": 6
+    },
+    {
+      "sku": "BS-S16PRMWG",
+      "stock": 6
+    },
+    {
+      "sku": "BS-S16PROGS",
+      "stock": 6
+    },
+    {
+      "sku": "BS-S16PROIR",
+      "stock": 6
+    },
+    {
+      "sku": "BS-S16PROSL",
+      "stock": 6
+    },
+    {
+      "sku": "BS-S16PROSS",
+      "stock": 6
+    },
+    {
+      "sku": "BS-S16PROWG",
+      "stock": 6
+    },
+    {
+      "sku": "BS-S16SS",
+      "stock": 6
+    },
+    {
+      "sku": "BS-S17IR",
+      "stock": 6
+    },
+    {
+      "sku": "BS-S17PRMGS",
+      "stock": 6
+    },
+    {
+      "sku": "BS-S17PRMIR",
+      "stock": 6
+    },
+    {
+      "sku": "BS-S17PRMWG",
+      "stock": 2
+    },
+    {
+      "sku": "BS-S17PROIR",
+      "stock": 6
+    },
+    {
+      "sku": "BS-S17PROSL",
+      "stock": 6
+    },
+    {
+      "sku": "BS-S17SL",
+      "stock": 1,
+      "detailPrice": 950,
+      "description": "XBase Sparkle MagSafe iPhone 17 (6.1) - Silver",
+      "brand": "XBASE",
+      "upc": "810138346600",
+      "slug": "forro-xbase-sparkle-con-magsafe-para-iphone-17-color-plateado"
+    },
+    {
+      "sku": "BS-S17SS",
+      "stock": 6
+    },
+    {
+      "sku": "BS-SS25UGS",
+      "stock": 6
+    },
+    {
+      "sku": "BS-SS25UIR",
+      "stock": 8
+    },
+    {
+      "sku": "BS-SS25USS",
+      "stock": 4
+    },
+    {
+      "sku": "BS-SS26UGS",
+      "stock": 1,
+      "detailPrice": 950,
+      "description": "XBase Sparkle MagSafe Samsung S26 Ultra - Gold Stripe",
+      "brand": "XBASE",
+      "upc": "810138348079",
+      "slug": "forro-xbase-sparkle-con-magsafe-para-samsung-s26-ultra-color-franja-dorada"
+    },
+    {
+      "sku": "BS-SS26UIR",
+      "stock": 6
+    },
+    {
+      "sku": "BS-SS26USS",
+      "stock": 6
+    },
+    {
+      "sku": "BS-U17PRMBK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-U17PRMBR",
+      "stock": 6
+    },
+    {
+      "sku": "BS-V14PRMB",
+      "stock": 6
+    },
+    {
+      "sku": "BS-V14PRMC",
+      "stock": 1,
+      "detailPrice": 850,
+      "description": "XBase Vegan Leather MagSafe iPhone 14 Pro Max (6.7) - Brown",
+      "brand": "XBase",
+      "upc": "814621016261",
+      "slug": "xbase-vegan-leather-magsafe-iphone-14-pro-max-6-7-brown-bs-v14prmc"
+    },
+    {
+      "sku": "BS-V15PRMC",
+      "stock": 2,
+      "detailPrice": 850,
+      "description": "XBase Vegan Leather MagSafe iPhone 15 Pro Max (6.7) - Brown",
+      "brand": "XBase",
+      "upc": "810138340721",
+      "slug": "xbase-vegan-leather-magsafe-iphone-15-pro-max-6-7-brown-bs-v15prmc"
+    },
+    {
+      "sku": "BS-V16PRBK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-V16PRBR",
+      "stock": 6
+    },
+    {
+      "sku": "BS-V16PRMBK",
+      "stock": 8
+    },
+    {
+      "sku": "BS-V16PRMBR",
+      "stock": 6
+    },
+    {
+      "sku": "BS-V17PRMBK",
+      "stock": 6
+    },
+    {
+      "sku": "BS-V17PRMBR",
+      "stock": 6
+    },
+    {
+      "sku": "CEL-BMOA1B",
+      "stock": 1,
+      "detailPrice": 2435,
+      "description": "Telefono Tigo BMobile Orion A1 64GB/4GB RAM Blue",
+      "brand": "BMobile",
+      "upc": "817342010266",
+      "slug": "telefono-tigo-bmobile-orion-a1-64gb-4gb-ram-blue-cel-bmoa1b"
+    },
+    {
+      "sku": "CEL-HOP10C",
+      "stock": 1,
+      "detailPrice": 3175,
+      "description": "Telefono Tigo Honor Play 10 64GB/3GB RAM Cyan",
+      "brand": "Honor",
+      "upc": "6936520877232",
+      "slug": "telefono-tigo-honor-play-10-64gb-3gb-ram-cyan-cel-hop10c"
+    },
+    {
+      "sku": "CEL-HOX7DC",
+      "stock": 1,
+      "detailPrice": 6355,
+      "description": "Telefono Tigo Honor X7d 256GB/8GB Dual  Ocean Cyan",
+      "brand": "Honor",
+      "upc": "6936520877461",
+      "slug": "telefono-tigo-honor-x7d-256gb-8gb-dual-ocean-cyan-cel-hox7dc"
+    },
+    {
+      "sku": "CEL-IH50IBK",
+      "stock": 1,
+      "detailPrice": 4500,
+      "description": "Telefono Infinix Hot 50i  X6531B 256GB / 8GB Ram Dual Sleek Black",
+      "brand": "Infinix",
+      "upc": "",
+      "slug": "telefono-infinix-hot-50i-x6531b-256gb-8gb-ram-dual-sleek-black-cel-ih50ibk"
+    },
+    {
+      "sku": "CEL-LB7LWH",
+      "stock": 1,
+      "detailPrice": 850,
+      "description": "Telefono Logic B7L 4G 2.4\" Dual White",
+      "brand": "Logic",
+      "upc": "810039955451",
+      "slug": "telefono-logic-b7l-4g-2-4-dual-white-cel-lb7lwh"
+    },
+    {
+      "sku": "CEL-LC10LGR",
+      "stock": 1,
+      "detailPrice": 1065,
+      "description": "Telefono Logic C10L 4G 2.4\" Dual Gray",
+      "brand": "Logic",
+      "upc": "810039955161",
+      "slug": "telefono-logic-c10l-4g-2-4-dual-gray-cel-lc10lgr"
+    },
+    {
+      "sku": "CEL-LZ8LBK",
+      "stock": 1,
+      "detailPrice": 1275,
+      "description": "Telefono Logic Flip Z8L 4G 2.4\" Dual Black",
+      "brand": "Logic",
+      "upc": "810039955574",
+      "slug": "telefono-logic-flip-z8l-4g-2-4-dual-black-cel-lz8lbk"
+    },
+    {
+      "sku": "CEL-RC75BK",
+      "stock": 1,
+      "detailPrice": 6750,
+      "description": "Telefono Realme C75 RMX3941 256GB / 8GB Ram Black",
+      "brand": "Realme",
+      "upc": "",
+      "slug": "telefono-realme-c75-rmx3941-256gb-8gb-ram-black-cel-rc75bk"
+    },
+    {
+      "sku": "CO-21586",
+      "stock": 1
+    },
+    {
+      "sku": "CO-21593",
+      "stock": 4,
+      "detailPrice": 1300,
+      "description": "Coast Linterna LED de Trabajo HX5R",
+      "brand": "Coast",
+      "upc": "015286215932",
+      "slug": "coast-linterna-led-de-trabajo-hx5r-co-21593"
+    },
+    {
+      "sku": "CO-21597",
+      "stock": 4
+    },
+    {
+      "sku": "CO-30194",
+      "stock": 6
+    },
+    {
+      "sku": "CO-30333",
+      "stock": 4
+    },
+    {
+      "sku": "CO-30342",
+      "stock": 1,
+      "detailPrice": 1395,
+      "description": "Coast Linterna LED XP6R de Baterias Recargables",
+      "brand": "Coast",
+      "upc": "015286303424",
+      "slug": "coast-linterna-led-xp6r-de-baterias-recargables-co-30342"
+    },
+    {
+      "sku": "CO-30369",
+      "stock": 1,
+      "detailPrice": 345,
+      "description": "Coast Navaja Double Lock DX126 con Cuchilla Remplazable",
+      "brand": "Coast",
+      "upc": "015286303691",
+      "slug": "coast-navaja-double-lock-dx126-con-cuchilla-remplazable-co-30369"
+    },
+    {
+      "sku": "CO-30950",
+      "stock": 4
+    },
+    {
+      "sku": "CO-30982",
+      "stock": 4
+    },
+    {
+      "sku": "CO-30985",
+      "stock": 4
+    },
+    {
+      "sku": "DK-3H200L",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3H400",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3H400L",
+      "stock": 3,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Honor 400 Lite (3 en 1)",
+      "brand": "Deken",
+      "upc": "742990033148",
+      "slug": "vidrio-templado-deken-honor-400-lite-3-en-1-dk-3h400l"
+    },
+    {
+      "sku": "DK-3H400P",
+      "stock": 3,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Honor 400 Pro (3 en 1)",
+      "brand": "DEKEN",
+      "upc": "742990035111",
+      "slug": "protector-de-pantalla-deken-3-en-1-para-honor-400-pro"
+    },
+    {
+      "sku": "DK-3H400S",
+      "stock": 3,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Honor 400 Smart (3 en 1)",
+      "brand": "DEKEN",
+      "upc": "742990035128",
+      "slug": "protector-de-pantalla-deken-3-en-1-para-honor-400-smart"
+    },
+    {
+      "sku": "DK-3H90L",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3HMG8L",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3HX5B",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3HX5C",
+      "stock": 3,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Honor X5c (3 en 1)",
+      "brand": "DEKEN",
+      "upc": "742990035173",
+      "slug": "protector-de-pantalla-deken-3-en-1-para-honor-x5c"
+    },
+    {
+      "sku": "DK-3HX5CP",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3HX5PL",
+      "stock": 3,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Honor X5 Plus (3 en 1)",
+      "brand": "DEKEN",
+      "upc": "742990035159",
+      "slug": "protector-de-pantalla-deken-3-en-1-para-honor-x5-plus"
+    },
+    {
+      "sku": "DK-3HX6C",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3HX7",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3HX7C",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3HX8",
+      "stock": 3,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Honor X8 (3 en 1)",
+      "brand": "DEKEN",
+      "upc": "742990035227",
+      "slug": "protector-de-pantalla-deken-3-en-1-para-honor-x8"
+    },
+    {
+      "sku": "DK-3HX8B",
+      "stock": 3,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Honor X8b (3 en 1)",
+      "brand": "DEKEN",
+      "upc": "742990035234",
+      "slug": "protector-de-pantalla-deken-3-en-1-para-honor-x8b"
+    },
+    {
+      "sku": "DK-3HX8C",
+      "stock": 3,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Honor X8c (3 en 1)",
+      "brand": "DEKEN",
+      "upc": "742990035241",
+      "slug": "protector-de-pantalla-deken-3-en-1-para-honor-x8c"
+    },
+    {
+      "sku": "DK-3IFGT20P",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3IFH11S",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3IFH40I",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3IP12",
+      "stock": 12
+    },
+    {
+      "sku": "DK-3IP12PM",
+      "stock": 10
+    },
+    {
+      "sku": "DK-3IP13",
+      "stock": 14
+    },
+    {
+      "sku": "DK-3IP13PM",
+      "stock": 12
+    },
+    {
+      "sku": "DK-3IP14",
+      "stock": 14
+    },
+    {
+      "sku": "DK-3IP14PM",
+      "stock": 6
+    },
+    {
+      "sku": "DK-3IP14PR",
+      "stock": 12
+    },
+    {
+      "sku": "DK-3IP15",
+      "stock": 10
+    },
+    {
+      "sku": "DK-3IP15PM",
+      "stock": 18
+    },
+    {
+      "sku": "DK-3IP16",
+      "stock": 12
+    },
+    {
+      "sku": "DK-3IP16PL",
+      "stock": 8
+    },
+    {
+      "sku": "DK-3IP16PR",
+      "stock": 12
+    },
+    {
+      "sku": "DK-3IP17",
+      "stock": 10
+    },
+    {
+      "sku": "DK-3IP17AR",
+      "stock": 12
+    },
+    {
+      "sku": "DK-3IP17PM",
+      "stock": 16
+    },
+    {
+      "sku": "DK-3IP17PR",
+      "stock": 16
+    },
+    {
+      "sku": "DK-3MOE15",
+      "stock": 2,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Motorola E15 (3 en 1)",
+      "brand": "DEKEN",
+      "upc": "742990035296",
+      "slug": "protector-de-pantalla-deken-3-en-1-para-motorola-e15"
+    },
+    {
+      "sku": "DK-3MOG04",
+      "stock": 3,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Motorola Moto G04 (3 en 1)",
+      "brand": "DEKEN",
+      "upc": "742990035319",
+      "slug": "protector-de-pantalla-deken-3-en-1-para-motorola-moto-g04"
+    },
+    {
+      "sku": "DK-3MOG05",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3MOG35",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3MOG54",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3MOG56",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3MOG72",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3MOG75",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3MOG84",
+      "stock": 3,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Motorola G84 (3 en 1)",
+      "brand": "DEKEN",
+      "upc": "742990021343",
+      "slug": "protector-de-pantalla-deken-3-en-1-para-motorola-g84"
+    },
+    {
+      "sku": "DK-3OPA80",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3OPR12F",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3OPR13",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3OPR13F",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3SMA05",
+      "stock": 3,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Samsung A05  (3 en 1)",
+      "brand": "DEKEN",
+      "upc": "742990033025",
+      "slug": "protector-de-pantalla-deken-3-en-1-para-samsung-a05"
+    },
+    {
+      "sku": "DK-3SMA05S",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3SMA06",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3SMA06S",
+      "stock": 3,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Samsung A06S  (3 en 1)",
+      "brand": "DEKEN",
+      "upc": "742990033087",
+      "slug": "protector-de-pantalla-deken-3-en-1-para-samsung-a06s"
+    },
+    {
+      "sku": "DK-3SMA07",
+      "stock": 3,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Samsung A07  (3 en 1)",
+      "brand": "DEKEN",
+      "upc": "742990033049",
+      "slug": "protector-de-pantalla-deken-3-en-1-para-samsung-a07"
+    },
+    {
+      "sku": "DK-3SMA15",
+      "stock": 3,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Samsung A15  (3 en 1)",
+      "brand": "DEKEN",
+      "upc": "742990033001",
+      "slug": "protector-de-pantalla-deken-3-en-1-para-samsung-a15"
+    },
+    {
+      "sku": "DK-3SMA17",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3SMA25",
+      "stock": 1
+    },
+    {
+      "sku": "DK-3SMA26",
+      "stock": 2,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Samsung A26  (3 en 1)",
+      "brand": "DEKEN",
+      "upc": "742990035371",
+      "slug": "protector-de-pantalla-deken-3-en-1-para-samsung-a26"
+    },
+    {
+      "sku": "DK-3SMA265",
+      "stock": 3,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Samsung A26 5G  (3 en 1)",
+      "brand": "DEKEN",
+      "upc": "742990032998",
+      "slug": "protector-de-pantalla-deken-3-en-1-para-samsung-a26-5g"
+    },
+    {
+      "sku": "DK-3SMA36",
+      "stock": 3,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Samsung A36  (3 en 1)",
+      "brand": "DEKEN",
+      "upc": "742990035388",
+      "slug": "protector-de-pantalla-deken-3-en-1-para-samsung-a36"
+    },
+    {
+      "sku": "DK-3SMA365",
+      "stock": 3,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Samsung A36 5G  (3 en 1)",
+      "brand": "DEKEN",
+      "upc": "742990032981",
+      "slug": "protector-de-pantalla-deken-3-en-1-para-samsung-a36-5g"
+    },
+    {
+      "sku": "DK-3SMA55",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3SMA56",
+      "stock": 3,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Samsung A56 (3 en 1)",
+      "brand": "DEKEN",
+      "upc": "742990035395",
+      "slug": "protector-de-pantalla-deken-3-en-1-para-samsung-a56"
+    },
+    {
+      "sku": "DK-3SMA565",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3SMA57",
+      "stock": 3,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Samsung A57  (3 en 1)",
+      "brand": "DEKEN",
+      "upc": "742990033124",
+      "slug": "protector-de-pantalla-deken-3-en-1-para-samsung-a57"
+    },
+    {
+      "sku": "DK-3SS23FE",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3SS24FE",
+      "stock": 3,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Samsung Galaxy S24 FE (3 en 1)",
+      "brand": "DEKEN",
+      "upc": "742990032950",
+      "slug": "protector-de-pantalla-deken-3-en-1-para-samsung-galaxy-s24-fe"
+    },
+    {
+      "sku": "DK-3SS25FE",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3SS25UPV",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3TECM30",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3XM13T",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3XM14T",
+      "stock": 3,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën Xiaomi 14T (3 en 1)",
+      "brand": "Deken",
+      "upc": "742990033162",
+      "slug": "vidrio-templado-deken-xiaomi-14t-3-en-1-dk-3xm14t"
+    },
+    {
+      "sku": "DK-3XRA2",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3XRA3",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3XRA5",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3XRN14",
+      "stock": 3
+    },
+    {
+      "sku": "DK-3ZTEA36",
+      "stock": 3,
+      "detailPrice": 250,
+      "description": "Vidrio Templado Dekën ZTE A36 (3 en 1)",
+      "brand": "DEKEN",
+      "upc": "742990035364",
+      "slug": "protector-de-pantalla-deken-3-en-1-para-zte-a36"
+    },
+    {
+      "sku": "DK-ABIP113D",
+      "stock": 8
+    },
+    {
+      "sku": "DK-ABIP11PR",
+      "stock": 6
+    },
+    {
+      "sku": "DK-ABIP11PRM",
+      "stock": 6
+    },
+    {
+      "sku": "DK-ABIP12PRM",
+      "stock": 8
+    },
+    {
+      "sku": "DK-ABIP12PRO",
+      "stock": 4,
+      "detailPrice": 525,
+      "description": "Vidrio Templado Dekën Antiblue Light Iphone 12 / 12 Pro 3D",
+      "brand": "Deken",
+      "upc": "742990013980",
+      "slug": "vidrio-templado-deken-antiblue-light-iphone-12-12-pro-3d-dk-abip12pro"
+    },
+    {
+      "sku": "DK-ABIP13PRM",
+      "stock": 8
+    },
+    {
+      "sku": "DK-ABIP143D",
+      "stock": 8
+    },
+    {
+      "sku": "DK-ABIP14MAX",
+      "stock": 8
+    },
+    {
+      "sku": "DK-ABIP14PRM",
+      "stock": 8
+    },
+    {
+      "sku": "DK-ABIP14PRO",
+      "stock": 8
+    },
+    {
+      "sku": "DK-ABIP153D",
+      "stock": 8
+    },
+    {
+      "sku": "DK-ABIP15PLS",
+      "stock": 8
+    },
+    {
+      "sku": "DK-ABIP15PRM",
+      "stock": 8
+    },
+    {
+      "sku": "DK-ABIP15PRO",
+      "stock": 10
+    },
+    {
+      "sku": "DK-C11GP",
+      "stock": 6,
+      "detailPrice": 150,
+      "description": "Vidrio Dëken para Camara de iPhone 11 - Graphite",
+      "brand": "Deken",
+      "upc": "742990017667",
+      "slug": "vidrio-deken-para-camara-de-iphone-11-graphite-dk-c11gp"
+    },
+    {
+      "sku": "DK-C11PMG",
+      "stock": 1,
+      "detailPrice": 150,
+      "description": "Vidrio Dëken para Camara de iPhone 11 Pro Max - Gold",
+      "brand": "Deken",
+      "upc": "742990017711",
+      "slug": "vidrio-deken-para-camara-de-iphone-11-pro-max-gold-dk-c11pmg"
+    },
+    {
+      "sku": "DK-C11PMGP",
+      "stock": 6
+    },
+    {
+      "sku": "DK-C11PMSV",
+      "stock": 6,
+      "detailPrice": 150,
+      "description": "Vidrio Dëken para Camara de iPhone 11 Pro Max - Silver",
+      "brand": "Deken",
+      "upc": "742990017728",
+      "slug": "vidrio-deken-para-camara-de-iphone-11-pro-max-silver-dk-c11pmsv"
+    },
+    {
+      "sku": "DK-C11PRG",
+      "stock": 14
+    },
+    {
+      "sku": "DK-C11PRGP",
+      "stock": 8
+    },
+    {
+      "sku": "DK-C11PRSV",
+      "stock": 8
+    },
+    {
+      "sku": "DK-C12GP",
+      "stock": 10,
+      "detailPrice": 150,
+      "description": "Vidrio Dëken para Camara de iPhone 12 - Graphite",
+      "brand": "Deken",
+      "upc": "742990017735",
+      "slug": "vidrio-deken-para-camara-de-iphone-12-graphite-dk-c12gp"
+    },
+    {
+      "sku": "DK-C12PMG",
+      "stock": 12
+    },
+    {
+      "sku": "DK-C12PMGP",
+      "stock": 10
+    },
+    {
+      "sku": "DK-C12PMSV",
+      "stock": 10
+    },
+    {
+      "sku": "DK-C12PRG",
+      "stock": 8
+    },
+    {
+      "sku": "DK-C12PRGP",
+      "stock": 6
+    },
+    {
+      "sku": "DK-C12PRSV",
+      "stock": 12
+    },
+    {
+      "sku": "DK-C13GP",
+      "stock": 6,
+      "detailPrice": 150,
+      "description": "Vidrio Dëken para Camara de iPhone 13 6.1 - Graphite",
+      "brand": "Deken",
+      "upc": "742990017803",
+      "slug": "vidrio-deken-para-camara-de-iphone-13-6-1-graphite-dk-c13gp"
+    },
+    {
+      "sku": "DK-C13PMG",
+      "stock": 8
+    },
+    {
+      "sku": "DK-C13PMGP",
+      "stock": 8
+    },
+    {
+      "sku": "DK-C13PMSV",
+      "stock": 8
+    },
+    {
+      "sku": "DK-C13PRG",
+      "stock": 6
+    },
+    {
+      "sku": "DK-C13PRGP",
+      "stock": 8
+    },
+    {
+      "sku": "DK-C13PRSV",
+      "stock": 6
+    },
+    {
+      "sku": "DK-C14PLG",
+      "stock": 8
+    },
+    {
+      "sku": "DK-C14PLGP",
+      "stock": 8
+    },
+    {
+      "sku": "DK-C14PLSV",
+      "stock": 8
+    },
+    {
+      "sku": "DK-C14PRGP",
+      "stock": 8
+    },
+    {
+      "sku": "DK-C14PRMG",
+      "stock": 8
+    },
+    {
+      "sku": "DK-C14PRSV",
+      "stock": 8
+    },
+    {
+      "sku": "DK-C15PLBK",
+      "stock": 20
+    },
+    {
+      "sku": "DK-C15PLLB",
+      "stock": 6
+    },
+    {
+      "sku": "DK-C15PLLG",
+      "stock": 8
+    },
+    {
+      "sku": "DK-C15PLLP",
+      "stock": 12
+    },
+    {
+      "sku": "DK-C15PLLY",
+      "stock": 12
+    },
+    {
+      "sku": "DK-C15PRBK",
+      "stock": 6
+    },
+    {
+      "sku": "DK-C15PRGD",
+      "stock": 10
+    },
+    {
+      "sku": "DK-C15PRST",
+      "stock": 10
+    },
+    {
+      "sku": "DK-C15PRSV",
+      "stock": 8
+    },
+    {
+      "sku": "DK-C16EBK",
+      "stock": 6
+    },
+    {
+      "sku": "DK-C16EGL",
+      "stock": 6
+    },
+    {
+      "sku": "DK-C16ESL",
+      "stock": 6
+    },
+    {
+      "sku": "DK-C16PLBK",
+      "stock": 6
+    },
+    {
+      "sku": "DK-C16PLSL",
+      "stock": 6
+    },
+    {
+      "sku": "DK-C17AGL",
+      "stock": 6
+    },
+    {
+      "sku": "DK-C17ASL",
+      "stock": 6
+    },
+    {
+      "sku": "DK-C17ATB",
+      "stock": 6
+    },
+    {
+      "sku": "DK-C17BK",
+      "stock": 8
+    },
+    {
+      "sku": "DK-C17LG",
+      "stock": 6
+    },
+    {
+      "sku": "DK-C17PRDB",
+      "stock": 8
+    },
+    {
+      "sku": "DK-C17PROR",
+      "stock": 8
+    },
+    {
+      "sku": "DK-C17PRSL",
+      "stock": 10
+    },
+    {
+      "sku": "DK-C17SL",
+      "stock": 6
+    },
+    {
+      "sku": "DK-C18PMDC",
+      "stock": 10
+    },
+    {
+      "sku": "DK-C18PMDG",
+      "stock": 8
+    },
+    {
+      "sku": "DK-C18PMLB",
+      "stock": 2
+    },
+    {
+      "sku": "DK-C18PMSL",
+      "stock": 10
+    },
+    {
+      "sku": "DK-CS22BK",
+      "stock": 18
+    },
+    {
+      "sku": "DK-CS22PLBK",
+      "stock": 16
+    },
+    {
+      "sku": "DK-CS22ULBK",
+      "stock": 8
+    },
+    {
+      "sku": "DK-CS22ULSV",
+      "stock": 10
+    },
+    {
+      "sku": "DK-CS23BK",
+      "stock": 10
+    },
+    {
+      "sku": "DK-CS23LV",
+      "stock": 10
+    },
+    {
+      "sku": "DK-CS23PLBK",
+      "stock": 10
+    },
+    {
+      "sku": "DK-CS23PLGR",
+      "stock": 8
+    },
+    {
+      "sku": "DK-CS23PLLV",
+      "stock": 12
+    },
+    {
+      "sku": "DK-CS23PLSV",
+      "stock": 10
+    },
+    {
+      "sku": "DK-CS23SV",
+      "stock": 6
+    },
+    {
+      "sku": "DK-CS23ULBK",
+      "stock": 6
+    },
+    {
+      "sku": "DK-CS23ULGR",
+      "stock": 10
+    },
+    {
+      "sku": "DK-CS23ULLV",
+      "stock": 8
+    },
+    {
+      "sku": "DK-CS23ULSV",
+      "stock": 6
+    },
+    {
+      "sku": "DK-CS24BK",
+      "stock": 10
+    },
+    {
+      "sku": "DK-CS24PLBK",
+      "stock": 10
+    },
+    {
+      "sku": "DK-CS24SV",
+      "stock": 10
+    },
+    {
+      "sku": "DK-CS24ULBK",
+      "stock": 2,
+      "detailPrice": 150,
+      "description": "Vidrio Dëken para Camara de Samsung S24 Ultra - Black",
+      "brand": "Deken",
+      "upc": "742990024757",
+      "slug": "vidrio-deken-para-camara-de-samsung-s24-ultra-black-dk-cs24ulbk"
+    },
+    {
+      "sku": "DK-CS26ULBK",
+      "stock": 8
+    },
+    {
+      "sku": "DK-CS26ULBL",
+      "stock": 6
+    },
+    {
+      "sku": "DK-CS26ULPR",
+      "stock": 6
+    },
+    {
+      "sku": "DK-CS26ULSL",
+      "stock": 6
+    },
+    {
+      "sku": "DK-CSZFL3BK",
+      "stock": 8
+    },
+    {
+      "sku": "DK-CSZFL4BK",
+      "stock": 8
+    },
+    {
+      "sku": "DK-CSZFL5BK",
+      "stock": 6
+    },
+    {
+      "sku": "DK-CSZFL5G",
+      "stock": 6
+    },
+    {
+      "sku": "DK-CSZFL5SV",
+      "stock": 6
+    },
+    {
+      "sku": "DK-CSZFO3BK",
+      "stock": 8
+    },
+    {
+      "sku": "DK-CSZFO4BK",
+      "stock": 8
+    },
+    {
+      "sku": "DK-CSZFO5BK",
+      "stock": 6
+    },
+    {
+      "sku": "DK-CSZFO5G",
+      "stock": 6
+    },
+    {
+      "sku": "DK-CSZFO5SV",
+      "stock": 6
+    },
+    {
+      "sku": "DK-HNM5",
+      "stock": 10
+    },
+    {
+      "sku": "DK-HWN10",
+      "stock": 3
+    },
+    {
+      "sku": "DK-IP123D",
+      "stock": 8
+    },
+    {
+      "sku": "DK-IP12MIN",
+      "stock": 1
+    },
+    {
+      "sku": "DK-IP12PRM",
+      "stock": 8
+    },
+    {
+      "sku": "DK-IP12PRO",
+      "stock": 8
+    },
+    {
+      "sku": "DK-IP133D",
+      "stock": 10
+    },
+    {
+      "sku": "DK-IP13MIN",
+      "stock": 1
+    },
+    {
+      "sku": "DK-IP13PRM",
+      "stock": 6
+    },
+    {
+      "sku": "DK-IP13PRO",
+      "stock": 10
+    },
+    {
+      "sku": "DK-IP143D",
+      "stock": 8
+    },
+    {
+      "sku": "DK-IP14MAX",
+      "stock": 8
+    },
+    {
+      "sku": "DK-IP14PRM",
+      "stock": 12
+    },
+    {
+      "sku": "DK-IP14PRO",
+      "stock": 6
+    },
+    {
+      "sku": "DK-IP153D",
+      "stock": 8
+    },
+    {
+      "sku": "DK-IP15PLS",
+      "stock": 8
+    },
+    {
+      "sku": "DK-IP15PRM",
+      "stock": 12
+    },
+    {
+      "sku": "DK-IP15PRO",
+      "stock": 10
+    },
+    {
+      "sku": "DK-IP163D",
+      "stock": 10
+    },
+    {
+      "sku": "DK-IP16PRM",
+      "stock": 8
+    },
+    {
+      "sku": "DK-IP16PRO",
+      "stock": 10
+    },
+    {
+      "sku": "DK-IP173D",
+      "stock": 8
+    },
+    {
+      "sku": "DK-IP17A3D",
+      "stock": 8
+    },
+    {
+      "sku": "DK-IP17PRM",
+      "stock": 2
+    },
+    {
+      "sku": "DK-IP17PRO",
+      "stock": 12
+    },
+    {
+      "sku": "DK-IPHXR",
+      "stock": 1
+    },
+    {
+      "sku": "DK-IXIM3",
+      "stock": 8
+    },
+    {
+      "sku": "DK-IXIPR3",
+      "stock": 8
+    },
+    {
+      "sku": "DK-NAW38",
+      "stock": 8
+    },
+    {
+      "sku": "DK-NAW40",
+      "stock": 1
+    },
+    {
+      "sku": "DK-NAW42",
+      "stock": 8
+    },
+    {
+      "sku": "DK-NAW44",
+      "stock": 8
+    },
+    {
+      "sku": "DK-NAWS741",
+      "stock": 8
+    },
+    {
+      "sku": "DK-NAWS745",
+      "stock": 8
+    },
+    {
+      "sku": "DK-NAWS841",
+      "stock": 6
+    },
+    {
+      "sku": "DK-NAWS845",
+      "stock": 6
+    },
+    {
+      "sku": "DK-NAWS849",
+      "stock": 6
+    },
+    {
+      "sku": "DK-NHWB7",
+      "stock": 1
+    },
+    {
+      "sku": "DK-NHWFT2",
+      "stock": 2
+    },
+    {
+      "sku": "DK-NHWGT42",
+      "stock": 1
+    },
+    {
+      "sku": "DK-NHWGT46",
+      "stock": 2
+    },
+    {
+      "sku": "DK-NMAW38",
+      "stock": 8
+    },
+    {
+      "sku": "DK-NMAW40",
+      "stock": 4
+    },
+    {
+      "sku": "DK-NMAW42",
+      "stock": 8
+    },
+    {
+      "sku": "DK-NMAW44",
+      "stock": 8
+    },
+    {
+      "sku": "DK-NMAWS741",
+      "stock": 8
+    },
+    {
+      "sku": "DK-NMAWS745",
+      "stock": 6
+    },
+    {
+      "sku": "DK-NMAWS841",
+      "stock": 8
+    },
+    {
+      "sku": "DK-NMAWS845",
+      "stock": 6
+    },
+    {
+      "sku": "DK-NMAWS849",
+      "stock": 8
+    },
+    {
+      "sku": "DK-NSW341",
+      "stock": 8
+    },
+    {
+      "sku": "DK-NSW345",
+      "stock": 10
+    },
+    {
+      "sku": "DK-NSW440",
+      "stock": 12
+    },
+    {
+      "sku": "DK-NSW442",
+      "stock": 10
+    },
+    {
+      "sku": "DK-NSW444",
+      "stock": 8
+    },
+    {
+      "sku": "DK-NSW446",
+      "stock": 10
+    },
+    {
+      "sku": "DK-NSW540",
+      "stock": 10
+    },
+    {
+      "sku": "DK-NSW544",
+      "stock": 3
+    },
+    {
+      "sku": "DK-NSW5PR45",
+      "stock": 12
+    },
+    {
+      "sku": "DK-NXMW2L",
+      "stock": 8
+    },
+    {
+      "sku": "DK-NXMWS1A",
+      "stock": 2
+    },
+    {
+      "sku": "DK-NXRB2",
+      "stock": 4
+    },
+    {
+      "sku": "DK-NXRB7",
+      "stock": 2
+    },
+    {
+      "sku": "DK-NXRB7P",
+      "stock": 2
+    },
+    {
+      "sku": "DK-PVIP113D",
+      "stock": 6
+    },
+    {
+      "sku": "DK-PVIP11PR",
+      "stock": 8
+    },
+    {
+      "sku": "DK-PVIP11PRM",
+      "stock": 8
+    },
+    {
+      "sku": "DK-PVIP12PRM",
+      "stock": 8
+    },
+    {
+      "sku": "DK-PVIP13PRM",
+      "stock": 14
+    },
+    {
+      "sku": "DK-PVIP13PRO",
+      "stock": 1,
+      "detailPrice": 650,
+      "description": "Vidrio Templado Dekën  Privacy Iphone 13 / 13 Pro 3D",
+      "brand": "DEKEN",
+      "upc": "742990014079",
+      "slug": "protector-de-pantalla-deken-deken-con-privacidad-3d-para-iphone-13-13-pro"
+    },
+    {
+      "sku": "DK-PVIP143D",
+      "stock": 8
+    },
+    {
+      "sku": "DK-PVIP14MAX",
+      "stock": 8
+    },
+    {
+      "sku": "DK-PVIP14PRO",
+      "stock": 12
+    },
+    {
+      "sku": "DK-PVIP153D",
+      "stock": 8
+    },
+    {
+      "sku": "DK-PVIP15PLS",
+      "stock": 12
+    },
+    {
+      "sku": "DK-PVIP15PRM",
+      "stock": 16
+    },
+    {
+      "sku": "DK-PVIP15PRO",
+      "stock": 10
+    },
+    {
+      "sku": "DK-PVIP163D",
+      "stock": 14
+    },
+    {
+      "sku": "DK-PVIP16PRM",
+      "stock": 14
+    },
+    {
+      "sku": "DK-PVIP16PRO",
+      "stock": 8
+    },
+    {
+      "sku": "DK-PVIP17PRM",
+      "stock": 14
+    },
+    {
+      "sku": "DK-PVIP17PRO",
+      "stock": 12
+    },
+    {
+      "sku": "DK-PVIP18PRM",
+      "stock": 12
+    },
+    {
+      "sku": "DK-PVSS23FE",
+      "stock": 8
+    },
+    {
+      "sku": "DK-PVSS24FE",
+      "stock": 8
+    },
+    {
+      "sku": "DK-PVSS24U",
+      "stock": 8
+    },
+    {
+      "sku": "DK-PVSS25E",
+      "stock": 6
+    },
+    {
+      "sku": "DK-PVSS25P",
+      "stock": 8
+    },
+    {
+      "sku": "DK-PVSS25U",
+      "stock": 8
+    },
+    {
+      "sku": "DK-PVSS26",
+      "stock": 8
+    },
+    {
+      "sku": "DK-PVSS26U",
+      "stock": 8
+    },
+    {
+      "sku": "DK-S20UG",
+      "stock": 2
+    },
+    {
+      "sku": "DK-S21PG",
+      "stock": 2
+    },
+    {
+      "sku": "DK-S22PG",
+      "stock": 1
+    },
+    {
+      "sku": "DK-S22UG",
+      "stock": 1,
+      "detailPrice": 525,
+      "description": "Vidrio Templado Dekën Samsung S22 Ultra FG 3D",
+      "brand": "Deken",
+      "upc": "742990014550",
+      "slug": "vidrio-templado-deken-samsung-s22-ultra-fg-3d-dk-s22ug"
+    },
+    {
+      "sku": "DK-S23FEUG",
+      "stock": 6
+    },
+    {
+      "sku": "DK-S24FEUG",
+      "stock": 8
+    },
+    {
+      "sku": "DK-S24FG",
+      "stock": 6
+    },
+    {
+      "sku": "DK-S24FPUG",
+      "stock": 6
+    },
+    {
+      "sku": "DK-S24FUG",
+      "stock": 6
+    },
+    {
+      "sku": "DK-S24FUUG",
+      "stock": 10
+    },
+    {
+      "sku": "DK-S24PG",
+      "stock": 8
+    },
+    {
+      "sku": "DK-S25EG",
+      "stock": 6
+    },
+    {
+      "sku": "DK-S25PG",
+      "stock": 6
+    },
+    {
+      "sku": "DK-S25UG",
+      "stock": 12
+    },
+    {
+      "sku": "DK-S26G",
+      "stock": 8
+    },
+    {
+      "sku": "DK-S26UG",
+      "stock": 10
+    },
+    {
+      "sku": "DK-SN20UG",
+      "stock": 2
+    },
+    {
+      "sku": "DK-UHONX7",
+      "stock": 5
+    },
+    {
+      "sku": "DK-UIP10",
+      "stock": 5
+    },
+    {
+      "sku": "DK-UIP102",
+      "stock": 5
+    },
+    {
+      "sku": "DK-UIPAI2",
+      "stock": 16
+    },
+    {
+      "sku": "DK-UIPAI3",
+      "stock": 5,
+      "detailPrice": 325,
+      "description": "Vidrio Templado Tablet TG Dekën iPad Air 3 2019 10.5\"",
+      "brand": "Deken",
+      "upc": "742990018695",
+      "slug": "vidrio-templado-tablet-tg-deken-ipad-air-3-2019-10-5-dk-uipai3"
+    },
+    {
+      "sku": "DK-UIPAI4",
+      "stock": 10
+    },
+    {
+      "sku": "DK-UIPAI5",
+      "stock": 10,
+      "detailPrice": 325,
+      "description": "Vidrio Templado Tablet TG Dekën iPad Air 5 10.9\"\" 2020",
+      "brand": "Deken",
+      "upc": "742990018725",
+      "slug": "vidrio-templado-tablet-tg-deken-ipad-air-5-10-9-2020-dk-uipai5"
+    },
+    {
+      "sku": "DK-UIPDM3",
+      "stock": 5
+    },
+    {
+      "sku": "DK-UIPDM4",
+      "stock": 5,
+      "detailPrice": 220,
+      "description": "Vidrio Templado Tablet TG Dekën Ipad Mini 4",
+      "brand": "Deken",
+      "upc": "742990013751",
+      "slug": "vidrio-templado-tablet-tg-deken-ipad-mini-4-dk-uipdm4"
+    },
+    {
+      "sku": "DK-UIPDM5",
+      "stock": 5
+    },
+    {
+      "sku": "DK-UIPDM6",
+      "stock": 5
+    },
+    {
+      "sku": "DK-UIPR10",
+      "stock": 10
+    },
+    {
+      "sku": "DK-UIPR11",
+      "stock": 8
+    },
+    {
+      "sku": "DK-UIPR97",
+      "stock": 3
+    },
+    {
+      "sku": "DK-UIPRN129",
+      "stock": 12
+    },
+    {
+      "sku": "DK-UIPRO129",
+      "stock": 1
+    },
+    {
+      "sku": "DK-ULM10",
+      "stock": 5
+    },
+    {
+      "sku": "DK-UNITB8¨",
+      "stock": 1
+    },
+    {
+      "sku": "DK-UNITB9¨",
+      "stock": 5
+    },
+    {
+      "sku": "DK-USTA7104",
+      "stock": 5
+    },
+    {
+      "sku": "DK-USTA7L8",
+      "stock": 1
+    },
+    {
+      "sku": "DK-USTA8021",
+      "stock": 10
+    },
+    {
+      "sku": "DK-USTA9",
+      "stock": 5,
+      "detailPrice": 300,
+      "description": "Vidrio Templado Tablet TG Dekën Samsung Tab A9 / 8''",
+      "brand": "Deken",
+      "upc": "742990023743",
+      "slug": "vidrio-templado-tablet-tg-deken-samsung-tab-a9-8-dk-usta9"
+    },
+    {
+      "sku": "DK-USTA9+",
+      "stock": 5
+    },
+    {
+      "sku": "DK-USTBS7",
+      "stock": 2
+    },
+    {
+      "sku": "DK-USTBS7F",
+      "stock": 16,
+      "detailPrice": 490,
+      "description": "Vidrio Templado Tablet TG Dekën Samsung TAB S7 FE 12.4¨ / T730",
+      "brand": "Deken",
+      "upc": "742990018770",
+      "slug": "vidrio-templado-tablet-tg-deken-samsung-tab-s7-fe-12-4-t730-dk-ustbs7f"
+    },
+    {
+      "sku": "DK-USTBS7L",
+      "stock": 12
+    },
+    {
+      "sku": "DK-USTBS7P",
+      "stock": 2
+    },
+    {
+      "sku": "DK-USTBS8P",
+      "stock": 5,
+      "detailPrice": 490,
+      "description": "Vidrio Templado Tablet TG Dekën Samsung TAB S8 Plus 12.4¨ / X800",
+      "brand": "Deken",
+      "upc": "742990018794",
+      "slug": "vidrio-templado-tablet-tg-deken-samsung-tab-s8-plus-12-4-x800-dk-ustbs8p"
+    },
+    {
+      "sku": "DK-USTBS8U",
+      "stock": 5
+    },
+    {
+      "sku": "DK-USTS6",
+      "stock": 5
+    },
+    {
+      "sku": "DK-USTS6L1",
+      "stock": 1
+    },
+    {
+      "sku": "EL-10101",
+      "stock": 3,
+      "detailPrice": 295,
+      "description": "U25 Cable Aluminum alloy  charging data  for  USB-C to USB-C, with 65W or more power Green",
+      "brand": "APPACS",
+      "upc": "717214885704",
+      "slug": "cable-appacs-usb-c-de-de-65w"
+    },
+    {
+      "sku": "EL-10111",
+      "stock": 2
+    },
+    {
+      "sku": "EL-10112",
+      "stock": 3
+    },
+    {
+      "sku": "EL-10114",
+      "stock": 2
+    },
+    {
+      "sku": "EL-10115",
+      "stock": 4,
+      "detailPrice": 225,
+      "description": "U521 Adapter  USB-C  to USB  White",
+      "brand": "APPACS",
+      "upc": "717214886213",
+      "slug": "adaptador-appacs-adaptador-usb-c-a-usb"
+    },
+    {
+      "sku": "EL-10116",
+      "stock": 1
+    },
+    {
+      "sku": "EL-10120",
+      "stock": 1,
+      "detailPrice": 275,
+      "description": "U528 Adapter Lightining to 3.5mm  cable to 3.5mm Car AUX Earphone Jack  Adapter For Car speake 1M",
+      "brand": "APPACS",
+      "upc": "717214886367",
+      "slug": "accesorio-tecnologico-appacs-adaptador-lightining-a-35mm-para-auxiliar-de-carro"
+    },
+    {
+      "sku": "EL-10121",
+      "stock": 1,
+      "detailPrice": 225,
+      "description": "V1 Adapter Micro to Lightning Convert Lightning port to Micro USB Silver",
+      "brand": "APPACS",
+      "upc": "717214886398",
+      "slug": "adaptador-appacs-adaptador-micro-a-lightning-convert-lightning-a-micro-usb"
+    },
+    {
+      "sku": "EL-10122",
+      "stock": 1,
+      "detailPrice": 195,
+      "description": "V2 Adapter Micro to USB-C Convert USB-C port to Micro USB Silver",
+      "brand": "APPACS",
+      "upc": "717214886428",
+      "slug": "adaptador-appacs-adaptador-de-micro-usb-a-usb-c"
+    },
+    {
+      "sku": "EL-10127",
+      "stock": 1,
+      "detailPrice": 65,
+      "description": "V6 Wired  Mini  Microphone 2m, TPE+aluminum Steel Design 3.5MM",
+      "brand": "APPACS",
+      "upc": "717214886572",
+      "slug": "cable-appacs-mini-microfono-35mm-para-celular-con-cable-de-2-metros"
+    },
+    {
+      "sku": "EL-10130",
+      "stock": 1,
+      "detailPrice": 75,
+      "description": "E15 SPORTS headset Bl V4.1 Battery capacity: 70mAh Call/music time: 4 h",
+      "brand": "APPACS",
+      "upc": "717214886664",
+      "slug": "audifonos-appacs-deportivos-b-l-bateria-con-capacidad-de-70-mah"
+    },
+    {
+      "sku": "EL-10138",
+      "stock": 3,
+      "detailPrice": 380,
+      "description": "W17 Magnetic charging cable 1M Power: 2W Charging braided wire White",
+      "brand": "APPACS",
+      "upc": "717214886961",
+      "slug": "cargador-appacs-magnetico-de-2w-cable-1-metro-en-color-blanco"
+    },
+    {
+      "sku": "EL-10145",
+      "stock": 1
+    },
+    {
+      "sku": "EL-10164",
+      "stock": 2
+    },
+    {
+      "sku": "EL-10165",
+      "stock": 1
+    },
+    {
+      "sku": "EL-10170",
+      "stock": 1
+    },
+    {
+      "sku": "EL-10172",
+      "stock": 2,
+      "detailPrice": 240,
+      "description": "U196 3in1 usb cable 1mts Black",
+      "brand": "APPACS",
+      "upc": "6971252251363",
+      "slug": "cable-appacs-usb-3-en-1-de-1-metro-en-color-negro"
+    },
+    {
+      "sku": "EL-10174",
+      "stock": 8
+    },
+    {
+      "sku": "EL-10175",
+      "stock": 2
+    },
+    {
+      "sku": "EL-10176",
+      "stock": 8
+    },
+    {
+      "sku": "EL-10177",
+      "stock": 6
+    },
+    {
+      "sku": "EL-10181",
+      "stock": 4
+    },
+    {
+      "sku": "EL-10182",
+      "stock": 4
+    },
+    {
+      "sku": "EL-10183",
+      "stock": 6
+    },
+    {
+      "sku": "EL-10190",
+      "stock": 1,
+      "detailPrice": 275,
+      "description": "High Speed Full Capacity Metal  USB Disk 16G c10",
+      "brand": "APPACS",
+      "upc": "717214888439",
+      "slug": "accesorio-tecnologico-appacs-memoria-usb-de-metal-con-capacidad-de-16g"
+    },
+    {
+      "sku": "EL-10208",
+      "stock": 1
+    },
+    {
+      "sku": "FN-40105",
+      "stock": 4
+    },
+    {
+      "sku": "FN-40106",
+      "stock": 8
+    },
+    {
+      "sku": "FN-40107",
+      "stock": 4
+    },
+    {
+      "sku": "FN-40108",
+      "stock": 1
+    },
+    {
+      "sku": "GHOCAS2691",
+      "stock": 4,
+      "detailPrice": 550,
+      "description": "Ghostek Covert 4 Case AirPod 3 - Clear",
+      "brand": "Ghostek",
+      "upc": "811663039067",
+      "slug": "ghostek-covert-4-case-airpod-3-clear-ghocas2691"
+    },
+    {
+      "sku": "GHOCAS2693",
+      "stock": 4
+    },
+    {
+      "sku": "GHOCAS2733",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS2764",
+      "stock": 8
+    },
+    {
+      "sku": "GHOCAS2765",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS2766",
+      "stock": 8
+    },
+    {
+      "sku": "GHOCAS2768",
+      "stock": 8
+    },
+    {
+      "sku": "GHOCAS2819",
+      "stock": 1,
+      "detailPrice": 590,
+      "description": "Ghostek Covert 6 Case with MagSafe iPhone 13 - Pink",
+      "brand": "Ghostek",
+      "upc": "840235300359",
+      "slug": "ghostek-covert-6-case-with-magsafe-iphone-13-pink-ghocas2819"
+    },
+    {
+      "sku": "GHOCAS2821",
+      "stock": 8
+    },
+    {
+      "sku": "GHOCAS2822",
+      "stock": 6,
+      "detailPrice": 590,
+      "description": "Ghostek Covert 6 Case with MagSafe iPhone 13 Pro - Pink",
+      "brand": "Ghostek",
+      "upc": "840235300380",
+      "slug": "forro-ghostek-covert-6-con-magsafe-iphone-13-pro-en-color-rosado"
+    },
+    {
+      "sku": "GHOCAS2853",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS2854",
+      "stock": 4,
+      "detailPrice": 790,
+      "description": "Ghostek Atomic Slim 4  Case Apple iPhone 13 Pro - Red",
+      "brand": "Ghostek",
+      "upc": "840235300700",
+      "slug": "ghostek-atomic-slim-4-case-apple-iphone-13-pro-red-ghocas2854"
+    },
+    {
+      "sku": "GHOCAS2855",
+      "stock": 4,
+      "detailPrice": 790,
+      "description": "Ghostek Atomic Slim 4 Case Apple iPhone 13 Pro - Pink",
+      "brand": "Ghostek",
+      "upc": "840235300717",
+      "slug": "ghostek-atomic-slim-4-case-apple-iphone-13-pro-pink-ghocas2855"
+    },
+    {
+      "sku": "GHOCAS2856",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS2862",
+      "stock": 1,
+      "detailPrice": 790,
+      "description": "Ghostek Atomic Slim 4 Case Apple iPhone 13 Pro Max - Pink",
+      "brand": "Ghostek",
+      "upc": "840235300786",
+      "slug": "forro-ghostek-atomic-slim-4-iphone-13-pro-max-en-color-rosado"
+    },
+    {
+      "sku": "GHOCAS2878",
+      "stock": 1
+    },
+    {
+      "sku": "GHOCAS2924",
+      "stock": 6,
+      "detailPrice": 590,
+      "description": "Ghostek Covert 6 Case Samsung Z Fold3  - Pink",
+      "brand": "Ghostek",
+      "upc": "840235301400",
+      "slug": "ghostek-covert-6-case-samsung-z-fold3-pink-ghocas2924"
+    },
+    {
+      "sku": "GHOCAS2955",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS3040",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS3042",
+      "stock": 2,
+      "detailPrice": 550,
+      "description": "Ghostek Covert 6 Case Samsung A33 - Smoke",
+      "brand": "Ghostek",
+      "upc": "840235302629",
+      "slug": "ghostek-covert-6-case-samsung-a33-smoke-ghocas3042"
+    },
+    {
+      "sku": "GHOCAS3079",
+      "stock": 1,
+      "detailPrice": 1190,
+      "description": "Ghostek Atomic Slim 4 Case Apple iPhone 14 - Red",
+      "brand": "Ghostek",
+      "upc": "840235302988",
+      "slug": "ghostek-atomic-slim-4-case-apple-iphone-14-red-ghocas3079"
+    },
+    {
+      "sku": "GHOCAS3088",
+      "stock": 2,
+      "detailPrice": 1190,
+      "description": "Ghostek Atomic Slim 4 Case Apple iPhone 14 Pro - Black",
+      "brand": "Ghostek",
+      "upc": "840235303077",
+      "slug": "ghostek-atomic-slim-4-case-apple-iphone-14-pro-black-ghocas3088"
+    },
+    {
+      "sku": "GHOCAS3090",
+      "stock": 6,
+      "detailPrice": 1190,
+      "description": "Ghostek Atomic Slim 4 Case Apple iPhone 14 Pro - Red",
+      "brand": "Ghostek",
+      "upc": "840235303091",
+      "slug": "ghostek-atomic-slim-4-case-apple-iphone-14-pro-red-ghocas3090"
+    },
+    {
+      "sku": "GHOCAS3099",
+      "stock": 1,
+      "detailPrice": 1190,
+      "description": "Ghostek Atomic Slim 4 Case Apple iPhone 14 Max - Black",
+      "brand": "Ghostek",
+      "upc": "840235303183",
+      "slug": "ghostek-atomic-slim-4-case-apple-iphone-14-max-black-ghocas3099"
+    },
+    {
+      "sku": "GHOCAS3100",
+      "stock": 2
+    },
+    {
+      "sku": "GHOCAS3152",
+      "stock": 2,
+      "detailPrice": 650,
+      "description": "Ghostek Covert 6 Case with MagSafe iPhone 14 Pro - Clear",
+      "brand": "Ghostek",
+      "upc": "840235303718",
+      "slug": "ghostek-covert-6-case-with-magsafe-iphone-14-pro-clear-ghocas3152"
+    },
+    {
+      "sku": "GHOCAS3153",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS3161",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS3162",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS3179",
+      "stock": 2
+    },
+    {
+      "sku": "GHOCAS3181",
+      "stock": 1
+    },
+    {
+      "sku": "GHOCAS3183",
+      "stock": 1
+    },
+    {
+      "sku": "GHOCAS3200",
+      "stock": 1,
+      "detailPrice": 690,
+      "description": "Ghostek Covert 6 Case Samsung Z Flip4 - Clear",
+      "brand": "Ghostek",
+      "upc": "840235304197",
+      "slug": "ghostek-covert-6-case-samsung-z-flip4-clear-ghocas3200"
+    },
+    {
+      "sku": "GHOCAS3201",
+      "stock": 6,
+      "detailPrice": 690,
+      "description": "Ghostek Covert 6 Case Samsung Z Flip4 - Pink",
+      "brand": "Ghostek",
+      "upc": "840235304203",
+      "slug": "ghostek-covert-6-case-samsung-z-flip4-pink-ghocas3201"
+    },
+    {
+      "sku": "GHOCAS3209",
+      "stock": 10,
+      "detailPrice": 690,
+      "description": "Ghostek Covert 6 Case Samsung Z Fold4  - Clear",
+      "brand": "Ghostek",
+      "upc": "840235304289",
+      "slug": "ghostek-covert-6-case-samsung-z-fold4-clear-ghocas3209"
+    },
+    {
+      "sku": "GHOCAS3211",
+      "stock": 1,
+      "detailPrice": 690,
+      "description": "Ghostek Covert 6 Case Samsung Z Fold4  - Smoke",
+      "brand": "Ghostek",
+      "upc": "840235304302",
+      "slug": "ghostek-covert-6-case-samsung-z-fold4-smoke-ghocas3211"
+    },
+    {
+      "sku": "GHOCAS3251",
+      "stock": 2,
+      "detailPrice": 790,
+      "description": "Ghostek Atomic Slim 4 Case Samsung Galaxy Flip 4 - Black",
+      "brand": "Ghostek",
+      "upc": "840235304692",
+      "slug": "ghostek-atomic-slim-4-case-samsung-galaxy-flip-4-black-ghocas3251"
+    },
+    {
+      "sku": "GHOCAS3342",
+      "stock": 1
+    },
+    {
+      "sku": "GHOCAS3343",
+      "stock": 8,
+      "detailPrice": 590,
+      "description": "Ghostek Covert 6 Case Samsung S23 Plus - Pink",
+      "brand": "Ghostek",
+      "upc": "840235305286",
+      "slug": "ghostek-covert-6-case-samsung-s23-plus-pink-ghocas3343"
+    },
+    {
+      "sku": "GHOCAS3367",
+      "stock": 1,
+      "detailPrice": 750,
+      "description": "Ghostek Exec 6 Case Samsung Galaxy S23 Ultra  - Gray",
+      "brand": "Ghostek",
+      "upc": "840235305521",
+      "slug": "ghostek-exec-6-case-samsung-galaxy-s23-ultra-gray-ghocas3367"
+    },
+    {
+      "sku": "GHOCAS3460",
+      "stock": 1,
+      "detailPrice": 720,
+      "description": "Ghostek Covert 7 Case with MagSafe iPhone 15 - Clear",
+      "brand": "Ghostek",
+      "upc": "840235306085",
+      "slug": "ghostek-covert-7-case-with-magsafe-iphone-15-clear-ghocas3460"
+    },
+    {
+      "sku": "GHOCAS3469",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS3471",
+      "stock": 1,
+      "detailPrice": 720,
+      "description": "Ghostek Covert 7 Case with MagSafe iPhone 15 Plus - Smoke",
+      "brand": "Ghostek",
+      "upc": "840235306191",
+      "slug": "ghostek-covert-7-case-with-magsafe-iphone-15-plus-smoke-ghocas3471"
+    },
+    {
+      "sku": "GHOCAS3478",
+      "stock": 4,
+      "detailPrice": 720,
+      "description": "Ghostek Covert 7 Case with MagSafe iPhone 15 Pro - Clear",
+      "brand": "Ghostek",
+      "upc": "840235306269",
+      "slug": "ghostek-covert-7-case-with-magsafe-iphone-15-pro-clear-ghocas3478"
+    },
+    {
+      "sku": "GHOCAS3487",
+      "stock": 1,
+      "detailPrice": 720,
+      "description": "Ghostek Covert 7 Case with MagSafe iPhone 15 Pro Max - Clear",
+      "brand": "Ghostek",
+      "upc": "840235306351",
+      "slug": "ghostek-covert-7-case-with-magsafe-iphone-15-pro-max-clear-ghocas3487"
+    },
+    {
+      "sku": "GHOCAS3518",
+      "stock": 2
+    },
+    {
+      "sku": "GHOCAS3521",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS3531",
+      "stock": 6,
+      "detailPrice": 1390,
+      "description": "Ghostek Atomic Slim 4 Case Apple iPhone 15 Pro Max - Red",
+      "brand": "Ghostek",
+      "upc": "840235306795",
+      "slug": "ghostek-atomic-slim-4-case-apple-iphone-15-pro-max-red-ghocas3531"
+    },
+    {
+      "sku": "GHOCAS3532",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS3659",
+      "stock": 8
+    },
+    {
+      "sku": "GHOCAS3660",
+      "stock": 4
+    },
+    {
+      "sku": "GHOCAS3822",
+      "stock": 1,
+      "detailPrice": 1290,
+      "description": "Ghostek Covert 7 Case Samsung Z Flold 6 - Clear",
+      "brand": "Ghostek",
+      "upc": "840235309567",
+      "slug": "ghostek-covert-7-case-samsung-z-flold-6-clear-ghocas3822"
+    },
+    {
+      "sku": "GHOCAS3823",
+      "stock": 2
+    },
+    {
+      "sku": "GHOCAS3931",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS3950",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS3951",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS3968",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS3969",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS3977",
+      "stock": 6,
+      "detailPrice": 850,
+      "description": "Ghostek Covert 7 Case with MagSafe iPhone 16 Pro Max - Clear",
+      "brand": "Ghostek",
+      "upc": "840235310655",
+      "slug": "ghostek-covert-7-case-with-magsafe-iphone-16-pro-max-clear-ghocas3977"
+    },
+    {
+      "sku": "GHOCAS3978",
+      "stock": 1,
+      "detailPrice": 850,
+      "description": "Ghostek Covert 7 Case with MagSafe iPhone 16 Pro Max - Smoke",
+      "brand": "Ghostek",
+      "upc": "840235310662",
+      "slug": "ghostek-covert-7-case-with-magsafe-iphone-16-pro-max-smoke-ghocas3978"
+    },
+    {
+      "sku": "GHOCAS4075",
+      "stock": 6,
+      "detailPrice": 895,
+      "description": "Ghostek Covert 7 Case Samsung S25 Ultra - Clear",
+      "brand": "Ghostek",
+      "upc": "840235311836",
+      "slug": "ghostek-covert-7-case-samsung-s25-ultra-clear-ghocas4075"
+    },
+    {
+      "sku": "GHOCAS4140",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS4141",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS4142",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS4143",
+      "stock": 1,
+      "detailPrice": 850,
+      "description": "Ghostek Covert 7 Case with MagSafe iPhone 16 Pro Max - Smoke Matte",
+      "brand": "Ghostek",
+      "upc": "840235312123",
+      "slug": "ghostek-covert-7-case-with-magsafe-iphone-16-pro-max-smoke-matte-ghocas4143"
+    },
+    {
+      "sku": "GHOCAS4144",
+      "stock": 4,
+      "detailPrice": 895,
+      "description": "Ghostek Covert 7 Case Samsung S25 Ultra - Clear Matte",
+      "brand": "Ghostek",
+      "upc": "840235312130",
+      "slug": "ghostek-covert-7-case-samsung-s25-ultra-clear-matte-ghocas4144"
+    },
+    {
+      "sku": "GHOCAS4145",
+      "stock": 4,
+      "detailPrice": 895,
+      "description": "Ghostek Covert 7 Case Samsung S25 Ultra - Smoke Matte",
+      "brand": "Ghostek",
+      "upc": "840235312147",
+      "slug": "ghostek-covert-7-case-samsung-s25-ultra-smoke-matte-ghocas4145"
+    },
+    {
+      "sku": "GHOCAS4151",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS4153",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS4210",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS4211",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS4212",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS4213",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS4214",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS4215",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS4216",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS4217",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS4218",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS4219",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS4220",
+      "stock": 6,
+      "detailPrice": 895,
+      "description": "Ghostek Covert 7 Case with MagSafe iPhone 17 Pro  - Smoke",
+      "brand": "Ghostek",
+      "upc": "840235313984",
+      "slug": "forro-ghostek-covert-7-con-con-magsafe-para-iphone-17-pro-color-humo"
+    },
+    {
+      "sku": "GHOCAS4221",
+      "stock": 8
+    },
+    {
+      "sku": "GHOCAS4228",
+      "stock": 4
+    },
+    {
+      "sku": "GHOCAS4229",
+      "stock": 8
+    },
+    {
+      "sku": "GHOCAS4230",
+      "stock": 1,
+      "detailPrice": 895,
+      "description": "Ghostek Covert 7 Case with MagSafe iPhone 17 Pro Max - Smoke",
+      "brand": "Ghostek",
+      "upc": "840235314080",
+      "slug": "ghostek-covert-7-case-with-magsafe-iphone-17-pro-max-smoke-ghocas4230"
+    },
+    {
+      "sku": "GHOCAS4300",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS4301",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS4302",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS4311",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS4312",
+      "stock": 6,
+      "detailPrice": 1495,
+      "description": "Ghostek Atomic Slim 4 Case Apple iPhone 17 Pro Max - Red",
+      "brand": "Ghostek",
+      "upc": "840235314646",
+      "slug": "forro-ghostek-atomic-slim-4-apple-para-iphone-17-pro-max-en-color-rojo"
+    },
+    {
+      "sku": "GHOCAS4326",
+      "stock": 6
+    },
+    {
+      "sku": "GHOCAS4327",
+      "stock": 4
+    },
+    {
+      "sku": "GHOCBL050",
+      "stock": 1,
+      "detailPrice": 350,
+      "description": "Ghostek NRGline USB-C to USB-C Cable 3ft  60W - White",
+      "brand": "Ghostek",
+      "upc": "840235308720",
+      "slug": "ghostek-nrgline-usb-c-to-usb-c-cable-3ft-60w-white-ghocbl050"
+    },
+    {
+      "sku": "GHOLP014",
+      "stock": 10,
+      "detailPrice": 300,
+      "description": "Ghostek Loop 1 Phone Strap - Black",
+      "brand": "Ghostek",
+      "upc": "850001994415",
+      "slug": "accesorio-tecnologico-ghostek-correa-para-telefono-loop-1-en-color-negro"
+    },
+    {
+      "sku": "GHONRG030",
+      "stock": 3,
+      "detailPrice": 560,
+      "description": "Ghostek NRGcar  2 USB-C Car Charger 40W - Black",
+      "brand": "Ghostek",
+      "upc": "840235310761",
+      "slug": "cargador-para-automovil-ghostek-para-carro-40w-doble-puerto-en-color-negro"
+    },
+    {
+      "sku": "GHONRL011",
+      "stock": 6
+    },
+    {
+      "sku": "HG-13295",
+      "stock": 4,
+      "detailPrice": 685,
+      "description": "Naztech USB-C to USB-C 3.1 Charge/Sync Cable 3 ft Black",
+      "brand": "Naztech",
+      "upc": "633755132957",
+      "slug": "cargador-naztech-usb-c-a-usb-c-cable-1-metro-en-color-negro"
+    },
+    {
+      "sku": "HG-14113",
+      "stock": 2,
+      "detailPrice": 650,
+      "description": "Naztech Braided PD MFI Lightning to USB-C Cable 4ft BLK Braided Fast Charger",
+      "brand": "Naztech",
+      "upc": "633755141133",
+      "slug": "naztech-braided-pd-mfi-lightning-to-usb-c-cable-4ft-blk-braided-fast-charger-hg-14113"
+    },
+    {
+      "sku": "HG-14164",
+      "stock": 8
+    },
+    {
+      "sku": "HG-14295",
+      "stock": 2
+    },
+    {
+      "sku": "HG-14298",
+      "stock": 1,
+      "detailPrice": 950,
+      "description": "HyperGear All-in-one World Travel Adapter Black",
+      "brand": "HyperGear",
+      "upc": "633755142987",
+      "slug": "hypergear-all-in-one-world-travel-adapter-black-hg-14298"
+    },
+    {
+      "sku": "HG-14485",
+      "stock": 1,
+      "detailPrice": 835,
+      "description": "Naztech Ultimate Power Station Black Wireless + Multi-USB + Portable Battery",
+      "brand": "Naztech",
+      "upc": "633755144851",
+      "slug": "naztech-ultimate-power-station-black-wireless-multi-usb-portable-battery-hg-14485"
+    },
+    {
+      "sku": "HG-14492",
+      "stock": 6
+    },
+    {
+      "sku": "HG-14588",
+      "stock": 2
+    },
+    {
+      "sku": "HG-14659",
+      "stock": 1
+    },
+    {
+      "sku": "HG-15075",
+      "stock": 4
+    },
+    {
+      "sku": "HG-15076",
+      "stock": 10
+    },
+    {
+      "sku": "HG-15082",
+      "stock": 6
+    },
+    {
+      "sku": "HG-15086",
+      "stock": 6
+    },
+    {
+      "sku": "HG-15087",
+      "stock": 8
+    },
+    {
+      "sku": "HG-15162",
+      "stock": 8,
+      "detailPrice": 420,
+      "description": "Naztech USB-C to 3.5mm Audio Adapter Black",
+      "brand": "Naztech",
+      "upc": "633755151620",
+      "slug": "adaptador-naztech-adaptador-de-usb-c-a-35mm-para-audio-en-color-negro"
+    },
+    {
+      "sku": "HG-15163",
+      "stock": 8
+    },
+    {
+      "sku": "HG-15164",
+      "stock": 4
+    },
+    {
+      "sku": "HG-15183",
+      "stock": 6
+    },
+    {
+      "sku": "HG-15378",
+      "stock": 6
+    },
+    {
+      "sku": "HG-15381",
+      "stock": 8
+    },
+    {
+      "sku": "HG-15395",
+      "stock": 1,
+      "detailPrice": 1050,
+      "description": "Naztech 20W USB-C PD+12W USB Car Charger White",
+      "brand": "Naztech",
+      "upc": "633755153952",
+      "slug": "cargador-para-automovil-naztech-20w-usb-c-a-12w-usb-en-color-blanco"
+    },
+    {
+      "sku": "HG-15404",
+      "stock": 6
+    },
+    {
+      "sku": "HG-15415",
+      "stock": 4
+    },
+    {
+      "sku": "HG-15422",
+      "stock": 1,
+      "detailPrice": 560,
+      "description": "HyperGear Flexi USB-C to Lightning Flat Cable 6ft 7.40 White",
+      "brand": "HyperGear",
+      "upc": "633755154225",
+      "slug": "cable-hypergear-flexi-usb-c-a-lightning-flat-de-2-metros"
+    },
+    {
+      "sku": "HG-15437",
+      "stock": 4
+    },
+    {
+      "sku": "HG-15448",
+      "stock": 1,
+      "detailPrice": 1570,
+      "description": "Naztech MagLock 15W Wireless Charging Vent Mount 19.00 Black",
+      "brand": "Naztech",
+      "upc": "633755154485",
+      "slug": "cargador-inalambrico-naztech-maglock-15w-vent-mount"
+    },
+    {
+      "sku": "HG-15477",
+      "stock": 1,
+      "detailPrice": 525,
+      "description": "Naztech MagBuddy Elite Vent Mount Black",
+      "brand": "Naztech",
+      "upc": "633755154775",
+      "slug": "naztech-magbuddy-elite-vent-mount-black-hg-15477"
+    },
+    {
+      "sku": "HG-15483",
+      "stock": 6,
+      "detailPrice": 1795,
+      "description": "Naztech PD68W GaN Dual Wall Charger White",
+      "brand": "Naztech",
+      "upc": "633755154836",
+      "slug": "cargador-de-pared-naztech-68w-gan-dual-cargador-de-pared-en-color-blanco"
+    },
+    {
+      "sku": "HG-15485",
+      "stock": 4,
+      "detailPrice": 1475,
+      "description": "Naztech SpeedMax65 PD65W + QC3 Car Charger 12.25 Black",
+      "brand": "Naztech",
+      "upc": "633755154850",
+      "slug": "cargador-para-automovil-naztech-speedmax-cargador-65w-de-carro-carga-rapida"
+    },
+    {
+      "sku": "HG-15518",
+      "stock": 6
+    },
+    {
+      "sku": "HG-15543",
+      "stock": 4,
+      "detailPrice": 850,
+      "description": "Naztech 30W PD Wall Charger + USB-C to USB-C Cable 6ft Black",
+      "brand": "Naztech",
+      "upc": "633755155437",
+      "slug": "cargador-de-pared-naztech-con-cable-usb-c-de-pared-de-30w"
+    },
+    {
+      "sku": "HG-15544",
+      "stock": 1,
+      "detailPrice": 1210,
+      "description": "Naztech 30W PD Wall Charger + USB -C to MFI Cable 6ft White",
+      "brand": "Naztech",
+      "upc": "633755155444",
+      "slug": "cargador-de-pared-naztech-30w-de-pared-usb-c-a-mfi-cable-2-metros"
+    },
+    {
+      "sku": "HG-15546",
+      "stock": 1,
+      "detailPrice": 700,
+      "description": "Naztech MagBuddy Elite Dash 180 Mount Black",
+      "brand": "Naztech",
+      "upc": "633755155468",
+      "slug": "soporte-para-celular-naztech-magnetico-magbuddy-elite-dash-en-color-negro"
+    },
+    {
+      "sku": "HG-15549",
+      "stock": 4
+    },
+    {
+      "sku": "HG-15584",
+      "stock": 4
+    },
+    {
+      "sku": "HG-15587",
+      "stock": 8
+    },
+    {
+      "sku": "HG-15591",
+      "stock": 6
+    },
+    {
+      "sku": "HG-15593",
+      "stock": 6
+    },
+    {
+      "sku": "HG-15597",
+      "stock": 2,
+      "detailPrice": 650,
+      "description": "HyperGear HyperNova LED Strip Lights 10ft Multi-Color",
+      "brand": "HyperGear",
+      "upc": "633755155970",
+      "slug": "hypergear-hypernova-led-strip-lights-10ft-multi-color-hg-15597"
+    },
+    {
+      "sku": "HG-15605",
+      "stock": 8
+    },
+    {
+      "sku": "HG-15613",
+      "stock": 1,
+      "detailPrice": 625,
+      "description": "HyperGear VIBE Wireless Headphones White",
+      "brand": "HyperGear",
+      "upc": "633755156137",
+      "slug": "hypergear-vibe-wireless-headphones-white-hg-15613"
+    },
+    {
+      "sku": "HG-15624",
+      "stock": 4
+    },
+    {
+      "sku": "HG-15626",
+      "stock": 6,
+      "detailPrice": 825,
+      "description": "HyperGear SpeedBoost 25W PD USB-C Wall Kit Black",
+      "brand": "HyperGear",
+      "upc": "633755156267",
+      "slug": "cargador-de-pared-hypergear-speed-boost-paquete-25w-usb-c"
+    },
+    {
+      "sku": "HG-15636",
+      "stock": 4,
+      "detailPrice": 850,
+      "description": "Naztech N420 PD25W+2.4A car Charger + C - C Cable 4Ft Black",
+      "brand": "Naztech",
+      "upc": "633755156366",
+      "slug": "cargador-para-automovil-naztech-para-carro-de-usb-c-a-usb-c"
+    },
+    {
+      "sku": "HG-15637",
+      "stock": 2,
+      "detailPrice": 895,
+      "description": "Naztech N420 PD25W+2.4A car Charger + C - C Cable 4Ft White",
+      "brand": "Naztech",
+      "upc": "633755156373",
+      "slug": "cargador-para-automovil-naztech-para-carro-de-usb-c-a-lightning"
+    },
+    {
+      "sku": "HG-15642",
+      "stock": 4,
+      "detailPrice": 2150,
+      "description": "HyperGear Gravity 15W Wireless Fast Charge Mount Black",
+      "brand": "HyperGear",
+      "upc": "633755156427",
+      "slug": "soporte-para-celular-hypergear-en-color-negro"
+    },
+    {
+      "sku": "HG-15643",
+      "stock": 1,
+      "detailPrice": 315,
+      "description": "HyperGear Hybrid 2.1A Dual USB Car/Wall Charger Black",
+      "brand": "HyperGear",
+      "upc": "633755156434",
+      "slug": "cargador-para-automovil-hypergear-hybrid-cargador-usb-carro-pared-en-color-negro"
+    },
+    {
+      "sku": "HG-15689",
+      "stock": 1,
+      "detailPrice": 920,
+      "description": "HyperGear PD40W Dual USB-C Wall Charger White",
+      "brand": "HyperGear",
+      "upc": "633755156892",
+      "slug": "hypergear-pd40w-dual-usb-c-wall-charger-white-hg-15689"
+    },
+    {
+      "sku": "HG-15700",
+      "stock": 6
+    },
+    {
+      "sku": "HG-15705",
+      "stock": 6
+    },
+    {
+      "sku": "HG-15706",
+      "stock": 4
+    },
+    {
+      "sku": "HG-15758",
+      "stock": 6
+    },
+    {
+      "sku": "HG-15785",
+      "stock": 6
+    },
+    {
+      "sku": "HG-15812",
+      "stock": 1,
+      "detailPrice": 1750,
+      "description": "Hypergear 10000mAh USB Power Bank Transparent - Black",
+      "brand": "HyperGear",
+      "upc": "633755158124",
+      "slug": "power-bank-hypergear-10000-mah-transparent-en-color-negro"
+    },
+    {
+      "sku": "HG-15822",
+      "stock": 6,
+      "detailPrice": 1430,
+      "description": "HyperGear WorldCharge Universal Travel Adapter with USB-C Black",
+      "brand": "HyperGear",
+      "upc": "633755158223",
+      "slug": "adaptador-hypergear-adaptador-de-viaje-universal-worldcharge-con-usb-c"
+    },
+    {
+      "sku": "HG-15827",
+      "stock": 1,
+      "detailPrice": 2050,
+      "description": "Hypergear 20000mAh USB Power Bank Transparent - Black",
+      "brand": "HyperGear",
+      "upc": "633755158278",
+      "slug": "power-bank-hypergear-20000-mah-transparent-en-color-negro"
+    },
+    {
+      "sku": "HG-15842",
+      "stock": 4
+    },
+    {
+      "sku": "HG-15843",
+      "stock": 1
+    },
+    {
+      "sku": "HG-15857",
+      "stock": 2
+    },
+    {
+      "sku": "HG-15860",
+      "stock": 2,
+      "detailPrice": 775,
+      "description": "HyperGear Stealth2 ANC Wireless Headphones - Bone",
+      "brand": "HyperGear",
+      "upc": "633755158605",
+      "slug": "audifonos-inalambricos-hypergear-anc-inalambrico-bone"
+    },
+    {
+      "sku": "HG-15861",
+      "stock": 6
+    },
+    {
+      "sku": "HG-15864",
+      "stock": 1
+    },
+    {
+      "sku": "HG-15865",
+      "stock": 6
+    },
+    {
+      "sku": "HG-15866",
+      "stock": 3
+    },
+    {
+      "sku": "HG-15869",
+      "stock": 6
+    },
+    {
+      "sku": "HG-15870",
+      "stock": 6,
+      "detailPrice": 1455,
+      "description": "Naztech Aura 360 ANC Wireless Headphones Moondust",
+      "brand": "Naztech",
+      "upc": "633755158704",
+      "slug": "accesorio-tecnologico-naztech-aura-360-anc-wireless-headphones-moondust"
+    },
+    {
+      "sku": "HG-15871",
+      "stock": 6
+    },
+    {
+      "sku": "HG-15876",
+      "stock": 8
+    },
+    {
+      "sku": "HG-15885",
+      "stock": 8
+    },
+    {
+      "sku": "HG-15886",
+      "stock": 8
+    },
+    {
+      "sku": "HG-15906",
+      "stock": 6
+    },
+    {
+      "sku": "HG-15910",
+      "stock": 1
+    },
+    {
+      "sku": "HG-15991",
+      "stock": 6
+    },
+    {
+      "sku": "HG-16001",
+      "stock": 3
+    },
+    {
+      "sku": "HG-16004",
+      "stock": 6
+    },
+    {
+      "sku": "HG-16007",
+      "stock": 1
+    },
+    {
+      "sku": "HG-16031",
+      "stock": 6
+    },
+    {
+      "sku": "HG-16072",
+      "stock": 1,
+      "detailPrice": 4950,
+      "description": "HyperGear CineMini Projector",
+      "brand": "HyperGear",
+      "upc": "633755160721",
+      "slug": "hypergear-cinemini-projector-hg-16072"
+    },
+    {
+      "sku": "HG-16104",
+      "stock": 6
+    },
+    {
+      "sku": "HG-16123",
+      "stock": 6
+    },
+    {
+      "sku": "HG-16131",
+      "stock": 4,
+      "detailPrice": 1550,
+      "description": "HyperGear SpeedBoost 65W Dual USB Slim GaN Charger White",
+      "brand": "HyperGear",
+      "upc": "633755161315",
+      "slug": "hypergear-speedboost-65w-dual-usb-slim-gan-charger-white-hg-16131"
+    },
+    {
+      "sku": "HG-16160",
+      "stock": 1,
+      "detailPrice": 2695,
+      "description": "HyperGear Solar 10000mAh PD Power Bank Black",
+      "brand": "HyperGear",
+      "upc": "633755161605",
+      "slug": "power-bank-hypergear-10000-mah-en-color-negro"
+    },
+    {
+      "sku": "HG-16180",
+      "stock": 1
+    },
+    {
+      "sku": "HG-16181",
+      "stock": 4
+    },
+    {
+      "sku": "HG-16235",
+      "stock": 4
+    },
+    {
+      "sku": "HG-16237",
+      "stock": 6
+    },
+    {
+      "sku": "HG-16238",
+      "stock": 6
+    },
+    {
+      "sku": "HG-16239",
+      "stock": 6
+    },
+    {
+      "sku": "HG-16251",
+      "stock": 6
+    },
+    {
+      "sku": "HG-16290",
+      "stock": 6
+    },
+    {
+      "sku": "HG-16299",
+      "stock": 6
+    },
+    {
+      "sku": "HG-16313",
+      "stock": 1
+    },
+    {
+      "sku": "HG-16314",
+      "stock": 6
+    },
+    {
+      "sku": "HG-16350",
+      "stock": 6
+    },
+    {
+      "sku": "HG-16356",
+      "stock": 6
+    },
+    {
+      "sku": "HG-16379",
+      "stock": 6
+    },
+    {
+      "sku": "HG-16414",
+      "stock": 6
+    },
+    {
+      "sku": "HO-10101",
+      "stock": 6
+    },
+    {
+      "sku": "HO-10102",
+      "stock": 8
+    },
+    {
+      "sku": "HO-10103",
+      "stock": 6,
+      "detailPrice": 2365,
+      "description": "HOCO driving recorder 2K display GPS(with rear camera)",
+      "brand": "HOCO",
+      "upc": "6942007640176",
+      "slug": "camara-hoco-camara-para-carro-con-gps"
+    },
+    {
+      "sku": "HO-10104",
+      "stock": 4
+    },
+    {
+      "sku": "HO-10105",
+      "stock": 4,
+      "detailPrice": 1695,
+      "description": "HOCO Smart sports watch Y23U (call version) Black",
+      "brand": "HOCO",
+      "upc": "6942007634892",
+      "slug": "reloj-inteligente-hoco-ultra-con-llamadas-en-color-negro-ho-10105"
+    },
+    {
+      "sku": "HO-10106",
+      "stock": 1,
+      "detailPrice": 2100,
+      "description": "HOCO Smart sports watch Y22 (call version) Black",
+      "brand": "HOCO",
+      "upc": "6942007628983",
+      "slug": "reloj-inteligente-hoco-amoled-con-llamadas-en-color-negro-ho-10106"
+    },
+    {
+      "sku": "HO-10109",
+      "stock": 1
+    },
+    {
+      "sku": "HO-10110",
+      "stock": 1
+    },
+    {
+      "sku": "HO-10111",
+      "stock": 6
+    },
+    {
+      "sku": "HO-10112",
+      "stock": 6
+    },
+    {
+      "sku": "HO-10113",
+      "stock": 8
+    },
+    {
+      "sku": "HO-10114",
+      "stock": 2
+    },
+    {
+      "sku": "HO-10115",
+      "stock": 4
+    },
+    {
+      "sku": "HO-10116",
+      "stock": 2
+    },
+    {
+      "sku": "HO-10117",
+      "stock": 8
+    },
+    {
+      "sku": "HO-10118",
+      "stock": 6
+    },
+    {
+      "sku": "HO-10119",
+      "stock": 6
+    },
+    {
+      "sku": "HO-10120",
+      "stock": 4,
+      "detailPrice": 895,
+      "description": "HOCO Busca GOOG anti-lost device Black",
+      "brand": "HOCO",
+      "upc": "6942007659710",
+      "slug": "dispositivo-inteligente-hoco-localizador-inteligente-en-color-negro"
+    },
+    {
+      "sku": "HO-10121",
+      "stock": 6
+    },
+    {
+      "sku": "HO-10122",
+      "stock": 6
+    },
+    {
+      "sku": "HO-10123",
+      "stock": 6
+    },
+    {
+      "sku": "HO-10125",
+      "stock": 3
+    },
+    {
+      "sku": "HO-10128",
+      "stock": 1
+    },
+    {
+      "sku": "HO-10129",
+      "stock": 8
+    },
+    {
+      "sku": "HO-10130",
+      "stock": 8
+    },
+    {
+      "sku": "HO-10131",
+      "stock": 6
+    },
+    {
+      "sku": "HO-10132",
+      "stock": 6
+    },
+    {
+      "sku": "HO-10133",
+      "stock": 8
+    },
+    {
+      "sku": "HO-10134",
+      "stock": 3
+    },
+    {
+      "sku": "HO-10135",
+      "stock": 8
+    },
+    {
+      "sku": "HO-10136",
+      "stock": 6
+    },
+    {
+      "sku": "HO-10137",
+      "stock": 6
+    },
+    {
+      "sku": "HO-10138",
+      "stock": 6
+    },
+    {
+      "sku": "HO-10139",
+      "stock": 6
+    },
+    {
+      "sku": "HO-10140",
+      "stock": 1
+    },
+    {
+      "sku": "HO-10141",
+      "stock": 6
+    },
+    {
+      "sku": "HO-10142",
+      "stock": 6
+    },
+    {
+      "sku": "HO-10143",
+      "stock": 6
+    },
+    {
+      "sku": "HO-10144",
+      "stock": 3
+    },
+    {
+      "sku": "HO-10145",
+      "stock": 6
+    },
+    {
+      "sku": "HO-10146",
+      "stock": 4
+    },
+    {
+      "sku": "KR20101",
+      "stock": 4
+    },
+    {
+      "sku": "KR20103",
+      "stock": 6
+    },
+    {
+      "sku": "KR20104",
+      "stock": 6
+    },
+    {
+      "sku": "KR20105",
+      "stock": 10
+    },
+    {
+      "sku": "KR20106",
+      "stock": 1
+    },
+    {
+      "sku": "KR20107",
+      "stock": 8
+    },
+    {
+      "sku": "KR20108",
+      "stock": 8
+    },
+    {
+      "sku": "KR20110",
+      "stock": 12
+    },
+    {
+      "sku": "KR20111",
+      "stock": 12
+    },
+    {
+      "sku": "KR20113",
+      "stock": 8
+    },
+    {
+      "sku": "KR20114",
+      "stock": 4
+    },
+    {
+      "sku": "KR20115",
+      "stock": 10
+    },
+    {
+      "sku": "KR20116",
+      "stock": 4
+    },
+    {
+      "sku": "KR20118",
+      "stock": 10
+    },
+    {
+      "sku": "KR20120",
+      "stock": 4
+    },
+    {
+      "sku": "KR20121",
+      "stock": 6
+    },
+    {
+      "sku": "KR20122",
+      "stock": 6
+    },
+    {
+      "sku": "KR20123",
+      "stock": 6
+    },
+    {
+      "sku": "KR20127",
+      "stock": 2
+    },
+    {
+      "sku": "KR20129",
+      "stock": 6
+    },
+    {
+      "sku": "KR20130",
+      "stock": 4
+    },
+    {
+      "sku": "KR20132",
+      "stock": 8
+    },
+    {
+      "sku": "KR20133",
+      "stock": 4
+    },
+    {
+      "sku": "KR20142",
+      "stock": 8
+    },
+    {
+      "sku": "KR20143",
+      "stock": 1
+    },
+    {
+      "sku": "KR20144",
+      "stock": 6,
+      "detailPrice": 160,
+      "description": "KC-17 Krieg Cable 3+5  1.8m  VGA a 15PIN m/m Original",
+      "brand": "Krieg",
+      "upc": "742990025471",
+      "slug": "kc-17-krieg-cable-3-5-1-8m-vga-a-15pin-m-m-original-kr20144"
+    },
+    {
+      "sku": "KR20145",
+      "stock": 2,
+      "detailPrice": 170,
+      "description": "KC-16 Krieg Cable Premium VGA a 15PIN m/m  3m 3+5",
+      "brand": "Krieg",
+      "upc": "742990025488",
+      "slug": "kc-16-krieg-cable-premium-vga-a-15pin-m-m-3m-3-5-kr20145"
+    },
+    {
+      "sku": "KR20146",
+      "stock": 6
+    },
+    {
+      "sku": "KR20147",
+      "stock": 6
+    },
+    {
+      "sku": "KR20148",
+      "stock": 8
+    },
+    {
+      "sku": "KR20149",
+      "stock": 8
+    },
+    {
+      "sku": "KR20150",
+      "stock": 8
+    },
+    {
+      "sku": "KR20151",
+      "stock": 8
+    },
+    {
+      "sku": "KR20153",
+      "stock": 8
+    },
+    {
+      "sku": "KR20154",
+      "stock": 2
+    },
+    {
+      "sku": "KR20155",
+      "stock": 6
+    },
+    {
+      "sku": "KR20156",
+      "stock": 4
+    },
+    {
+      "sku": "KR20157",
+      "stock": 6
+    },
+    {
+      "sku": "KR20158",
+      "stock": 8
+    },
+    {
+      "sku": "KR20159",
+      "stock": 2
+    },
+    {
+      "sku": "KR20160",
+      "stock": 8
+    },
+    {
+      "sku": "KR20161",
+      "stock": 8
+    },
+    {
+      "sku": "KR20162",
+      "stock": 8
+    },
+    {
+      "sku": "KR20163",
+      "stock": 8
+    },
+    {
+      "sku": "KR20164",
+      "stock": 8
+    },
+    {
+      "sku": "KR20165",
+      "stock": 8
+    },
+    {
+      "sku": "KR20166",
+      "stock": 8
+    },
+    {
+      "sku": "KR20167",
+      "stock": 2
+    },
+    {
+      "sku": "KR20168",
+      "stock": 2,
+      "detailPrice": 125,
+      "description": "KC-20 Krieg Cable Estereo 3.5mm a 2RCA de 1.5 Metros 1x2 Negro",
+      "brand": "KRIEG",
+      "upc": "742990025914",
+      "slug": "cable-krieg-kc-20-cable-estereo-35mm-a-2rca-de-15-metros-1-2-en-color-negro"
+    },
+    {
+      "sku": "KR20169",
+      "stock": 1,
+      "detailPrice": 135,
+      "description": "KC-20 Krieg Cable Estereo 3.5mm a 2RCA de 3 Metros 1x2 Negro",
+      "brand": "KRIEG",
+      "upc": "742990025921",
+      "slug": "cable-krieg-kc-20-cable-estereo-35mm-a-2rca-de-3-metros-1-2-en-color-negro"
+    },
+    {
+      "sku": "KR20170",
+      "stock": 6
+    },
+    {
+      "sku": "KR20171",
+      "stock": 10
+    },
+    {
+      "sku": "KR20172",
+      "stock": 6
+    },
+    {
+      "sku": "KR20173",
+      "stock": 14
+    },
+    {
+      "sku": "KR20174",
+      "stock": 10
+    },
+    {
+      "sku": "KR20175",
+      "stock": 3
+    },
+    {
+      "sku": "KR20176",
+      "stock": 6
+    },
+    {
+      "sku": "KR20177",
+      "stock": 8
+    },
+    {
+      "sku": "KR20178",
+      "stock": 8
+    },
+    {
+      "sku": "KR20179",
+      "stock": 1,
+      "detailPrice": 170,
+      "description": "KC-04 Krieg Cable Impresora USB 2.0 AM/BM 1.5 Metros OD 5.0mm Negro",
+      "brand": "Krieg",
+      "upc": "742990025754",
+      "slug": "kc-04-krieg-cable-impresora-usb-2-0-am-bm-1-5-metros-od-5-0mm-negro-kr20179"
+    },
+    {
+      "sku": "KR20180",
+      "stock": 1
+    },
+    {
+      "sku": "KR20181",
+      "stock": 4
+    },
+    {
+      "sku": "KR20182",
+      "stock": 2,
+      "detailPrice": 210,
+      "description": "KC-05 Krieg Cable de Extencion USB 2.0 AM/AF 3 Metros OD 5.0mm Negro",
+      "brand": "Krieg",
+      "upc": "742990025785",
+      "slug": "kc-05-krieg-cable-de-extencion-usb-2-0-am-af-3-metros-od-5-0mm-negro-kr20182"
+    },
+    {
+      "sku": "KR20183",
+      "stock": 6
+    },
+    {
+      "sku": "KR20184",
+      "stock": 2
+    },
+    {
+      "sku": "KR20185",
+      "stock": 6
+    },
+    {
+      "sku": "KR20187",
+      "stock": 6
+    },
+    {
+      "sku": "KR20188",
+      "stock": 6
+    },
+    {
+      "sku": "KR20189",
+      "stock": 8
+    },
+    {
+      "sku": "KR20190",
+      "stock": 10
+    },
+    {
+      "sku": "KR20191",
+      "stock": 8
+    },
+    {
+      "sku": "KR20192",
+      "stock": 10
+    },
+    {
+      "sku": "KR20193",
+      "stock": 10
+    },
+    {
+      "sku": "KR20194",
+      "stock": 6
+    },
+    {
+      "sku": "KR20195",
+      "stock": 1
+    },
+    {
+      "sku": "KR20197",
+      "stock": 1,
+      "detailPrice": 270,
+      "description": "KC-25 Krieg Cable Type-C a Type-C 2 Metros Trenzado Negro",
+      "brand": "Krieg",
+      "upc": "742990027376",
+      "slug": "kc-25-krieg-cable-type-c-a-type-c-2-metros-trenzado-negro-kr20197"
+    },
+    {
+      "sku": "KR20198",
+      "stock": 6
+    },
+    {
+      "sku": "KR20199",
+      "stock": 10
+    },
+    {
+      "sku": "KR20200",
+      "stock": 6
+    },
+    {
+      "sku": "KR20201",
+      "stock": 6
+    },
+    {
+      "sku": "KR20202",
+      "stock": 1
+    },
+    {
+      "sku": "KR20203",
+      "stock": 1
+    },
+    {
+      "sku": "KR20204",
+      "stock": 5
+    },
+    {
+      "sku": "KR20205",
+      "stock": 3
+    },
+    {
+      "sku": "KR20206",
+      "stock": 10
+    },
+    {
+      "sku": "KR20207",
+      "stock": 10
+    },
+    {
+      "sku": "KR20212",
+      "stock": 1
+    },
+    {
+      "sku": "KR20213",
+      "stock": 6
+    },
+    {
+      "sku": "KR20214",
+      "stock": 6
+    },
+    {
+      "sku": "KR20215",
+      "stock": 6
+    },
+    {
+      "sku": "KR20216",
+      "stock": 2
+    },
+    {
+      "sku": "KR20218",
+      "stock": 4
+    },
+    {
+      "sku": "LAU-L-AP-HO-BK",
+      "stock": 4,
+      "detailPrice": 590,
+      "description": "Laut Holographic Case for Apple AirPods - Midnight",
+      "brand": "Laut",
+      "upc": "4895206917179",
+      "slug": "laut-holographic-case-for-apple-airpods-midnight-lau-l-ap-ho-bk"
+    },
+    {
+      "sku": "LAU-L-AP-HO-W",
+      "stock": 1,
+      "detailPrice": 590,
+      "description": "Laut Holographic Case for Apple AirPods - Pearl",
+      "brand": "Laut",
+      "upc": "4895206917162",
+      "slug": "laut-holographic-case-for-apple-airpods-pearl-lau-l-ap-ho-w"
+    },
+    {
+      "sku": "LD-40101",
+      "stock": 1,
+      "detailPrice": 2025,
+      "description": "Langsdom BH01 Smart Open-Ear Sports Glasses Headphones Black",
+      "brand": "Langsdom",
+      "upc": "6948541722453",
+      "slug": "lentes-inteligentes-langsdom-lentes-con-ia-fitness-airnova-con-audio-inalambrico-y-proteccion-solar"
+    },
+    {
+      "sku": "LD-40102",
+      "stock": 2,
+      "detailPrice": 2025,
+      "description": "Langsdom BH01 Smart Open-Ear Sports Glasses Headphones Green/Blue",
+      "brand": "Langsdom",
+      "upc": "6948541722439",
+      "slug": "lentes-inteligentes-langsdom-lentes-con-ia-fitness-airnova-con-audio-inalambrico-y-proteccion-solar-ld-40102"
+    },
+    {
+      "sku": "LD-40108",
+      "stock": 1,
+      "detailPrice": 745,
+      "description": "Langsdom TS09 Wireless Earcuff Earphone Beige",
+      "brand": "Langsdom",
+      "upc": "6948541722057",
+      "slug": "audifonos-inalambricos-langsdom-bluetooth-estilo-aretes-con-cancelacion-de-ruido-ld-40108"
+    },
+    {
+      "sku": "LD-40109",
+      "stock": 8
+    },
+    {
+      "sku": "MCC-LAU-L-APP-HXE-MW",
+      "stock": 1,
+      "detailPrice": 590,
+      "description": "Laut Holographic Case for Apple AirPods Pro - Marble White",
+      "brand": "Laut",
+      "upc": "4895206915540",
+      "slug": "laut-holographic-case-for-apple-airpods-pro-marble-white-mcc-lau-l-app-hxe-mw"
+    },
+    {
+      "sku": "PP-CMHR",
+      "stock": 6
+    },
+    {
+      "sku": "PP-CMVTM",
+      "stock": 1
+    },
+    {
+      "sku": "PP-DVC38L",
+      "stock": 6
+    },
+    {
+      "sku": "PP-DVC48C",
+      "stock": 1
+    },
+    {
+      "sku": "PP-DVPC48",
+      "stock": 8,
+      "detailPrice": 790,
+      "description": "PowerPeak PD Car Dual Port Charger 48W - White",
+      "brand": "PowerPeak",
+      "upc": "810138341476",
+      "slug": "cargador-para-automovil-powerpeak-doble-puerto-para-auto-de-48w"
+    },
+    {
+      "sku": "PP-DVPCPD",
+      "stock": 2
+    },
+    {
+      "sku": "PP-IPTRACK",
+      "stock": 6
+    },
+    {
+      "sku": "PP-KEYTBW",
+      "stock": 6
+    },
+    {
+      "sku": "PP-LT90WU",
+      "stock": 4
+    },
+    {
+      "sku": "PP-MS2BK",
+      "stock": 6
+    },
+    {
+      "sku": "PP-MS2WH",
+      "stock": 2
+    },
+    {
+      "sku": "PP-PB5KBK",
+      "stock": 4,
+      "detailPrice": 665,
+      "description": "PowerPeak Power Bank 5,000 mAh Portable charger 2 USB - Black",
+      "brand": "PowerPeak",
+      "upc": "814621010092",
+      "slug": "power-bank-powerpeak-portable-de-5000-mah-con-doble-puerto-usb-en-color-negro"
+    },
+    {
+      "sku": "PP-PBQI10K",
+      "stock": 6,
+      "detailPrice": 1450,
+      "description": "PowerPeak Power Bank 10,000 mAh Charge Wireless 2-in-1 - Black",
+      "brand": "PowerPeak",
+      "upc": "814621010948",
+      "slug": "powerpeak-power-bank-10-000-mah-charge-wireless-2-in-1-black-pp-pbqi10k"
+    },
+    {
+      "sku": "PP-PENPR",
+      "stock": 6
+    },
+    {
+      "sku": "PP-QIMS-WH",
+      "stock": 6
+    },
+    {
+      "sku": "PP-QIWC-FC",
+      "stock": 8
+    },
+    {
+      "sku": "PP-QIWS3",
+      "stock": 6
+    },
+    {
+      "sku": "PP-TCAW",
+      "stock": 6
+    },
+    {
+      "sku": "PP-TCDPD",
+      "stock": 2,
+      "detailPrice": 925,
+      "description": "PowerPeak Wall Charger 20W PD Cable USB-C to Lightning - White",
+      "brand": "PowerPeak",
+      "upc": "814621010146",
+      "slug": "powerpeak-wall-charger-20w-pd-cable-usb-c-to-lightning-white-pp-tcdpd"
+    },
+    {
+      "sku": "PP-TCDPD3",
+      "stock": 6
+    },
+    {
+      "sku": "PP-TCDPD35",
+      "stock": 6
+    },
+    {
+      "sku": "PP-TCINTL",
+      "stock": 4
+    },
+    {
+      "sku": "PP-TCMP65",
+      "stock": 6
+    },
+    {
+      "sku": "PP-TCPD18",
+      "stock": 4
+    },
+    {
+      "sku": "PP-TCPD65B",
+      "stock": 6
+    },
+    {
+      "sku": "PP-TCPD65W",
+      "stock": 4
+    },
+    {
+      "sku": "PP-TCSAMW",
+      "stock": 6
+    },
+    {
+      "sku": "QM-03455",
+      "stock": 8
+    },
+    {
+      "sku": "QM-03481",
+      "stock": 2
+    },
+    {
+      "sku": "RS-ACSTRPG",
+      "stock": 8
+    },
+    {
+      "sku": "RS-ACSTRPW",
+      "stock": 8
+    },
+    {
+      "sku": "RS-FAHE20S",
+      "stock": 76
+    },
+    {
+      "sku": "RS-FHDP10L",
+      "stock": 38
+    },
+    {
+      "sku": "RS-FHDP3XL",
+      "stock": 16
+    },
+    {
+      "sku": "RS-FHDP50S",
+      "stock": 98
+    },
+    {
+      "sku": "RS-FMP20S",
+      "stock": 40
+    },
+    {
+      "sku": "RS-FMT20S",
+      "stock": 60
+    },
+    {
+      "sku": "RS-FMT3XL",
+      "stock": 8
+    },
+    {
+      "sku": "RS-FPP20S",
+      "stock": 74
+    },
+    {
+      "sku": "RS-FPV133",
+      "stock": 6
+    },
+    {
+      "sku": "RS-FPV142",
+      "stock": 6
+    },
+    {
+      "sku": "RS-FPV162",
+      "stock": 6
+    },
+    {
+      "sku": "RS-FUVAN10S",
+      "stock": 28
+    },
+    {
+      "sku": "RS-FUVAR10S",
+      "stock": 20
+    },
+    {
+      "sku": "RS-FUVHD20S",
+      "stock": 64
+    },
+    {
+      "sku": "RS-FUVMT20S",
+      "stock": 66
+    },
+    {
+      "sku": "RS-FUVPV10S",
+      "stock": 48
+    },
+    {
+      "sku": "RS-SETFLIM",
+      "stock": 158
+    },
+    {
+      "sku": "USG-AUDBOOM",
+      "stock": 8
+    },
+    {
+      "sku": "USG-AUDPLAY3",
+      "stock": 10
+    },
+    {
+      "sku": "XO-30101",
+      "stock": 8
+    },
+    {
+      "sku": "XO-30102",
+      "stock": 1,
+      "detailPrice": 790,
+      "description": "XO 2 Bluetooth Headset White",
+      "brand": "XO",
+      "upc": "6920680842971",
+      "slug": "audifonos-inalambricos-xo-bluetooth-blancos"
+    },
+    {
+      "sku": "XO-30108",
+      "stock": 2
+    },
+    {
+      "sku": "XO-30109",
+      "stock": 10
+    },
+    {
+      "sku": "XO-30110",
+      "stock": 3
+    },
+    {
+      "sku": "XO-30113",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30114",
+      "stock": 1,
+      "detailPrice": 495,
+      "description": "XO Selfie Stick With Fill Light Bluetooth Direct broadcast tripod 95CM Black",
+      "brand": "XO",
+      "upc": "6920680846122",
+      "slug": "luz-tecnologica-xo-palo-de-selfie-metalico-con-aro-de-luz"
+    },
+    {
+      "sku": "XO-30115",
+      "stock": 1
+    },
+    {
+      "sku": "XO-30116",
+      "stock": 1,
+      "detailPrice": 650,
+      "description": "XO Laptop Bag (13 inch) Black",
+      "brand": "XO",
+      "upc": "6920680849604",
+      "slug": "bolso-xo-bolso-para-laptop-de-13-pulgadas-en-color-negro-xo-30116"
+    },
+    {
+      "sku": "XO-30119",
+      "stock": 2
+    },
+    {
+      "sku": "XO-30120",
+      "stock": 2
+    },
+    {
+      "sku": "XO-30124",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30125",
+      "stock": 8
+    },
+    {
+      "sku": "XO-30128",
+      "stock": 1,
+      "detailPrice": 1925,
+      "description": "XO Intelligent Portable 5000mAh Wireless Inflation Pump 22 Cylinder Block Black",
+      "brand": "XO",
+      "upc": "6920680858163",
+      "slug": "accesorio-tecnologico-xo-inflador-de-llantas-de-carro-recargable-y-portatil"
+    },
+    {
+      "sku": "XO-30130",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30131",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30132",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30133",
+      "stock": 4
+    },
+    {
+      "sku": "XO-30134",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30136",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30137",
+      "stock": 8
+    },
+    {
+      "sku": "XO-30138",
+      "stock": 8
+    },
+    {
+      "sku": "XO-30139",
+      "stock": 4
+    },
+    {
+      "sku": "XO-30140",
+      "stock": 8
+    },
+    {
+      "sku": "XO-30141",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30145",
+      "stock": 2,
+      "detailPrice": 1150,
+      "description": "XO 6th Generation Smart Screen TWS Bluetooth Headset White",
+      "brand": "XO",
+      "upc": "6920680862399",
+      "slug": "xo-6th-generation-smart-screen-tws-bluetooth-headset-white-xo-30145"
+    },
+    {
+      "sku": "XO-30147",
+      "stock": 1,
+      "detailPrice": 1225,
+      "description": "XO XingLian Clip On Ear Long Range OWS Bluetooth Headset Beige",
+      "brand": "XO",
+      "upc": "6975837581463",
+      "slug": "xo-xinglian-clip-on-ear-long-range-ows-bluetooth-headset-beige-xo-30147"
+    },
+    {
+      "sku": "XO-30148",
+      "stock": 4
+    },
+    {
+      "sku": "XO-30149",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30150",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30151",
+      "stock": 4
+    },
+    {
+      "sku": "XO-30152",
+      "stock": 8
+    },
+    {
+      "sku": "XO-30154",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30155",
+      "stock": 4
+    },
+    {
+      "sku": "XO-30156",
+      "stock": 4,
+      "detailPrice": 1250,
+      "description": "XO Multi-Function Hairdresser 6-Piece Set Black",
+      "brand": "XO",
+      "upc": "6920680861477",
+      "slug": "xo-multi-function-hairdresser-6-piece-set-black-xo-30156"
+    },
+    {
+      "sku": "XO-30158",
+      "stock": 8
+    },
+    {
+      "sku": "XO-30159",
+      "stock": 8
+    },
+    {
+      "sku": "XO-30160",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30162",
+      "stock": 6,
+      "detailPrice": 295,
+      "description": "XO Colorful buckle strap 42/44/45/49mm iWatch Band Starlight Pink",
+      "brand": "XO",
+      "upc": "6920680843541",
+      "slug": "xo-colorful-buckle-strap-42-44-45-49mm-iwatch-band-starlight-pink-xo-30162"
+    },
+    {
+      "sku": "XO-30163",
+      "stock": 8
+    },
+    {
+      "sku": "XO-30164",
+      "stock": 8
+    },
+    {
+      "sku": "XO-30165",
+      "stock": 8
+    },
+    {
+      "sku": "XO-30166",
+      "stock": 8
+    },
+    {
+      "sku": "XO-30167",
+      "stock": 6,
+      "detailPrice": 335,
+      "description": "XO Alpine Woven Nylon Band Watch 42/44/45/49mm Ivory",
+      "brand": "XO",
+      "upc": "6920680836123",
+      "slug": "xo-alpine-woven-nylon-band-watch-42-44-45-49mm-ivory-xo-30167"
+    },
+    {
+      "sku": "XO-30168",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30169",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30170",
+      "stock": 1,
+      "detailPrice": 335,
+      "description": "XO wild diameter woven watchband watch 42/44/45/49mm Blue/Grey",
+      "brand": "XO",
+      "upc": "6920680836079",
+      "slug": "xo-wild-diameter-woven-watchband-watch-42-44-45-49mm-blue-grey-xo-30170"
+    },
+    {
+      "sku": "XO-30172",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30173",
+      "stock": 2
+    },
+    {
+      "sku": "XO-30175",
+      "stock": 1,
+      "detailPrice": 450,
+      "description": "XO PD20W/QC3.018W with Lightning (NB113) cable White",
+      "brand": "XO",
+      "upc": "6920680825158",
+      "slug": "xo-pd20w-qc3-018w-with-lightning-nb113-cable-white-xo-30175"
+    },
+    {
+      "sku": "XO-30177",
+      "stock": 1,
+      "detailPrice": 550,
+      "description": "XO On-Ear Bluetooth Single Side Headset White",
+      "brand": "XO",
+      "upc": "6975837581821",
+      "slug": "xo-on-ear-bluetooth-single-side-headset-white-xo-30177"
+    },
+    {
+      "sku": "XO-30179",
+      "stock": 1,
+      "detailPrice": 465,
+      "description": "XO mini Car Charger A+C single port 30W with Lightning Black",
+      "brand": "XO",
+      "upc": "6920680848256",
+      "slug": "xo-mini-car-charger-a-c-single-port-30w-with-lightning-black-xo-30179"
+    },
+    {
+      "sku": "XO-30180",
+      "stock": 1,
+      "detailPrice": 425,
+      "description": "XO mini Car Charger A+C single port 30W White",
+      "brand": "XO",
+      "upc": "6920680848225",
+      "slug": "xo-mini-car-charger-a-c-single-port-30w-white-xo-30180"
+    },
+    {
+      "sku": "XO-30182",
+      "stock": 8
+    },
+    {
+      "sku": "XO-30183",
+      "stock": 1,
+      "detailPrice": 825,
+      "description": "XO Dual Head Tail Plug (iP+USB-C) Power Bank 5000 mAh Black",
+      "brand": "XO",
+      "upc": "6975837581890",
+      "slug": "xo-dual-head-tail-plug-ip-usb-c-power-bank-5000-mah-black-xo-30183"
+    },
+    {
+      "sku": "XO-30185",
+      "stock": 1,
+      "detailPrice": 995,
+      "description": "XO with 4 cables digital light display mobile Power Bank 10,000 mAh Black",
+      "brand": "XO",
+      "upc": "6975837582804",
+      "slug": "power-bank-xo-278w-en-color-negro"
+    },
+    {
+      "sku": "XO-30186",
+      "stock": 1
+    },
+    {
+      "sku": "XO-30188",
+      "stock": 1,
+      "detailPrice": 495,
+      "description": "XO PD20W Single USB-C Charger with Lightning cable White",
+      "brand": "XO",
+      "upc": "6920680859672",
+      "slug": "cargador-xo-rapido-20w-con-cable-lightning-en-color-blanco"
+    },
+    {
+      "sku": "XO-30191",
+      "stock": 4,
+      "detailPrice": 430,
+      "description": "XO Car QC18W+USB12W dual port Charger with Lightning cable Black",
+      "brand": "XO",
+      "upc": "6920680840427",
+      "slug": "cargador-xo-rapido-18w-12w-doble-puerto-con-cable-lightning-en-color-negro"
+    },
+    {
+      "sku": "XO-30192",
+      "stock": 2
+    },
+    {
+      "sku": "XO-30193",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30194",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30195",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30198",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30199",
+      "stock": 4
+    },
+    {
+      "sku": "XO-30200",
+      "stock": 8
+    },
+    {
+      "sku": "XO-30201",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30202",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30203",
+      "stock": 1,
+      "detailPrice": 765,
+      "description": "XO Lighted Mobile Power 10000mAh White",
+      "brand": "XO",
+      "upc": "6920680860579",
+      "slug": "power-bank-xo-10000-mah-en-color-blanco"
+    },
+    {
+      "sku": "XO-30205",
+      "stock": 1
+    },
+    {
+      "sku": "XO-30207",
+      "stock": 2
+    },
+    {
+      "sku": "XO-30208",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30209",
+      "stock": 4
+    },
+    {
+      "sku": "XO-30210",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30211",
+      "stock": 10
+    },
+    {
+      "sku": "XO-30212",
+      "stock": 10
+    },
+    {
+      "sku": "XO-30213",
+      "stock": 12
+    },
+    {
+      "sku": "XO-30214",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30215",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30216",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30217",
+      "stock": 6
+    },
+    {
+      "sku": "XO-30218",
+      "stock": 6
+    }
+  ]
+}
