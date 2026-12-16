@@ -13,7 +13,7 @@ export function retailAvailabilityPoints(sku: string, available: boolean): strin
   if (!available) return [];
   const key = sku.trim().toUpperCase();
   return [
-    ...(stockedAtEliezer.has(key) ? ["Inversiones Eliezer"] : []),
+    ...(stockedAtEliezer.has(key) ? ["TECPOINT Los Andes"] : []),
     ...[...new Set(regionalPoints.get(key))].flatMap(point => branchLabels[point] ? [branchLabels[point]] : []),
   ];
 }
