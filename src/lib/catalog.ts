@@ -802,6 +802,8 @@ export function isInternalCatalogProduct(product: CatalogProduct, retail = true)
   return (
     excludedSkus.has(sku) ||
     sku.startsWith("em-") ||
+    // MP identifies operational packaging in the retail catalog only.
+    (retail && sku.startsWith("mp")) ||
     category.startsWith("empaque ") ||
     category === "empaque" ||
     category === "merchandising" ||
