@@ -192,6 +192,13 @@
   .primary, .secondary, .quickPaths a { transition: transform 180ms ease, border-color 180ms ease; }
   .primary:hover, .secondary:hover, .quickPaths a:hover { transform: translateY(-2px); border-color: var(--red); }
 }
+@media (min-width: 761px) and (max-width: 1020px) {
+  .christmasHero .copy { padding: 16px 20px; }
+  .christmasHero h2 { font-size: clamp(32px, 4.5vw, 44px); margin-bottom: 8px; }
+  .christmasHero .campaign { margin-bottom: 8px; }
+  .christmasHero .lead { margin-bottom: 12px; }
+  .christmasHero .photo { margin: 16px 20px 16px 0; }
+}
 @media (max-width: 760px) {
   .announcement { font-size: 9px; padding: 6px 10px; }
   .shell { width: calc(100% - 30px); margin-top: 12px; margin-bottom: 9px; }

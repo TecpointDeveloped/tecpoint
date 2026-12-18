@@ -17,6 +17,15 @@
 @media(prefers-reduced-motion:no-preference){.overlay{animation:fade .24s ease-out}.modal{animation:rise .35s cubic-bezier(.2,.8,.2,1)}@keyframes fade{from{opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.98)}}}
 .carousel { border-radius: 18px; overflow: hidden; perspective: none; background: #f4f6f7; }
 .stage { height: clamp(350px, 33vw, 445px); overflow: hidden; }
+@media (min-width: 761px) {
+  /* The current horizontal campaign artwork shares this ratio (within 0.2%). */
+  .stage {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    height: auto;
+    aspect-ratio: 2018 / 779;
+  }
+}
 .stage > .banner { height: 100%; min-height: 0; max-height: none; aspect-ratio: auto; }
 .stage .artworkOnly .artwork { object-fit: contain; }
 .bannerScene { position: absolute; inset: 0; display: block; overflow: hidden; }
