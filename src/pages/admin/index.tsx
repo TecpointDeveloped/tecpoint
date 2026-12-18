@@ -7,6 +7,7 @@ import { isAdminEmail } from "@/lib/adminAccess";
 import styles from "@/styles/adminHub.module.css";
 
 const modules = [
+  { href: "/admin/pendientes", label: "Mantenimiento", title: "Fotos y atributos por marca", copy: "Cargue fotos y atributos pendientes por SKU y publique directamente en la tienda de detalle." },
   { href: "/admin/productos", label: "Catálogo", title: "Buscar y actualizar productos", copy: "Encuentre por nombre, SKU o UPC; edite fichas y revise faltantes o duplicados." },
   { href: "/admin/mayoreo", label: "Mayoreo", title: "Productos y solicitudes de Mayoreo", copy: "Administre precios, categorías, visibilidad y negocios registrados." },
   { href: "/admin/marketing", label: "Contenido", title: "Banners y promociones", copy: "Suba imágenes o videos, programe fechas y controle el orden de aparición." },
