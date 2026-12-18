@@ -78,10 +78,34 @@ export default function Pendientes() {
   const brands=useMemo(()=>[...new Set(items.map(i=>group(i.brand)))].sort((a,b)=>a.localeCompare(b,"es")),[items]);
   const selected=scope.filter(i=>!brand||group(i.brand)===brand);
   const q=maintenanceBrand(query);
-  const filtered=selected.filter(i=>(type==="all"||type==="pending"&&pending(i)||type==="photo"&&i.photo||type==="reference"&&i.reference||type==="attr"&&i.attributes||type==="both"&&i.photo&&i.attributes)&&
+  const filtered=selected.filter(i=>(type==="all"||type==="pending"&&pending(i)||type==="photo"&&i.photo||type==="reference"&&i.reference||type==="attr"&&i.attributes||type==="both"&&i.photo&&i.attributes||type==="prepared"&&Boolean(drafts[i.sku]?.files.length||drafts[i.sku]?.attributes.trim()))&&
     (!q||q.split(/\s+/).every(word=>maintenanceBrand(`${i.sku} ${i.name} ${i.brand}`).includes(word))||q.replace(/[^a-z0-9]/g,"").length>=4&&maintenanceBrand(i.sku).replace(/[^a-z0-9]/g,"").includes(q.replace(/[^a-z0-9]/g,""))))
     .sort((a,b)=>Number(b.photo&&b.attributes)-Number(a.photo&&a.attributes)||b.stock-a.stock||a.sku.localeCompare(b.sku));
   const pages=Math.max(1,Math.ceil(filtered.length/limit)),current=Math.min(page,pages);
+  async function importBackup(file:File) {
+    setError("");setNote("");
+    try{
+      if(file.size>80*1024*1024)throw new Error("El respaldo supera 80 MB. Exportá una marca a la vez.");
+      const data=JSON.parse(await file.text());
+      if(data.version!==1||!Array.isArray(data.records)||data.records.length>2000)throw new Error("Respaldo HTML inválido.");
+      const imported:Record<string,Draft>={};
+      for(const record of data.records){
+        if(!record||typeof record.sku!=="string"||record.published===true||!items.some(i=>i.sku===record.sku&&!i.draft))continue;
+        if(drafts[record.sku]?.files.length||drafts[record.sku]?.attributes.trim()||imported[record.sku])continue;
+        const files:File[]=[];
+        for(const image of Array.isArray(record.images)?record.images.slice(0,8):[]){
+          const match=typeof image?.data==="string"?image.data.match(/^data:(image\/(?:jpeg|png|webp|avif));base64,([a-z0-9+/=]+)$/i):null;
+          if(!match||match[2].length>16*1024*1024)continue;
+          const bytes=Uint8Array.from(atob(match[2]),c=>c.charCodeAt(0));
+          files.push(new File([bytes],String(image.name||record.sku).slice(0,180),{type:match[1]}));
+        }
+        const attributes=typeof record.attributes==="string"?record.attributes.slice(0,51000):"";
+        if(files.length||attributes.trim())imported[record.sku]={files,attributes};
+      }
+      setDrafts(old=>({...imported,...old}));setType("prepared");setStock("all");setBrand("");setQuery("");setPage(1);
+      setNote(`${Object.keys(imported).length} SKU importados para revisar y publicar. No se cambió ninguna ficha todavía.`);
+    }catch(e){setError((e as Error).message);}
+  }
   async function publish(item:Item) {
     if(busy)return;
     const d=drafts[item.sku]||empty;
@@ -114,10 +138,11 @@ export default function Pendientes() {
     <div className={s.workspace}><nav className={s.brands} aria-label="Marcas">{["",...brands].map(b=><button type="button" key={b} aria-pressed={brand===b} onClick={()=>{setBrand(b);setPage(1);}}>{b||"Todas las marcas"}<span>{scope.filter(i=>(!b||group(i.brand)===b)&&pending(i)).length}</span></button>)}</nav>
       <section className={s.content}><div className={s.controls}>
         <label>Buscar por SKU, nombre o marca<input type="search" value={query} placeholder="Ej. HG-16350" onChange={e=>{setQuery(e.target.value);setPage(1);}}/></label>
-        <label>Contenido<select value={type} onChange={e=>{setType(e.target.value);setPage(1);}}><option value="pending">Todos los pendientes</option><option value="photo">Sin foto</option><option value="reference">Fotos de referencia</option><option value="attr">Sin atributos</option><option value="both">Ambos</option><option value="all">Todos los productos</option></select></label>
+        <label>Contenido<select value={type} onChange={e=>{setType(e.target.value);setPage(1);}}><option value="pending">Todos los pendientes</option><option value="photo">Sin foto</option><option value="reference">Fotos de referencia</option><option value="attr">Sin atributos</option><option value="both">Ambos</option><option value="prepared">Preparados para publicar</option><option value="all">Todos los productos</option></select></label>
         <label>Existencias<select value={stock} onChange={e=>{setStock(e.target.value);setPage(1);}}><option value="in">Con stock</option><option value="all">Todos</option><option value="out">Agotados</option></select></label>
         <button type="button" disabled={Boolean(busy)||fetching} onClick={()=>void refresh()}>Actualizar lista</button>
       </div><p className={s.help}>Solo productos de detalle. Empaques, genéricos y fletes excluidos. El listado refleja las fichas publicadas, no los borradores.</p>
+      <label className={s.backup}>Importar respaldo del HTML anterior<input type="file" accept=".json,application/json" disabled={fetching||Boolean(busy)} onChange={e=>{const f=e.target.files?.[0];if(f)void importBackup(f);e.target.value="";}}/></label>
       {error&&<p className={s.error} role="alert">{error}</p>}{note&&<p className={s.notice} role="status">{note}</p>}
       <div className={s.heading}><h2>{brand||"Todas las marcas"}</h2><span>{fetching?"Consultando catálogo…":`${filtered.length} resultados`}</span></div>
       {!fetching&&!filtered.length&&<p>No hay productos con estos filtros.</p>}
