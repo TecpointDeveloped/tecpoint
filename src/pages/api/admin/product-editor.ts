@@ -2,12 +2,13 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import { FieldValue, type Firestore, type Transaction } from "firebase-admin/firestore";
 import { getFirebaseAdmin } from "@/lib/firebaseAdmin";
 import { isAdminEmail } from "@/lib/adminAccess";
-import { approvedCatalogProducts, enrichProduct, isPublicProduct, OFFICIAL_CATEGORIES, preferredProductSlug } from "@/lib/catalog";
+import { approvedCatalogProducts, enrichProduct, getCurrentInventory, isPublicProduct, OFFICIAL_CATEGORIES, preferredProductSlug } from "@/lib/catalog";
 import { auditedRetailRedirects } from "@/lib/retailAuditDec09";
 import { applyRetailEditorial, editorialFromProduct, editorialSlug, retailSkuKey, validateEditorial, type RetailEditorial } from "@/lib/retailEditorial";
 import { EDITORIAL_COLLECTION, EDITORIAL_SLUGS, editorialId, type EditorialRecord } from "@/lib/retailEditorial.server";
 import { readRetailEditorialImport } from "@/lib/retailEditorialImport.server";
 import type { Product } from "@/types/ProductTypes";
+import { maintenanceExcludedBrand, maintenanceFlags, mergeMaintenanceContent, parseMaintenanceAttributes } from "@/lib/retailMaintenance";
 
 export const config = { api: { bodyParser: { sizeLimit: "3mb" } } };
 const str = (value: unknown, max = 200) => typeof value === "string" ? value.trim().slice(0, max) : "";
@@ -131,6 +132,21 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     if (req.method === "GET") {
       const records = await admin.db.collection(EDITORIAL_COLLECTION).get();
       const overlays = new Map(records.docs.map(doc => [doc.id, doc.data() as EditorialRecord]));
+      if (req.query.view === "maintenance") {
+        const items = [...products.values()].flatMap(product => {
+          const record = overlays.get(editorialId(product.sku));
+          const inventory = getCurrentInventory(product.sku);
+          const content = record?.published || { ...editorialFromProduct(product), slug: preferredProductSlug(product) };
+          if (!inventory || !isPublicProduct(applyRetailEditorial(product, content)) || maintenanceExcludedBrand(content.brand)) return [];
+          const flags = maintenanceFlags(content);
+          return [{
+            sku: retailSkuKey(product.sku), name: content.name, brand: content.brand, stock: Number(inventory.stock) || 0,
+            ...flags, image: content.images[0]?.url || "", version: record?.version || 0, draft: Boolean(record?.draft),
+            specificationCount: content.specifications.length, permalink: "/shop/" + content.slug,
+          }];
+        });
+        return res.json({ items });
+      }
       const q = str(req.query.query).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
       const filter = str(req.query.filter, 40);
       const category = str(req.query.category, 150), subcategory = str(req.query.subcategory, 150);
@@ -204,6 +220,35 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       return res.json({ rows: output });
     }
     const { product, ref } = getSku(req.body?.sku);
+    if (action === "publish-maintenance") {
+      const record = (await ref.get()).data() as EditorialRecord | undefined;
+      if (record?.draft) throw new EditorError("Hay un borrador pendiente. Revisalo en el editor completo antes de publicar.", 409);
+      const base = record?.published || { ...editorialFromProduct(product), slug: preferredProductSlug(product) };
+      if (!getCurrentInventory(product.sku) || !isPublicProduct(applyRetailEditorial(product, base)) || maintenanceExcludedBrand(base.brand))
+        throw new EditorError("Esta ficha no pertenece al catálogo público de detalle.");
+      if (req.body?.version !== (record?.version || 0)) throw new EditorError("La ficha cambió. Actualizá la lista antes de publicar.", 409);
+      const urls: unknown = req.body?.photos;
+      const attributes: unknown = req.body?.attributes;
+      if (!Array.isArray(urls) || urls.length > 8 || typeof attributes !== "string" || attributes.length > 51000)
+        throw new EditorError("Imágenes o atributos inválidos.");
+      const bucket = process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET;
+      const prefix = bucket ? `https://firebasestorage.googleapis.com/v0/b/${encodeURIComponent(bucket)}/o/retail-editorial-media%2F` : "";
+      const photos = urls.map(url => {
+        if (typeof url !== "string" || !prefix || !url.startsWith(prefix) ||
+          !/^[a-f0-9-]{36}\.webp\?alt=media&token=[a-f0-9-]{36}$/i.test(url.slice(prefix.length)))
+          throw new EditorError("Usá imágenes subidas desde el panel.");
+        return { url, alt: base.name };
+      });
+      if (new Set(urls).size !== urls.length) throw new EditorError("Hay fotos repetidas.");
+      const specs = parseMaintenanceAttributes(attributes);
+      if (!photos.length && !specs.length) throw new EditorError("Agregá al menos una fotografía o un atributo.");
+      // Check the new values without rejecting or rewriting unrelated legacy media.
+      const validated = validateEditorial({ ...base, images: photos, specifications: specs, videos: [] }, true);
+      const content = mergeMaintenanceContent(base, validated.images.map((photo, i) => ({...photo, alt: photos[i].alt.slice(0,180)})), validated.specifications);
+      const result = await saveRetailEditorial(admin.db, product, content, true, req.body.version, identity.email, taken);
+      const refreshed = await revalidate(res, [result.slug, result.oldSlug], [...product.categorias, ...content.categories]);
+      return res.json({ ...result, refreshed, published: true, ...maintenanceFlags(content) });
+    }
     if (action === "restore") {
       const version = Number(req.body?.restoreVersion);
       if (!Number.isSafeInteger(version) || version < 1) throw new EditorError("Versión inválida.");

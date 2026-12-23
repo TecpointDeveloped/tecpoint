@@ -62,6 +62,7 @@ function EditorPage() {
   },[currentUser]);
   const params=useCallback(()=>new URLSearchParams({query,category,subcategory:sub,filter:missing,page:String(page)}),[query,category,sub,missing,page]);
   const refresh=useCallback(async(signal?:AbortSignal)=>setListing(await api(`/api/admin/product-editor?${params()}`,undefined,signal).then(r=>r.json())),[api,params]);
+  useEffect(()=>{if(typeof router.query.sku==="string"){setQuery(router.query.sku);setPage(1);}},[router.query.sku]);
   useEffect(()=>{if(!authorized)return;const c=new AbortController();const timer=window.setTimeout(()=>refresh(c.signal).catch(e=>{if(!c.signal.aborted)setError(e.message);}),220);return()=>{c.abort();clearTimeout(timer);};},[authorized,refresh]);
   useEffect(()=>{
     if(!dirty)return;
@@ -143,7 +144,7 @@ function EditorPage() {
     </fieldset>;
   }
   return <><Head><title>Editor de productos | TECPOINT</title><meta name="robots" content="noindex,nofollow"/></Head><main className={s.page}>
-    <header><div><Link href="/admin" onClick={e=>{if(!mayLeave())e.preventDefault();}}>← Panel central</Link><h1>Editor de productos</h1><p>Contenido comercial de la tienda de detalle.</p></div><Link href="/admin/productos?legacy=1" onClick={e=>{if(!mayLeave())e.preventDefault();}}>Herramientas anteriores</Link></header>
+    <header><div><Link href="/admin" onClick={e=>{if(!mayLeave())e.preventDefault();}}>← Panel central</Link><h1>Editor de productos</h1><p>Contenido comercial de la tienda de detalle.</p></div><Link href="/admin/pendientes" onClick={e=>{if(!mayLeave())e.preventDefault();}}>Fotos y atributos por marca</Link><Link href="/admin/productos?legacy=1" onClick={e=>{if(!mayLeave())e.preventDefault();}}>Herramientas anteriores</Link></header>
     {error&&<p className={s.error} role="alert">{error}</p>}{note&&<p className={s.notice} role="status">{note}</p>}
     <div className={s.layout}><aside className={s.list}>
       <label>Buscar<input type="search" value={query} placeholder="SKU, UPC, nombre, marca o modelo" onChange={e=>{setQuery(e.target.value);setPage(1);}}/></label>
